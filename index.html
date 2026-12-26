@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+html_content = r'''<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Thiệp Mời Cưới | Nguyễn Văn Thắng &amp; Cẩm Ngọc Hà - 01.01.2027</title>
-  <meta name="description" content="Trân trọng kính mời Quý khách tới dự buổi tiệc chung vui cùng gia đình chúng tôi nhân dịp Lễ Thành Hôn của Nguyễn Văn Thắng và Cẩm Ngọc Hà - 01/01/2027 tại Nhà văn hóa TDP Hữu Thủ 1." />
+  <title>Thiệp Mời Cưới | Nguyễn Văn Thắng &amp; Phan Ngọc Hà - 01.01.2027</title>
+  <meta name="description" content="Trân trọng kính mời Quý khách tới dự buổi tiệc chung vui cùng gia đình chúng tôi nhân dịp Lễ Thành Hôn của Nguyễn Văn Thắng và Phan Ngọc Hà - 01/01/2027." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -267,8 +267,77 @@
     }
     .party-intro-sub { font-size: 0.78rem; color: var(--ink-muted); margin-top: 6px; }
 
-    /* Thiệp Mời Tiệc Cưới Nhà Gái (01/01/2027) */
-    .sec-bride-party { padding: 10px 20px 34px; text-align: center; }
+    /* Nút chuyển đổi Nhà Trai / Nhà Gái (theo mẫu ảnh) */
+    .side-switch-wrapper {
+      display: flex;
+      justify-content: center;
+      margin: 18px auto 16px;
+    }
+    .side-switch-pill {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      width: 246px;
+      background: #CCCCCC;
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(58, 22, 24, 0.14);
+      user-select: none;
+    }
+    .side-switch-pill::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .side-switch-slider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 50%;
+      background: #6D1D14;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+    .side-switch-pill[data-active="bride"] .side-switch-slider {
+      transform: translateX(100%);
+    }
+    .side-switch-btn {
+      position: relative;
+      z-index: 3;
+      border: none;
+      background: transparent;
+      padding: 10px 0;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1F1F1F;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+    .side-switch-btn.active {
+      color: #FFFFFF;
+    }
+
+    /* Hiệu ứng chuyển cảnh mượt khi đổi Nhà Trai <-> Nhà Gái */
+    .side-transition-target {
+      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .side-transition-target.is-switching {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+
+    /* Thiệp Mời Tiệc Cưới */
+    .sec-bride-party { padding: 4px 20px 34px; text-align: center; }
     .party-detail-card {
       background: var(--bg-card); border: 1.5px solid var(--border-soft);
       border-radius: 14px; padding: 10px; box-shadow: var(--shadow-card);
@@ -297,10 +366,10 @@
     .party-loc-addr { font-size: 0.84rem; font-weight: 600; color: var(--ink); margin: 6px 0 16px; line-height: 1.45; }
     .btn-dark-map {
       display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px;
-      background: var(--crimson); color: #FFF; text-decoration: none; border-radius: 999px;
-      font-size: 0.8rem; font-weight: 600; transition: background 0.2s;
+      background: #6D1D14; color: #FFF; text-decoration: none; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600; transition: background 0.2s, transform 0.2s;
     }
-    .btn-dark-map:hover { background: var(--crimson-dark); }
+    .btn-dark-map:hover { background: var(--crimson-dark); transform: translateY(-1px); }
 
     .sec-our-wedding { padding: 14px 20px 34px; text-align: center; }
     .section-serif-title {
@@ -377,7 +446,7 @@
     .cd-val { display: block; font-family: var(--font-serif); font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
     .cd-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.9; }
 
-    /* Sweet Wedding: Tăng chiều cao khung ảnh để hiển thị trọn vẹn đầu & khuôn mặt */
+    /* Sweet Wedding */
     .sec-sweet-wedding { padding: 14px 20px 34px; }
     .sweet-top-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .sweet-circle-accent { width: 14px; height: 14px; border-radius: 50%; background: var(--crimson); }
@@ -401,7 +470,7 @@
       width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%;
     }
 
-    /* About Us: căn chỉnh object-position: 50% 8% để không bao giờ bị cắt đầu */
+    /* About Us */
     .sec-about-us { padding: 14px 20px 34px; text-align: center; }
     .about-pair-row {
       display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px;
@@ -420,7 +489,7 @@
     .about-script-name { font-family: var(--font-script); font-size: 1.95rem; color: var(--crimson); line-height: 1.15; margin: 2px 0 6px; }
     .about-quote-text { font-size: 0.8rem; font-style: italic; color: var(--ink); line-height: 1.55; }
 
-    /* Album: ưu tiên phần đầu & khuôn mặt */
+    /* Album */
     .sec-album { padding: 14px 20px 34px; text-align: center; }
     .album-poem { font-family: var(--font-serif); font-style: italic; font-size: 0.92rem; color: var(--ink-muted); }
     .album-display-title {
@@ -667,7 +736,7 @@
             <div class="env-back"></div>
             <div class="env-photo-card">
               <div class="env-photo-inner">
-                <img src="assets/images/album-1.jpg" alt="Nguyễn Văn Thắng &amp; Cẩm Ngọc Hà" />
+                <img src="assets/images/album-1.jpg" alt="Nguyễn Văn Thắng &amp; Phan Ngọc Hà" />
               </div>
             </div>
             <div class="env-front-left"></div>
@@ -685,7 +754,7 @@
           <div class="hero-script-row">
             <span class="script-name">Nguyễn Văn Thắng</span>
             <span class="mini-heart">♥</span>
-            <span class="script-name">Cẩm Ngọc Hà</span>
+            <span class="script-name">Phan Ngọc Hà</span>
           </div>
 
           <div class="hero-date-hy-row">
@@ -706,19 +775,20 @@
             <h2 class="fam-title">Nhà Trai</h2>
             <p class="fam-parent">Bố: Nguyễn Văn Cung</p>
             <p class="fam-parent">Mẹ: Trần Thị Xuyên</p>
+            <p class="fam-addr">Nhà văn hóa TDP Hữu Thủ 1</p>
           </div>
           <div class="fam-col">
             <h2 class="fam-title">Nhà Gái</h2>
             <p class="fam-parent">Bố: Phan Thanh Thức</p>
-            <p class="fam-parent">Mẹ: Cẩm Thuý Lâm</p>
-            <p class="fam-addr">Nhà văn hóa TDP Hữu Thủ 1</p>
+            <p class="fam-parent">Mẹ: Lê Thị Thuân</p>
+            <p class="fam-addr">Tư gia Nhà Gái</p>
           </div>
         </div>
 
         <div class="mini-couple-stamp">
           <span>Nguyễn Văn Thắng</span>
           <span class="stamp-hy">囍</span>
-          <span>Cẩm Ngọc Hà</span>
+          <span>Phan Ngọc Hà</span>
         </div>
 
         <div class="invite-salutation-block">
@@ -739,38 +809,47 @@
           </div>
         </div>
 
-        <div class="invite-party-intro">
-          <p class="party-intro-bold">ĐẾN DỰ BUỔI TIỆC VÀ<br />CHUNG VUI CÙNG GIA ĐÌNH NHÀ GÁI CHÚNG TÔI</p>
-          <p class="party-intro-sub">Nhà văn hóa TDP Hữu Thủ 1 • Ngày 01/01/2027</p>
+        <div class="invite-party-intro side-transition-target" id="party-intro-block">
+          <p class="party-intro-bold" id="party-intro-text">ĐẾN DỰ BUỔI TIỆC VÀ<br />CHUNG VUI CÙNG GIA ĐÌNH NHÀ GÁI CHÚNG TÔI</p>
+          <p class="party-intro-sub" id="party-intro-sub">Tư gia Nhà Gái • Ngày 01/01/2027</p>
+        </div>
+
+        <!-- Nút chuyển đổi Thiệp Nhà Trai / Nhà Gái -->
+        <div class="side-switch-wrapper">
+          <div class="side-switch-pill" id="side-switch-pill" data-active="bride" role="tablist" aria-label="Chuyển đổi thiệp nhà trai và nhà gái">
+            <div class="side-switch-slider" aria-hidden="true"></div>
+            <button type="button" class="side-switch-btn" data-side="groom" role="tab" aria-selected="false">Nhà Trai</button>
+            <button type="button" class="side-switch-btn active" data-side="bride" role="tab" aria-selected="true">Nhà Gái</button>
+          </div>
         </div>
       </section>
 
-      <!-- 3. Thông Tin Tiệc Cưới Nhà Gái (01/01/2027) -->
+      <!-- 3. Thông Tin Tiệc Cưới (Chuyển đổi theo Nhà Trai / Nhà Gái) -->
       <section class="sec-bride-party reveal-up" id="sec-party">
-        <div class="party-detail-card">
+        <div class="party-detail-card side-transition-target" id="party-card-box">
           <div class="card-inner-ornament">
             <div class="corner-fretwork tl sm"></div>
             <div class="corner-fretwork tr sm"></div>
             <div class="corner-fretwork bl sm"></div>
             <div class="corner-fretwork br sm"></div>
 
-            <h3 class="party-card-title">TIỆC CƯỚI NHÀ GÁI</h3>
-            <p class="party-card-time">Vào Lúc 11:00</p>
+            <h3 class="party-card-title" id="party-card-title">TIỆC CƯỚI NHÀ GÁI</h3>
+            <p class="party-card-time" id="party-card-time">Vào Lúc 11:00</p>
 
             <div class="party-date-grid">
-              <span class="pd-side">THỨ SÁU</span>
-              <span class="pd-day">01</span>
-              <span class="pd-side">01 - 2027</span>
+              <span class="pd-side" id="party-card-weekday">THỨ SÁU</span>
+              <span class="pd-day" id="party-card-day">01</span>
+              <span class="pd-side" id="party-card-monthyear">01 - 2027</span>
             </div>
-            <p class="party-lunar">(Tức ngày 24 tháng 11 năm Bính Ngọ)</p>
+            <p class="party-lunar" id="party-card-lunar">(Tức ngày 24 tháng 11 năm Bính Ngọ)</p>
 
             <div class="party-divider-line"></div>
 
-            <p class="party-loc-label">ĐỊA ĐIỂM TỔ CHỨC TẠI NHÀ GÁI</p>
-            <h4 class="party-loc-name">TƯ GIA NHÀ GÁI</h4>
-            <p class="party-loc-addr">Nhà văn hóa TDP Hữu Thủ 1</p>
+            <p class="party-loc-label" id="party-loc-label">ĐỊA ĐIỂM TỔ CHỨC TẠI NHÀ GÁI</p>
+            <h4 class="party-loc-name" id="party-loc-name">TƯ GIA NHÀ GÁI</h4>
+            <p class="party-loc-addr" id="party-loc-addr">Xem chỉ đường trên Google Maps</p>
 
-            <a href="https://www.google.com/maps/place/Nh%C3%A0+v%C4%83n+h%C3%B3a+TDP+H%E1%BB%AFu+Th%E1%BB%A7+1/@21.3540137,105.6015083,17z/data=!3m1!4b1!4m6!3m5!1s0x3134e500562131a1:0x6e7593da73b3a6a8!8m2!3d21.3540087!4d105.6040832!16s%2Fg%2F11y6f_x9tm!18m1!1e1?entry=tts&g_ep=EgoyMDI2MTIxNi4wIOC7DCoASAFQAw%3D%3D&skid=ff69b62b-7a6f-40c1-9049-50fc5f803a3b" target="_blank" rel="noopener noreferrer" class="btn-dark-map" data-map-label="Nhà văn hóa TDP Hữu Thủ 1">
+            <a href="https://maps.app.goo.gl/WWnK7iKXEBF25h467" target="_blank" rel="noopener noreferrer" class="btn-dark-map" id="party-map-link">
               <span>Xem bản đồ</span>
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -785,7 +864,7 @@
       <section class="sec-our-wedding reveal-up" id="sec-ceremony">
         <h2 class="section-serif-title">OUR WEDDING</h2>
 
-        <div class="crimson-ceremony-card">
+        <div class="crimson-ceremony-card side-transition-target" id="ceremony-card-box">
           <div class="crimson-card-border">
             <div class="gold-hy-crest">囍</div>
             <p class="crimson-kicker">TRÂN TRỌNG THÔNG BÁO HÔN LỄ CỦA</p>
@@ -793,24 +872,24 @@
             <div class="crimson-names">
               <h3 class="crimson-script-name">Nguyễn Văn Thắng</h3>
               <span class="crimson-heart">♥</span>
-              <h3 class="crimson-script-name">Cẩm Ngọc Hà</h3>
+              <h3 class="crimson-script-name">Phan Ngọc Hà</h3>
             </div>
 
-            <h4 class="crimson-ceremony-heading">LỄ THÀNH HÔN</h4>
-            <p class="crimson-time">Vào Lúc 09:00</p>
+            <h4 class="crimson-ceremony-heading" id="ceremony-heading">LỄ THÀNH HÔN</h4>
+            <p class="crimson-time" id="ceremony-time">Vào Lúc 09:00</p>
 
             <div class="crimson-date-grid">
-              <span class="cd-side">THỨ SÁU</span>
-              <span class="cd-day">01</span>
-              <span class="cd-side">01 - 2027</span>
+              <span class="cd-side" id="ceremony-weekday">THỨ SÁU</span>
+              <span class="cd-day" id="ceremony-day">01</span>
+              <span class="cd-side" id="ceremony-monthyear">01 - 2027</span>
             </div>
-            <p class="crimson-lunar">(Tức ngày 24 tháng 11 năm Bính Ngọ)</p>
+            <p class="crimson-lunar" id="ceremony-lunar">(Tức ngày 24 tháng 11 năm Bính Ngọ)</p>
 
             <div class="crimson-line"></div>
 
             <p class="crimson-loc-kicker">HÔN LỄ CỬ HÀNH TẠI</p>
-            <h5 class="crimson-loc-title">TƯ GIA NHÀ GÁI</h5>
-            <p class="crimson-loc-addr">Nhà văn hóa TDP Hữu Thủ 1</p>
+            <h5 class="crimson-loc-title" id="ceremony-loc-title">TƯ GIA NHÀ GÁI</h5>
+            <p class="crimson-loc-addr" id="ceremony-loc-addr">Xem chỉ đường trên Google Maps</p>
           </div>
         </div>
       </section>
@@ -884,11 +963,11 @@
 
         <div class="about-pair-row reverse">
           <div class="about-photo-frame">
-            <img src="assets/images/bride.jpg" alt="Cô dâu Cẩm Ngọc Hà" loading="lazy" />
+            <img src="assets/images/bride.jpg" alt="Cô dâu Phan Ngọc Hà" loading="lazy" />
           </div>
           <div class="about-quote-card">
             <span class="about-role">Cô dâu</span>
-            <h3 class="about-script-name">Cẩm Ngọc Hà</h3>
+            <h3 class="about-script-name">Phan Ngọc Hà</h3>
             <p class="about-quote-text">“Giữa thế gian huyên náo, anh là lý do để em mỉm cười mỗi ngày.”</p>
           </div>
         </div>
@@ -965,6 +1044,7 @@
             <div class="rsvp-select-row">
               <select id="rsvp-party" aria-label="Buổi tiệc tham dự">
                 <option value="Tiệc Cưới Nhà Gái (01/01/2027)">Tiệc Cưới Nhà Gái (01/01/2027)</option>
+                <option value="Tiệc Cưới Nhà Trai (01/01/2027)">Tiệc Cưới Nhà Trai (01/01/2027)</option>
               </select>
               <select id="rsvp-guests" aria-label="Số lượng người tham dự">
                 <option value="1 người">SL tham dự: 1 người</option>
@@ -988,7 +1068,7 @@
               <span class="wish-author">- Gia Đình &amp; Bạn Bè -</span>
             </div>
             <div class="wish-quote-card">
-              <p class="wish-text">“Chúc mừng hạnh phúc Nguyễn Văn Thắng và Cẩm Ngọc Hà. Mãi rạng rỡ như ngày hôm nay nhé!”</p>
+              <p class="wish-text">“Chúc mừng hạnh phúc Nguyễn Văn Thắng và Phan Ngọc Hà. Mãi rạng rỡ như ngày hôm nay nhé!”</p>
               <span class="wish-author">- Hội Bạn Thân -</span>
             </div>
           </div>
@@ -1017,25 +1097,25 @@
             </div>
             <div class="gift-qr-box">
               <img src="assets/qr/qr-groom.jpg" alt="QR VietinBank Nguyễn Văn Thắng" class="zoomable-qr" />
-              <button type="button" class="btn-save-qr" data-qr="assets/qr/qr-groom.jpg" data-name="QR-VietinBank-Hoang-Nghiem-Tuan.jpg">Tải ảnh QR</button>
+              <button type="button" class="btn-save-qr" data-qr="assets/qr/qr-groom.jpg" data-name="QR-VietinBank-Nguyen-Van-Thang.jpg">Tải ảnh QR</button>
             </div>
           </div>
 
           <div class="gift-person-card">
             <div class="gift-avatar">
-              <img src="assets/images/bride.jpg" alt="Cô dâu Cẩm Ngọc Hà" loading="lazy" />
+              <img src="assets/images/bride.jpg" alt="Cô dâu Phan Ngọc Hà" loading="lazy" />
             </div>
             <div class="gift-info">
               <span class="gift-role">Cô Dâu</span>
-              <h3 class="gift-name">Cẩm Ngọc Hà</h3>
+              <h3 class="gift-name">Phan Ngọc Hà</h3>
               <p class="gift-bank">
                 <strong>BIDV</strong> (CN Bắc Ninh)<br />
                 STK: <strong>Cập nhật STK</strong>
               </p>
             </div>
             <div class="gift-qr-box">
-              <img src="assets/qr/qr-bride.jpg" alt="QR BIDV Cẩm Ngọc Hà" class="zoomable-qr" />
-              <button type="button" class="btn-save-qr" data-qr="assets/qr/qr-bride.jpg" data-name="QR-BIDV-Cam-Ngoc-Anh.jpg">Tải ảnh QR</button>
+              <img src="assets/qr/qr-bride.jpg" alt="QR BIDV Phan Ngọc Hà" class="zoomable-qr" />
+              <button type="button" class="btn-save-qr" data-qr="assets/qr/qr-bride.jpg" data-name="QR-BIDV-Phan-Ngoc-Ha.jpg">Tải ảnh QR</button>
             </div>
           </div>
         </div>
@@ -1045,10 +1125,10 @@
       <section class="sec-closing reveal-up" id="sec-closing">
         <div class="closing-crimson-block">
           <h2 class="closing-title">LỜI NGỎ</h2>
-          <p class="closing-paragraph">
+          <p class="closing-paragraph" id="closing-paragraph">
             Gửi đến gia đình và bạn bè thân mến,<br />
             Trong ngày trọng đại đặc biệt, chúng mình chính thức bắt đầu một chặng đường mới của cuộc đời. Niềm hạnh phúc và niềm vui càng trọn vẹn hơn khi được sẻ chia cùng mọi người.<br />
-            Chúng mình trân trọng kính mời bạn đến dự lễ cưới tại nhà gái (Nhà văn hóa TDP Hữu Thủ 1) ngày 01/01/2027, cùng chung vui và lưu giữ những khoảnh khắc ý nghĩa bên nhau.
+            Chúng mình trân trọng kính mời bạn đến dự lễ cưới cùng hai gia đình vào ngày 01/01/2027, cùng chung vui và lưu giữ những khoảnh khắc ý nghĩa bên nhau.
           </p>
 
           <div class="closing-duet-photos">
@@ -1059,10 +1139,10 @@
         </div>
 
         <div class="closing-thankyou-photo">
-          <img src="assets/images/hero-couple.jpg" alt="Thank you - Nguyễn Văn Thắng &amp; Cẩm Ngọc Hà" loading="lazy" />
+          <img src="assets/images/hero-couple.jpg" alt="Thank you - Nguyễn Văn Thắng &amp; Phan Ngọc Hà" loading="lazy" />
           <div class="thankyou-overlay">
             <span class="thankyou-script">Thank you!</span>
-            <p class="thankyou-names">Nguyễn Văn Thắng &amp; Cẩm Ngọc Hà • 01.01.2027</p>
+            <p class="thankyou-names">Nguyễn Văn Thắng &amp; Phan Ngọc Hà • 01.01.2027</p>
           </div>
         </div>
       </section>
@@ -1089,6 +1169,134 @@
       if (guestParam && guestParam.trim()) {
         const guestEl = document.getElementById('guest-display-name');
         if (guestEl) guestEl.textContent = guestParam.trim();
+      }
+
+      // Dữ liệu chuyển đổi Nhà Trai / Nhà Gái
+      const SIDE_DATA = {
+        groom: {
+          introText: 'ĐẾN DỰ BUỔI TIỆC VÀ<br />CHUNG VUI CÙNG GIA ĐÌNH NHÀ TRAI CHÚNG TÔI',
+          introSub: 'Nhà văn hóa TDP Hữu Thủ 1 • Ngày 01/01/2027',
+          cardTitle: 'TIỆC CƯỚI NHÀ TRAI',
+          cardTime: 'Vào Lúc 11:00',
+          weekday: 'THỨ SÁU',
+          day: '01',
+          monthYear: '01 - 2027',
+          lunar: '(Tức ngày 24 tháng 11 năm Bính Ngọ)',
+          locLabel: 'ĐỊA ĐIỂM TỔ CHỨC TẠI NHÀ TRAI',
+          locName: 'NHÀ VĂN HÓA TDP HỮU THỦ 1',
+          locAddr: 'Nhà văn hóa TDP Hữu Thủ 1',
+          mapUrl: 'https://www.google.com/maps/place/Nh%C3%A0+v%C4%83n+h%C3%B3a+TDP+H%E1%BB%AFu+Th%E1%BB%A7+1/@21.3540137,105.6015083,17z/data=!3m1!4b1!4m6!3m5!1s0x3134e500562131a1:0x6e7593da73b3a6a8!8m2!3d21.3540087!4d105.6040832!16s%2Fg%2F11y6f_x9tm!18m1!1e1?entry=tts&g_ep=EgoyMDI2MTIxNi4wIOC7DCoASAFQAw%3D%3D&skid=ff69b62b-7a6f-40c1-9049-50fc5f803a3b',
+          ceremonyHeading: 'LỄ THÀNH HÔN',
+          ceremonyTime: 'Vào Lúc 09:00',
+          ceremonyLocTitle: 'TƯ GIA NHÀ TRAI',
+          ceremonyLocAddr: 'Nhà văn hóa TDP Hữu Thủ 1',
+          rsvpValue: 'Tiệc Cưới Nhà Trai (01/01/2027)',
+          toastMsg: 'Đã chuyển sang thiệp Nhà Trai'
+        },
+        bride: {
+          introText: 'ĐẾN DỰ BUỔI TIỆC VÀ<br />CHUNG VUI CÙNG GIA ĐÌNH NHÀ GÁI CHÚNG TÔI',
+          introSub: 'Tư gia Nhà Gái • Ngày 01/01/2027',
+          cardTitle: 'TIỆC CƯỚI NHÀ GÁI',
+          cardTime: 'Vào Lúc 11:00',
+          weekday: 'THỨ SÁU',
+          day: '01',
+          monthYear: '01 - 2027',
+          lunar: '(Tức ngày 24 tháng 11 năm Bính Ngọ)',
+          locLabel: 'ĐỊA ĐIỂM TỔ CHỨC TẠI NHÀ GÁI',
+          locName: 'TƯ GIA NHÀ GÁI',
+          locAddr: 'Xem chỉ đường trên Google Maps',
+          mapUrl: 'https://maps.app.goo.gl/WWnK7iKXEBF25h467',
+          ceremonyHeading: 'LỄ THÀNH HÔN',
+          ceremonyTime: 'Vào Lúc 09:00',
+          ceremonyLocTitle: 'TƯ GIA NHÀ GÁI',
+          ceremonyLocAddr: 'Xem chỉ đường trên Google Maps',
+          rsvpValue: 'Tiệc Cưới Nhà Gái (01/01/2027)',
+          toastMsg: 'Đã chuyển sang thiệp Nhà Gái'
+        }
+      };
+
+      const switchPill = document.getElementById('side-switch-pill');
+      const switchBtns = document.querySelectorAll('.side-switch-btn');
+      const transitionTargets = [
+        document.getElementById('party-intro-block'),
+        document.getElementById('party-card-box'),
+        document.getElementById('ceremony-card-box')
+      ];
+      const mapToast = document.getElementById('map-toast');
+      let currentSide = 'bride';
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!mapToast) return;
+        mapToast.textContent = msg;
+        mapToast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => mapToast.classList.add('hidden'), 2000);
+      }
+
+      function applySide(side, notify = false) {
+        const data = SIDE_DATA[side];
+        if (!data) return;
+        currentSide = side;
+
+        if (switchPill) switchPill.dataset.active = side;
+        switchBtns.forEach(btn => {
+          const isActive = btn.dataset.side === side;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', String(isActive));
+        });
+
+        transitionTargets.forEach(el => el?.classList.add('is-switching'));
+
+        setTimeout(() => {
+          const introTextEl = document.getElementById('party-intro-text');
+          const introSubEl = document.getElementById('party-intro-sub');
+          if (introTextEl) introTextEl.innerHTML = data.introText;
+          if (introSubEl) introSubEl.textContent = data.introSub;
+
+          document.getElementById('party-card-title').textContent = data.cardTitle;
+          document.getElementById('party-card-time').textContent = data.cardTime;
+          document.getElementById('party-card-weekday').textContent = data.weekday;
+          document.getElementById('party-card-day').textContent = data.day;
+          document.getElementById('party-card-monthyear').textContent = data.monthYear;
+          document.getElementById('party-card-lunar').textContent = data.lunar;
+          document.getElementById('party-loc-label').textContent = data.locLabel;
+          document.getElementById('party-loc-name').textContent = data.locName;
+          document.getElementById('party-loc-addr').textContent = data.locAddr;
+
+          const mapLink = document.getElementById('party-map-link');
+          if (mapLink) mapLink.href = data.mapUrl;
+
+          document.getElementById('ceremony-heading').textContent = data.ceremonyHeading;
+          document.getElementById('ceremony-time').textContent = data.ceremonyTime;
+          document.getElementById('ceremony-weekday').textContent = data.weekday;
+          document.getElementById('ceremony-day').textContent = data.day;
+          document.getElementById('ceremony-monthyear').textContent = data.monthYear;
+          document.getElementById('ceremony-lunar').textContent = data.lunar;
+          document.getElementById('ceremony-loc-title').textContent = data.ceremonyLocTitle;
+          document.getElementById('ceremony-loc-addr').textContent = data.ceremonyLocAddr;
+
+          const rsvpPartySelect = document.getElementById('rsvp-party');
+          if (rsvpPartySelect) rsvpPartySelect.value = data.rsvpValue;
+
+          transitionTargets.forEach(el => el?.classList.remove('is-switching'));
+          if (notify) showToast(data.toastMsg);
+        }, 280);
+      }
+
+      switchBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetSide = btn.dataset.side;
+          if (targetSide && targetSide !== currentSide) {
+            applySide(targetSide, true);
+          }
+        });
+      });
+
+      // Cho phép chọn mặc định qua URL ?side=groom hoặc ?side=bride
+      const sideParam = params.get('side');
+      if (sideParam === 'groom' || sideParam === 'bride') {
+        applySide(sideParam, false);
       }
 
       const bgMusic = document.getElementById('bg-music');
@@ -1294,3 +1502,9 @@
   </script>
 </body>
 </html>
+'''
+
+with open("index-v2.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Saved index-v2.html successfully")
