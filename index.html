@@ -337,59 +337,73 @@
       opacity: 0; transform: translateY(8px);
     }
 
-    /* 3. Khung Tiệc Cưới họa tiết vàng + đèn lồng Phúc giống ảnh 3 */
+    /* 3. Khung Tiệc Cưới nhiều họa tiết hơn (trúc, quạt, góc Vạn, đèn lồng Phúc, hoa văn trong khung) */
     .sec-party-ornate {
-      padding: 6px 14px 36px; text-align: center;
+      padding: 6px 14px 34px; text-align: center;
     }
     .party-outer-frame {
       position: relative;
       background: #FCFBF8;
-      padding: 36px 22px 30px;
+      padding: 36px 20px 30px;
       border-top: 2px solid #9A7B3E;
       border-right: 2px solid #9A7B3E;
+      border-left: 1px solid rgba(154, 123, 62, 0.25);
+      border-bottom: 1px solid rgba(154, 123, 62, 0.25);
       box-shadow: 0 10px 26px rgba(88, 18, 18, 0.06);
+      overflow: hidden;
+    }
+    .party-inner-pattern {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.65;
     }
     .party-corner-fret {
-      position: absolute; top: 0; right: 0; width: 46px; height: 46px; pointer-events: none;
+      position: absolute; top: 0; right: 0; width: 54px; height: 54px; pointer-events: none; z-index: 2;
     }
     .party-branch-deco {
-      position: absolute; top: -4px; left: -2px; width: 118px; height: 150px; pointer-events: none; opacity: 0.9;
+      position: absolute; top: -4px; left: -2px; width: 132px; height: 165px; pointer-events: none; opacity: 0.95; z-index: 2;
     }
     .lantern-deco {
-      position: absolute; bottom: 26px; width: 34px; height: 135px; pointer-events: none;
+      position: absolute; bottom: 20px; width: 36px; height: 146px; pointer-events: none; z-index: 2;
     }
-    .lantern-deco.left { left: 4px; }
-    .lantern-deco.right { right: 4px; }
+    .lantern-deco.left { left: 2px; }
+    .lantern-deco.right { right: 2px; }
 
     .party-card-title {
-      font-family: var(--font-sans); font-size: 1.25rem; color: #7C2B20;
-      letter-spacing: 0.08em; font-weight: 500; text-transform: uppercase;
+      position: relative; z-index: 2;
+      font-family: var(--font-sans); font-size: 1.24rem; color: #7C2B20;
+      letter-spacing: 0.1em; font-weight: 500; text-transform: uppercase;
     }
     .party-card-time {
-      font-size: 0.92rem; font-weight: 700; color: #3A3A3A; margin-top: 6px;
+      position: relative; z-index: 2;
+      font-size: 0.94rem; font-weight: 700; color: #3A3A3A; margin-top: 6px;
     }
     .party-date-grid {
+      position: relative; z-index: 2;
       display: flex; align-items: center; justify-content: center; gap: 14px; margin: 12px 0 8px;
     }
     .pd-side {
       font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; color: #3A3A3A;
       border-top: 1px solid #7C2B20; border-bottom: 1px solid #7C2B20;
-      padding: 4px 12px; min-width: 90px;
+      padding: 4px 12px; min-width: 90px; background: rgba(252, 251, 248, 0.85);
     }
     .pd-day {
-      font-family: var(--font-serif); font-size: 2.65rem; font-weight: 700;
+      font-family: var(--font-serif); font-size: 2.7rem; font-weight: 700;
       color: #6E2318; line-height: 1;
     }
     .party-lunar {
+      position: relative; z-index: 2;
       font-size: 0.78rem; font-style: italic; color: #4A4A4A; margin-bottom: 18px;
     }
     .party-loc-inner-box {
       border: 1.5px solid #6E2318; border-radius: 8px;
-      padding: 18px 14px 20px; margin: 0 22px; background: rgba(255, 255, 255, 0.72);
+      padding: 18px 14px 20px; margin: 0 24px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(252, 248, 242, 0.94) 100%);
+      box-shadow: inset 0 0 0 3px rgba(154, 123, 62, 0.16);
       position: relative; z-index: 2;
     }
     .party-loc-label {
-      font-size: 0.8rem; letter-spacing: 0.08em; color: #4A4A4A; font-weight: 500;
+      font-size: 0.78rem; letter-spacing: 0.1em; color: #4A4A4A; font-weight: 500;
     }
     .party-loc-name {
       font-family: var(--font-serif); font-size: 1.08rem; font-weight: 700;
@@ -405,7 +419,7 @@
     }
     .btn-dark-map:hover { background: #4A110C; transform: translateY(-1px); }
 
-    /* 4. Our Wedding - Nền gấm đỏ chiều sâu giống ảnh 1 (kèm fallback ảnh nền nếu có) */
+    /* 4. Our Wedding - Đỏ nhạt & ấm hơn giống hình đầu, chữ Hỷ to hơn */
     .sec-our-wedding {
       padding: 12px 14px 36px; text-align: center; position: relative;
     }
@@ -428,24 +442,24 @@
     }
     .crimson-ceremony-card {
       position: relative; overflow: hidden;
-      background-color: #6B1418;
+      background-color: #9A262B;
       background-image:
-        radial-gradient(ellipse at 50% 45%, rgba(168, 34, 42, 0.36) 0%, rgba(74, 11, 14, 0.88) 78%),
-        radial-gradient(circle at 88% 12%, rgba(235, 190, 120, 0.18) 0%, transparent 36%),
-        radial-gradient(circle at 14% 88%, rgba(190, 48, 52, 0.28) 0%, transparent 45%),
-        linear-gradient(160deg, #8F1B21 0%, #681216 52%, #470A0D 100%);
-      color: #FFFFFF; padding: 32px 18px 36px;
+        radial-gradient(ellipse at 50% 42%, rgba(206, 62, 68, 0.38) 0%, rgba(124, 24, 29, 0.82) 78%),
+        radial-gradient(circle at 88% 12%, rgba(245, 212, 150, 0.22) 0%, transparent 38%),
+        radial-gradient(circle at 14% 88%, rgba(214, 78, 82, 0.25) 0%, transparent 45%),
+        linear-gradient(160deg, #B53238 0%, #932227 52%, #74181D 100%);
+      color: #FFFFFF; padding: 34px 18px 36px;
       box-shadow:
-        inset 0 0 42px rgba(25, 3, 5, 0.55),
-        0 16px 34px rgba(72, 12, 15, 0.34);
+        inset 0 0 36px rgba(62, 9, 12, 0.32),
+        0 14px 30px rgba(110, 20, 24, 0.22);
     }
     .crimson-damask-layer {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      pointer-events: none; z-index: 1; opacity: 0.92;
+      pointer-events: none; z-index: 1; opacity: 0.78;
     }
     .crimson-vignette-overlay {
       position: absolute; inset: 0; pointer-events: none; z-index: 1;
-      box-shadow: inset 0 0 54px rgba(28, 3, 5, 0.65);
+      box-shadow: inset 0 0 38px rgba(58, 8, 11, 0.34);
     }
     .gold-firework-deco {
       position: absolute; top: -6px; right: -14px; width: 118px; height: 118px;
@@ -453,35 +467,37 @@
     }
     .gold-cloud-deco {
       position: absolute; bottom: -6px; left: -10px; width: 190px; height: 105px;
-      opacity: 0.52; pointer-events: none; z-index: 2;
+      opacity: 0.56; pointer-events: none; z-index: 2;
     }
     .gold-hy-circle {
-      width: 74px; height: 74px; margin: 0 auto 14px; position: relative; z-index: 3;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+      width: 96px; height: 96px; margin: 0 auto 14px; position: relative; z-index: 3;
+      filter: drop-shadow(0 4px 10px rgba(45, 5, 7, 0.28));
     }
     .crimson-kicker {
-      font-size: 0.77rem; font-weight: 700; letter-spacing: 0.09em; font-style: italic;
-      color: #FFF7F0; margin-bottom: 12px; position: relative; z-index: 3;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      font-family: var(--font-serif); font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.11em; font-style: italic;
+      color: #FFF9F2; margin-bottom: 12px; position: relative; z-index: 3;
+      text-shadow: 0 1px 5px rgba(45, 5, 7, 0.35);
     }
     .crimson-names { margin: 10px 0 16px; position: relative; z-index: 3; }
     .crimson-script-name {
-      font-family: var(--font-script); font-size: 2.42rem; font-weight: 400;
-      color: #FFFFFF; line-height: 1.15;
-      text-shadow: 0 3px 10px rgba(32, 4, 6, 0.62);
+      font-family: var(--font-script); font-size: 2.62rem; font-weight: 400;
+      color: #FFFFFF; line-height: 1.12;
+      text-shadow: 0 2px 8px rgba(45, 5, 7, 0.42);
     }
     .crimson-heart-white {
-      font-size: 1.55rem; color: #FFFFFF; margin: 4px 0; display: block;
-      text-shadow: 0 2px 8px rgba(32, 4, 6, 0.55);
+      font-size: 1.5rem; color: #FFFFFF; margin: 4px 0; display: block;
+      text-shadow: 0 2px 6px rgba(45, 5, 7, 0.38);
     }
     .crimson-ceremony-heading {
-      font-family: var(--font-sans); font-size: 1.16rem; font-weight: 600;
-      letter-spacing: 0.12em; color: #FFFFFF; margin-top: 8px; position: relative; z-index: 3;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      font-family: var(--font-serif); font-size: 1.24rem; font-weight: 600;
+      letter-spacing: 0.16em; color: #FFFFFF; margin-top: 8px; position: relative; z-index: 3;
+      text-shadow: 0 2px 6px rgba(45, 5, 7, 0.35);
     }
     .crimson-time {
-      font-size: 0.92rem; font-weight: 700; margin-top: 4px; position: relative; z-index: 3;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      font-family: var(--font-sans); font-size: 0.92rem; font-weight: 700;
+      margin-top: 4px; position: relative; z-index: 3;
+      text-shadow: 0 1px 5px rgba(45, 5, 7, 0.35);
     }
     .crimson-date-grid {
       display: flex; align-items: center; justify-content: center; gap: 12px;
@@ -489,33 +505,33 @@
     }
     .cd-side {
       font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: #FFFFFF;
-      border-top: 1px solid rgba(255, 244, 224, 0.8); border-bottom: 1px solid rgba(255, 244, 224, 0.8);
+      border-top: 1px solid rgba(255, 248, 236, 0.85); border-bottom: 1px solid rgba(255, 248, 236, 0.85);
       padding: 4px 10px; min-width: 90px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 1px 4px rgba(45, 5, 7, 0.35);
     }
     .cd-day {
-      font-family: var(--font-serif); font-size: 2.7rem; font-weight: 700; color: #FFFFFF; line-height: 1;
-      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+      font-family: var(--font-serif); font-size: 2.75rem; font-weight: 700; color: #FFFFFF; line-height: 1;
+      text-shadow: 0 2px 8px rgba(45, 5, 7, 0.4);
     }
     .crimson-lunar {
-      font-size: 0.78rem; font-style: italic; color: rgba(255, 248, 240, 0.95);
+      font-size: 0.78rem; font-style: italic; color: rgba(255, 250, 244, 0.96);
       margin-bottom: 16px; position: relative; z-index: 3;
-      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 1px 4px rgba(45, 5, 7, 0.35);
     }
     .crimson-loc-kicker {
-      font-size: 0.76rem; font-weight: 600; letter-spacing: 0.09em;
-      color: #FFF7F0; position: relative; z-index: 3;
-      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+      font-size: 0.76rem; font-weight: 600; letter-spacing: 0.1em;
+      color: #FFF9F2; position: relative; z-index: 3;
+      text-shadow: 0 1px 4px rgba(45, 5, 7, 0.35);
     }
     .crimson-loc-title {
-      font-family: var(--font-sans); font-size: 1.06rem; font-weight: 700;
-      margin-top: 4px; letter-spacing: 0.07em; position: relative; z-index: 3;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700;
+      margin-top: 4px; letter-spacing: 0.08em; position: relative; z-index: 3;
+      text-shadow: 0 2px 6px rgba(45, 5, 7, 0.38);
     }
     .crimson-loc-addr {
-      font-size: 0.8rem; color: rgba(255, 255, 255, 0.96); margin-top: 6px;
+      font-size: 0.8rem; color: rgba(255, 255, 255, 0.97); margin-top: 6px;
       line-height: 1.45; position: relative; z-index: 3;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 1px 5px rgba(45, 5, 7, 0.4);
     }
 
     /* 5. Lịch Tháng 01/2027 & Đếm ngược */
@@ -929,6 +945,17 @@
       <!-- 3. Khung Tiệc Cưới họa tiết cành trúc, quạt & đèn lồng Phúc giống ảnh 3 -->
       <section class="sec-party-ornate reveal-up" id="sec-party">
         <div class="party-outer-frame side-transition-target" id="party-card-box">
+          <!-- Họa tiết nền chìm bên trong khung Tiệc Cưới -->
+          <svg class="party-inner-pattern" viewBox="0 0 420 420" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <pattern id="party-lattice" width="44" height="44" patternUnits="userSpaceOnUse">
+                <path d="M22 0 L44 22 L22 44 L0 22 Z" fill="none" stroke="#9A7B3E" stroke-width="0.6" opacity="0.24"/>
+                <circle cx="22" cy="22" r="2.2" fill="#9A7B3E" opacity="0.22"/>
+              </pattern>
+            </defs>
+            <rect width="420" height="420" fill="url(#party-lattice)"/>
+            <rect x="10" y="10" width="400" height="400" fill="none" stroke="#9A7B3E" stroke-width="0.9" stroke-dasharray="6 4" opacity="0.35"/>
+          </svg>
           <!-- Họa tiết góc phải kiểu chữ Vạn vàng đồng -->
           <svg class="party-corner-fret" viewBox="0 0 60 60" fill="none" stroke="#9A7B3E" stroke-width="2">
             <path d="M0 4h56v56M10 14h36v36M20 4v20H46M46 24v16H28"/>
@@ -1041,12 +1068,12 @@
             <circle cx="92" cy="74" r="14" stroke-dasharray="2 3" opacity="0.5"/>
           </svg>
 
-          <!-- Huy hiệu 囍 vàng đồng viền đôi -->
+          <!-- Huy hiệu 囍 vàng đồng to & nổi bật hơn -->
           <div class="gold-hy-circle" aria-hidden="true">
-            <svg viewBox="0 0 100 100" width="74" height="74">
-              <circle cx="50" cy="50" r="45" fill="rgba(55, 7, 10, 0.35)" stroke="#DFC384" stroke-width="3.2"/>
-              <circle cx="50" cy="50" r="39" fill="none" stroke="#F5DFAC" stroke-width="1" stroke-dasharray="3 2" opacity="0.75"/>
-              <text x="50" y="70" text-anchor="middle" font-family="serif" font-size="60" font-weight="900" fill="#E6C785">囍</text>
+            <svg viewBox="0 0 120 120" width="96" height="96">
+              <circle cx="60" cy="60" r="54" fill="rgba(92, 16, 20, 0.28)" stroke="#E6C785" stroke-width="3.5"/>
+              <circle cx="60" cy="60" r="47" fill="none" stroke="#F5DFAC" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.82"/>
+              <text x="60" y="88" text-anchor="middle" font-family="serif" font-size="78" font-weight="900" fill="#F2D79B">囍</text>
             </svg>
           </div>
 
