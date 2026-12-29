@@ -568,44 +568,137 @@
     .cd-val { display: block; font-family: var(--font-serif); font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
     .cd-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.9; }
 
-    /* 6. Sweet Wedding */
-    .sec-sweet-wedding { padding: 14px 20px 34px; }
-    .sweet-top-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .sweet-circle-accent { width: 14px; height: 14px; border-radius: 50%; background: var(--crimson); }
-    .sweet-title { font-family: var(--font-serif); font-size: 1.15rem; letter-spacing: 0.18em; color: var(--crimson); }
-    .sweet-split-grid { display: flex; flex-direction: column; gap: 14px; }
-    .sweet-row-top, .sweet-row-bottom {
-      display: grid; grid-template-columns: 0.85fr 1.5fr; gap: 12px; align-items: center;
+    /* 6. Sweet Wedding - Bố cục dải đỏ gạch lệch phải, khung ảnh viền kép, cụm tim nổi */
+    .sec-sweet-wedding {
+      padding: 16px 14px 28px; position: relative; overflow: hidden;
     }
-    .sweet-row-bottom { grid-template-columns: 1.5fr 0.85fr; }
-    .sweet-phrase-left, .sweet-phrase-right {
-      font-family: var(--font-serif); font-size: 1.45rem; font-weight: 700;
-      color: var(--crimson); line-height: 1.15; letter-spacing: 0.08em;
+    .sweet-top-header {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px; padding-top: 8px;
     }
-    .sweet-phrase-left span, .sweet-phrase-right span { display: block; }
-    .sweet-phrase-right { text-align: right; }
-    .sweet-photo-top, .sweet-photo-bottom {
-      height: 245px; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-card); background: #EAE3DA;
+    .sweet-circle-accent {
+      position: absolute; left: 2px; top: -4px; width: 64px; height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #F8ECEA, #D8A8A4);
+      opacity: 0.78; pointer-events: none;
     }
-    .sweet-photo-top img, .sweet-photo-bottom img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
+    .sweet-sparkles {
+      position: absolute; left: 54px; top: -12px; width: 52px; height: 34px;
+      pointer-events: none; z-index: 2;
+    }
+    .sweet-title {
+      position: relative; z-index: 2;
+      font-family: var(--font-serif); font-size: 1.48rem; letter-spacing: 0.24em;
+      color: #7D362D; font-weight: 500; text-transform: uppercase;
+    }
+    .sweet-editorial-stage {
+      position: relative; min-height: 610px; padding: 6px 0 18px;
+    }
+    .sweet-crimson-band {
+      position: absolute; top: 10px; right: 0; width: 47%; bottom: 0;
+      background: linear-gradient(180deg, #8B3A32 0%, #7C2F27 55%, #6F2720 100%);
+      z-index: 0;
+    }
+    .sweet-hy-mini {
+      position: absolute; top: 16px; left: 16px;
+      font-family: serif; font-size: 1.35rem; color: #E25A62; z-index: 2;
+      line-height: 1;
+    }
+    .sweet-phrase-left {
+      position: relative; z-index: 2;
+      width: 44%; padding: 54px 8px 0 12px; text-align: center;
+      font-family: var(--font-sans); font-size: 1.78rem; font-weight: 500;
+      color: #8E433A; line-height: 1.32; letter-spacing: 0.14em;
+    }
+    .sweet-phrase-left span { display: block; }
+    .sweet-photo-top {
+      position: absolute; top: 24px; right: 16px; width: 55%; height: 215px;
+      z-index: 2; background: #FFFFFF; padding: 5px;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 10px 24px rgba(36, 8, 8, 0.22);
+    }
+    .sweet-photo-top img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
+    .sweet-photo-bottom {
+      position: relative; z-index: 2;
+      width: 60%; height: 345px; margin-top: 34px; margin-left: 2px;
+      background: #FFFFFF; box-shadow: 0 12px 26px rgba(36, 8, 8, 0.2);
+      overflow: hidden;
+    }
+    .sweet-photo-bottom img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
+    .sweet-hearts-cluster {
+      position: absolute; right: 8px; top: 312px; width: 132px; height: 112px;
+      z-index: 3; pointer-events: none;
+    }
+    .sweet-phrase-right {
+      position: absolute; right: 8px; bottom: 132px; width: 42%; z-index: 3;
+      text-align: center;
+      font-family: var(--font-sans); font-size: 1.65rem; font-weight: 400;
+      color: #F6ECE8; line-height: 1.35; letter-spacing: 0.14em;
+      text-shadow: 0 2px 8px rgba(42, 8, 8, 0.35);
+    }
+    .sweet-phrase-right span { display: block; }
 
-    /* 7. About Us */
-    .sec-about-us { padding: 14px 20px 34px; text-align: center; }
-    .about-pair-row {
-      display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px;
-      align-items: center; margin-bottom: 18px; text-align: left;
+    /* 7. About Us - Khung viền mảnh đỏ gạch & chữ script đậm nét */
+    .sec-about-us { padding: 18px 14px 34px; text-align: center; position: relative; }
+    .about-header {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
     }
-    .about-pair-row.reverse { grid-template-columns: 1.15fr 1fr; text-align: right; }
+    .about-circle-accent {
+      position: absolute; left: 2px; top: -8px; width: 64px; height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #F8ECEA, #D8A8A4);
+      opacity: 0.78; pointer-events: none;
+    }
+    .about-sparkles {
+      position: absolute; left: 54px; top: -16px; width: 52px; height: 34px;
+      pointer-events: none; z-index: 2;
+    }
+    .about-header .section-script-heading {
+      position: relative; z-index: 2; margin-bottom: 0;
+      font-size: 2.35rem; color: #7D362D;
+    }
+    .about-pair-row {
+      position: relative;
+      display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 0;
+      align-items: center; margin-bottom: 26px; text-align: center;
+    }
+    .about-pair-row.reverse { grid-template-columns: 0.96fr 1.04fr; }
     .about-pair-row.reverse .about-photo-frame { order: 2; }
     .about-photo-frame {
-      height: 235px; border-radius: 14px; overflow: hidden;
-      border: 3px solid #FFF; box-shadow: var(--shadow-card); background: #EAE3DA;
+      position: relative; z-index: 2;
+      height: 255px; overflow: hidden;
+      box-shadow: 0 10px 24px rgba(42, 12, 12, 0.16); background: #EAE3DA;
     }
     .about-photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
-    .about-role { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-muted); font-weight: 600; }
-    .about-script-name { font-family: var(--font-script); font-size: 1.95rem; color: var(--crimson); line-height: 1.15; margin: 2px 0 6px; }
-    .about-quote-text { font-size: 0.8rem; font-style: italic; color: var(--ink); line-height: 1.55; }
-
+    .about-quote-card {
+      position: relative; z-index: 1;
+      border: 1.5px solid #7D362D; background: #FCFBF8;
+      padding: 20px 14px; min-height: 206px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .about-pair-row:not(.reverse) .about-quote-card { margin-left: -4px; padding-left: 18px; }
+    .about-pair-row.reverse .about-quote-card { margin-right: -4px; padding-right: 18px; }
+    .about-role {
+      font-family: var(--font-serif); font-size: 0.86rem; color: #7D362D;
+      font-weight: 700; letter-spacing: 0.04em;
+    }
+    .about-script-name {
+      font-family: var(--font-script); font-size: 2.15rem; color: #7D362D;
+      line-height: 1.1; margin: 4px 0 8px;
+    }
+    .about-quote-text {
+      font-family: var(--font-sans); font-size: 0.78rem; font-style: normal;
+      color: #6E6A67; line-height: 1.55; max-width: 185px;
+    }
+    .about-ring-deco {
+      position: absolute; right: 2px; bottom: -20px; width: 76px; height: 64px;
+      z-index: 4; pointer-events: none;
+    }
+    .about-bouquet-deco {
+      position: absolute; left: -6px; bottom: -20px; width: 74px; height: 74px;
+      z-index: 4; pointer-events: none;
+    }
     /* 8. Album */
     .sec-album { padding: 14px 20px 34px; text-align: center; }
     .album-poem { font-family: var(--font-serif); font-style: italic; font-size: 0.92rem; color: var(--ink-muted); }
@@ -1139,44 +1232,88 @@
       <section class="sec-sweet-wedding reveal-up" id="sec-sweet">
         <div class="sweet-top-header">
           <span class="sweet-circle-accent" aria-hidden="true"></span>
+          <svg class="sweet-sparkles" viewBox="0 0 80 56" fill="none" aria-hidden="true">
+            <path d="M24 6 L27 15 L36 18 L27 21 L24 30 L21 21 L12 18 L21 15 Z" fill="#F2C8B8" opacity="0.88"/>
+            <path d="M56 14 L58 20 L64 22 L58 24 L56 30 L54 24 L48 22 L54 20 Z" fill="#E8B89A" opacity="0.8"/>
+            <circle cx="42" cy="9" r="2" fill="#E5B79B" opacity="0.85"/>
+          </svg>
           <h2 class="sweet-title">SWEET WEDDING</h2>
         </div>
 
-        <div class="sweet-split-grid">
-          <div class="sweet-row-top">
-            <div class="sweet-phrase-left"><span>MARRY</span><span>ME?</span></div>
-            <div class="sweet-photo-top"><img src="assets/images/album-4.jpg" alt="Marry Me" loading="lazy" /></div>
+        <div class="sweet-editorial-stage">
+          <div class="sweet-crimson-band" aria-hidden="true"></div>
+          <span class="sweet-hy-mini" aria-hidden="true">囍</span>
+
+          <div class="sweet-phrase-left"><span>MARRY</span><span>ME?</span></div>
+
+          <div class="sweet-photo-top">
+            <img src="assets/images/album-4.jpg" alt="Marry Me" loading="lazy" />
           </div>
-          <div class="sweet-row-bottom">
-            <div class="sweet-photo-bottom"><img src="assets/images/album-5.jpg" alt="Yes I Do" loading="lazy" /></div>
-            <div class="sweet-phrase-right"><span>YES!</span><span>I DO</span></div>
+
+          <div class="sweet-photo-bottom">
+            <img src="assets/images/album-5.jpg" alt="Yes I Do" loading="lazy" />
           </div>
+
+          <svg class="sweet-hearts-cluster" viewBox="0 0 180 150" aria-hidden="true">
+            <defs>
+              <linearGradient id="heart-grad-main" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E67A7A"/>
+                <stop offset="100%" stop-color="#A83A32"/>
+              </linearGradient>
+            </defs>
+            <path d="M108 66 C108 42, 74 36, 66 56 C58 36, 24 42, 24 66 C24 98, 66 118, 66 132 C66 118, 108 98, 108 66 Z" fill="url(#heart-grad-main)" opacity="0.92"/>
+            <path d="M162 88 C162 72, 140 68, 135 81 C130 68, 108 72, 108 88 C108 108, 135 121, 135 130 C135 121, 162 108, 162 88 Z" fill="#A23931" opacity="0.88"/>
+            <path d="M44 92 C44 82, 30 79, 27 87 C24 79, 10 82, 10 92 C10 105, 27 113, 27 119 C27 113, 44 105, 44 92 Z" fill="#D46664" opacity="0.72"/>
+          </svg>
+
+          <div class="sweet-phrase-right"><span>YES!</span><span>I DO</span></div>
         </div>
       </section>
 
       <!-- 7. About Us -->
       <section class="sec-about-us reveal-up" id="sec-about">
-        <h2 class="section-script-heading">About us</h2>
+        <div class="about-header">
+          <span class="about-circle-accent" aria-hidden="true"></span>
+          <svg class="about-sparkles" viewBox="0 0 80 56" fill="none" aria-hidden="true">
+            <path d="M24 6 L27 15 L36 18 L27 21 L24 30 L21 21 L12 18 L21 15 Z" fill="#F2C8B8" opacity="0.88"/>
+            <path d="M56 14 L58 20 L64 22 L58 24 L56 30 L54 24 L48 22 L54 20 Z" fill="#E8B89A" opacity="0.8"/>
+          </svg>
+          <h2 class="section-script-heading">About us</h2>
+        </div>
 
         <div class="about-pair-row">
           <div class="about-photo-frame"><img src="assets/images/groom.jpg" alt="Chú rể Nguyễn Văn Thắng" loading="lazy" /></div>
           <div class="about-quote-card">
-            <span class="about-role">Chú rể</span>
-            <h3 class="about-script-name">Nguyễn Văn Thắng</h3>
-            <p class="about-quote-text">“Khoảnh khắc gặp được em, anh đã quyết định sẽ cùng em đi đến hết cuộc đời.”</p>
+            <span class="about-role">Chú Rể</span>
+            <h3 class="about-script-name">Văn Thắng</h3>
+            <p class="about-quote-text">Khoảnh khắc gặp được em, anh đã quyết định sẽ cùng em đi đến hết cuộc đời.</p>
           </div>
+          <svg class="about-ring-deco" viewBox="0 0 90 76" fill="none" aria-hidden="true">
+            <rect x="14" y="28" width="58" height="38" rx="6" fill="#F7C9C4" stroke="#D99B96" stroke-width="1.5"/>
+            <path d="M14 34 L43 50 L72 34" stroke="#D99B96" stroke-width="1.5"/>
+            <circle cx="43" cy="24" r="11" fill="none" stroke="#E5B74B" stroke-width="3.5"/>
+            <polygon points="43,7 48,14 43,18 38,14" fill="#9EE2F8" stroke="#5AA7C4" stroke-width="1"/>
+          </svg>
         </div>
 
         <div class="about-pair-row reverse">
           <div class="about-photo-frame"><img src="assets/images/bride.jpg" alt="Cô dâu Phan Ngọc Hà" loading="lazy" /></div>
           <div class="about-quote-card">
-            <span class="about-role">Cô dâu</span>
-            <h3 class="about-script-name">Phan Ngọc Hà</h3>
-            <p class="about-quote-text">“Giữa thế gian huyên náo, anh là lý do để em mỉm cười mỗi ngày.”</p>
+            <span class="about-role">Cô Dâu</span>
+            <h3 class="about-script-name">Ngọc Hà</h3>
+            <p class="about-quote-text">Giữa thế gian huyên náo, anh là lý do để em mỉm cười mỗi ngày.</p>
           </div>
+          <svg class="about-bouquet-deco" viewBox="0 0 90 90" fill="none" aria-hidden="true">
+            <path d="M44 48 L22 80 M44 48 L44 82 M44 48 L66 80" stroke="#4D8B52" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="28" cy="44" r="10" fill="#F5A3B2"/>
+            <circle cx="46" cy="34" r="12" fill="#F9BCC7"/>
+            <circle cx="62" cy="48" r="10" fill="#EE8D9E"/>
+            <circle cx="44" cy="52" r="10" fill="#FCD0D8"/>
+            <circle cx="34" cy="58" r="7" fill="#88C48B"/>
+            <circle cx="56" cy="58" r="7" fill="#77B57A"/>
+          </svg>
         </div>
       </section>
-
       <!-- 8. Album Ảnh Cưới -->
       <section class="sec-album reveal-up" id="sec-album">
         <p class="album-poem">“Hôm nay là chúng ta đó,<br />Yêu một người, chọn một người thương.”</p>
