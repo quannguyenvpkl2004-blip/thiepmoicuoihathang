@@ -32,18 +32,18 @@
 
   <style>
     :root {
-      --bg-outer: #EFE6DA;
-      --bg-paper: #FAF5EE;
-      --bg-card: #FFFDF9;
-      --crimson: #8E1C24;
-      --crimson-dark: #6D1118;
-      --crimson-soft: #B5333C;
-      --gold: #C79A52;
-      --gold-light: #E8D2A6;
-      --ink: #2C2220;
-      --ink-muted: #6C5D58;
-      --border-soft: rgba(142, 28, 36, 0.22);
-      --shadow-card: 0 12px 34px rgba(58, 22, 24, 0.09);
+      --bg-outer: #E3EEF5;
+      --bg-paper: #F4F9FC;
+      --bg-card: #FFFFFF;
+      --crimson: #155E8A;
+      --crimson-dark: #0D3E5E;
+      --crimson-soft: #267FB5;
+      --gold: #D4B475;
+      --gold-light: #DCEEF8;
+      --ink: #172B3A;
+      --ink-muted: #526B7E;
+      --border-soft: rgba(21, 94, 138, 0.22);
+      --shadow-card: 0 12px 34px rgba(15, 58, 88, 0.10);
       --font-script: 'Great Vibes', 'Alex Brush', cursive;
       --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -52,7 +52,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
-      background: radial-gradient(circle at top, #F6EFE6 0%, var(--bg-outer) 100%);
+      background: radial-gradient(circle at top, #F9FCFE 0%, var(--bg-outer) 100%);
       color: var(--ink);
       font-family: var(--font-sans);
       line-height: 1.6;
@@ -89,7 +89,7 @@
       border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.7);
       background: var(--crimson); color: #FFF8F0;
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; box-shadow: 0 6px 18px rgba(142, 28, 36, 0.35);
+      cursor: pointer; box-shadow: 0 6px 18px rgba(21, 94, 138, 0.35);
       transition: transform 0.25s ease, background 0.25s ease;
     }
     .floating-music-btn { top: 16px; left: 16px; }
@@ -102,7 +102,7 @@
     }
     .floating-music-btn.playing .music-slash { opacity: 0; }
     @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(142, 28, 36, 0.55); }
+      0% { box-shadow: 0 0 0 0 rgba(21, 94, 138, 0.55); }
       70% { box-shadow: 0 0 0 12px rgba(142, 28, 36, 0); }
       100% { box-shadow: 0 0 0 0 rgba(142, 28, 36, 0); }
     }
@@ -112,7 +112,7 @@
       pointer-events: none; overflow: hidden;
     }
     .curtain-half {
-      width: 50%; height: 100%; background: linear-gradient(160deg, #981D26 0%, #6E1017 100%);
+      width: 50%; height: 100%; background: linear-gradient(160deg, #1D75A8 0%, #0E4366 100%);
       position: relative; overflow: hidden;
       transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
     }
@@ -132,7 +132,7 @@
     }
     .invitation-column {
       width: 100%; max-width: 480px; background: var(--bg-paper);
-      box-shadow: 0 0 50px rgba(56, 24, 24, 0.12);
+      box-shadow: 0 0 50px rgba(15, 58, 88, 0.13);
       position: relative; overflow: hidden;
     }
 
@@ -149,7 +149,7 @@
 
     .sec-envelope {
       position: relative; padding: 48px 22px 34px; text-align: center;
-      background: linear-gradient(180deg, #FDF9F3 0%, var(--bg-paper) 100%);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-paper) 100%);
     }
     .env-label-top {
       font-family: var(--font-serif); font-size: 0.95rem; letter-spacing: 0.28em;
@@ -167,8 +167,8 @@
       cursor: pointer; perspective: 1000px; user-select: none;
     }
     .env-back {
-      position: absolute; inset: 0; background: #741219; border-radius: 8px;
-      box-shadow: 0 14px 28px rgba(90, 14, 20, 0.28);
+      position: absolute; inset: 0; background: #0F4568; border-radius: 8px;
+      box-shadow: 0 14px 28px rgba(13, 62, 94, 0.28);
     }
     .env-photo-card {
       position: absolute; left: 16px; right: 16px; bottom: 12px; height: 172px;
@@ -183,15 +183,15 @@
     .env-front-left, .env-front-right, .env-front-bottom {
       position: absolute; inset: 0; pointer-events: none; z-index: 3; border-radius: 8px;
     }
-    .env-front-left { background: linear-gradient(135deg, #9B1E27 50%, transparent 50.5%); }
-    .env-front-right { background: linear-gradient(225deg, #931B24 50%, transparent 50.5%); }
+    .env-front-left { background: linear-gradient(135deg, #1A6B9C 50%, transparent 50.5%); }
+    .env-front-right { background: linear-gradient(225deg, #155E8A 50%, transparent 50.5%); }
     .env-front-bottom {
-      background: linear-gradient(0deg, #83161E 48%, transparent 48.5%);
+      background: linear-gradient(0deg, #114D73 48%, transparent 48.5%);
       border-bottom: 2px solid rgba(232, 210, 166, 0.45);
     }
     .env-flap {
       position: absolute; top: 0; left: 0; right: 0; height: 108px;
-      background: linear-gradient(180deg, #A8222C 0%, #87161E 100%);
+      background: linear-gradient(180deg, #217DB3 0%, #124F75 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center; z-index: 4;
       transition: transform 0.65s ease, z-index 0.2s;
@@ -206,7 +206,7 @@
     .wax-ring {
       width: 46px; height: 46px; border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #E7C682, #B38338);
-      border: 2px solid #FFF2D6; color: #6E1017; font-weight: 700; font-size: 1.2rem;
+      border: 2px solid #FFF2D6; color: #0D3D5D; font-weight: 700; font-size: 1.2rem;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     }
@@ -321,7 +321,7 @@
       bottom: 0;
       left: 0;
       width: 50%;
-      background: #6D1D14;
+      background: #145A85;
       transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 1;
     }
@@ -363,7 +363,7 @@
       border-radius: 14px; padding: 10px; box-shadow: var(--shadow-card);
     }
     .card-inner-ornament {
-      position: relative; border: 1px solid rgba(142, 28, 36, 0.28);
+      position: relative; border: 1px solid rgba(21, 94, 138, 0.28);
       border-radius: 10px; padding: 26px 16px;
     }
     .party-card-title {
@@ -386,7 +386,7 @@
     .party-loc-addr { font-size: 0.84rem; font-weight: 600; color: var(--ink); margin: 6px 0 16px; line-height: 1.45; }
     .btn-dark-map {
       display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px;
-      background: #6D1D14; color: #FFF; text-decoration: none; border-radius: 999px;
+      background: #145A85; color: #FFF; text-decoration: none; border-radius: 999px;
       font-size: 0.8rem; font-weight: 600; transition: background 0.2s, transform 0.2s;
     }
     .btn-dark-map:hover { background: var(--crimson-dark); transform: translateY(-1px); }
@@ -397,9 +397,9 @@
       color: var(--crimson); margin-bottom: 16px;
     }
     .crimson-ceremony-card {
-      background: linear-gradient(155deg, #981D26 0%, #6C1017 100%);
+      background: linear-gradient(155deg, #1B70A2 0%, #0D3D5D 100%);
       color: #FFF8F0; border-radius: 16px; padding: 10px;
-      box-shadow: 0 16px 36px rgba(108, 16, 23, 0.28);
+      box-shadow: 0 16px 36px rgba(13, 62, 94, 0.28);
     }
     .crimson-card-border {
       border: 1.5px solid rgba(232, 210, 166, 0.55); border-radius: 12px; padding: 26px 16px;
@@ -461,7 +461,7 @@
     }
     .cd-box {
       background: var(--crimson); color: #FFF8F0; border-radius: 10px; padding: 12px 6px;
-      box-shadow: 0 8px 18px rgba(142, 28, 36, 0.22);
+      box-shadow: 0 8px 18px rgba(21, 94, 138, 0.22);
     }
     .cd-val { display: block; font-family: var(--font-serif); font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
     .cd-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.9; }
@@ -484,7 +484,7 @@
     .sweet-phrase-right { text-align: right; }
     .sweet-photo-top, .sweet-photo-bottom {
       height: 245px; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-card);
-      background: #F3ECE3;
+      background: #E6F0F6;
     }
     .sweet-photo-top img, .sweet-photo-bottom img {
       width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%;
@@ -500,7 +500,7 @@
     .about-pair-row.reverse .about-photo-frame { order: 2; }
     .about-photo-frame {
       height: 235px; border-radius: 14px; overflow: hidden;
-      border: 3px solid #FFF; box-shadow: var(--shadow-card); background: #EAE2D7;
+      border: 3px solid #FFF; box-shadow: var(--shadow-card); background: #DCE8F0;
     }
     .about-photo-frame img {
       width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%;
@@ -518,7 +518,7 @@
     }
     .album-slider-frame {
       position: relative; border-radius: 14px; overflow: hidden;
-      box-shadow: var(--shadow-card); background: #EADFD2;
+      box-shadow: var(--shadow-card); background: #D8E6F0;
     }
     .album-main-viewport { height: 460px; cursor: zoom-in; }
     .album-main-viewport img {
@@ -580,7 +580,7 @@
     .rsvp-form-heading { font-family: var(--font-serif); font-size: 1.1rem; letter-spacing: 0.12em; color: var(--crimson); margin-bottom: 14px; }
     .rsvp-field { margin-bottom: 12px; }
     .rsvp-field input, .rsvp-field textarea, .rsvp-select-row select {
-      width: 100%; padding: 10px 12px; border: 1px solid rgba(142, 28, 36, 0.28);
+      width: 100%; padding: 10px 12px; border: 1px solid rgba(21, 94, 138, 0.28);
       border-radius: 8px; background: #FFF; font-size: 0.85rem; color: var(--ink);
     }
     .rsvp-radio-row {
@@ -597,7 +597,7 @@
 
     .wishes-feed { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
     .wish-quote-card {
-      background: #FAF3EA; border-left: 3px solid var(--crimson);
+      background: #EAF3F9; border-left: 3px solid var(--crimson);
       padding: 10px 12px; border-radius: 8px;
     }
     .wish-text { font-size: 0.8rem; font-style: italic; color: var(--ink); }
@@ -638,11 +638,25 @@
 
     .sec-closing { padding-top: 10px; }
     .closing-crimson-block {
-      background: linear-gradient(165deg, #951C25 0%, #6A0F16 100%);
-      color: #FFF8F0; padding: 34px 22px; text-align: center;
+      background: linear-gradient(165deg, #1B70A2 0%, #0D3D5D 100%);
+      color: #F4FAFF; padding: 36px 26px; text-align: center;
     }
-    .closing-title { font-family: var(--font-serif); font-size: 1.35rem; letter-spacing: 0.2em; color: var(--gold-light); margin-bottom: 14px; }
-    .closing-paragraph { font-size: 0.84rem; line-height: 1.75; opacity: 0.95; }
+    .closing-title { font-family: var(--font-serif); font-size: 1.35rem; letter-spacing: 0.22em; color: var(--gold-light); margin-bottom: 16px; }
+    .closing-paragraph {
+      max-width: 360px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      border-top: 1px solid rgba(220, 238, 248, 0.35);
+      border-bottom: 1px solid rgba(220, 238, 248, 0.35);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.86rem;
+      line-height: 1.85;
+      text-align: justify;
+      text-align-last: center;
+      letter-spacing: 0.01em;
+      opacity: 0.97;
+    }
     .closing-duet-photos {
       display: grid; grid-template-columns: 1fr 42px 1fr; gap: 8px; align-items: center; margin-top: 22px;
     }
@@ -656,7 +670,7 @@
     .closing-thankyou-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
     .thankyou-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(0deg, rgba(42, 10, 13, 0.78) 0%, rgba(42, 10, 13, 0.12) 60%, transparent 100%);
+      background: linear-gradient(0deg, rgba(10, 36, 56, 0.80) 0%, rgba(10, 36, 56, 0.14) 60%, transparent 100%);
       display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
       padding: 26px 16px; color: #FFF; text-align: center;
     }
@@ -744,10 +758,10 @@
 
         <div class="top-hy-medallion" aria-hidden="true">
           <svg viewBox="0 0 220 220" width="122" height="122">
-            <circle cx="110" cy="110" r="102" fill="none" stroke="#8E1C24" stroke-width="2.5"/>
-            <circle cx="110" cy="110" r="95" fill="none" stroke="#8E1C24" stroke-width="1.2" stroke-dasharray="3 3"/>
-            <circle cx="110" cy="110" r="88" fill="none" stroke="#8E1C24" stroke-width="2"/>
-            <text x="110" y="150" text-anchor="middle" font-family="serif" font-size="124" font-weight="bold" fill="#8E1C24">囍</text>
+            <circle cx="110" cy="110" r="102" fill="none" stroke="#155E8A" stroke-width="2.5"/>
+            <circle cx="110" cy="110" r="95" fill="none" stroke="#155E8A" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <circle cx="110" cy="110" r="88" fill="none" stroke="#155E8A" stroke-width="2"/>
+            <text x="110" y="150" text-anchor="middle" font-family="serif" font-size="124" font-weight="bold" fill="#155E8A">囍</text>
           </svg>
         </div>
 
@@ -780,7 +794,7 @@
           <div class="hero-date-hy-row">
             <span class="side-hy" aria-hidden="true">囍</span>
             <div class="center-date-stack">
-              <div class="date-main-line">23.01</div>
+              <div class="date-main-line">22.01</div>
               <div class="date-year-line">2027</div>
             </div>
             <span class="side-hy" aria-hidden="true">囍</span>
@@ -831,7 +845,7 @@
 
         <div class="invite-party-intro side-transition-target" id="party-intro-block">
           <p class="party-intro-bold" id="party-intro-text">ĐẾN DỰ BUỔI TIỆC VÀ<br />CHUNG VUI CÙNG GIA ĐÌNH NHÀ GÁI CHÚNG TÔI</p>
-          <p class="party-intro-sub" id="party-intro-sub">Thôn Đoài Đỗ, Hoàng Vân, Hoàng An, Phú Thọ, Việt Nam • Ngày 23/01/2027</p>
+          <p class="party-intro-sub" id="party-intro-sub">Thôn Đoài Đỗ, Hoàng Vân, Hoàng An, Phú Thọ, Việt Nam • Ngày 22/01/2027</p>
         </div>
 
         <!-- Nút chuyển đổi Thiệp Nhà Trai / Nhà Gái -->
@@ -854,14 +868,14 @@
             <div class="corner-fretwork br sm"></div>
 
             <h3 class="party-card-title" id="party-card-title">TIỆC CƯỚI NHÀ GÁI</h3>
-            <p class="party-card-time" id="party-card-time">Vào Lúc 16:30</p>
+            <p class="party-card-time" id="party-card-time">Vào Lúc 16h30</p>
 
             <div class="party-date-grid">
-              <span class="pd-side" id="party-card-weekday">THỨ BẢY</span>
-              <span class="pd-day" id="party-card-day">23</span>
+              <span class="pd-side" id="party-card-weekday">THỨ SÁU</span>
+              <span class="pd-day" id="party-card-day">22</span>
               <span class="pd-side" id="party-card-monthyear">01 - 2027</span>
             </div>
-            <p class="party-lunar" id="party-card-lunar">(Tức ngày 16 tháng 12 năm Bính Ngọ)</p>
+            <p class="party-lunar" id="party-card-lunar">(Tức ngày 15 tháng 12 năm Bính Ngọ)</p>
 
             <div class="party-divider-line"></div>
 
@@ -896,14 +910,14 @@
             </div>
 
             <h4 class="crimson-ceremony-heading" id="ceremony-heading">LỄ THÀNH HÔN</h4>
-            <p class="crimson-time" id="ceremony-time">Vào Lúc 16:30</p>
+            <p class="crimson-time" id="ceremony-time">Vào Lúc 16h30</p>
 
             <div class="crimson-date-grid">
-              <span class="cd-side" id="ceremony-weekday">THỨ BẢY</span>
-              <span class="cd-day" id="ceremony-day">23</span>
+              <span class="cd-side" id="ceremony-weekday">THỨ SÁU</span>
+              <span class="cd-day" id="ceremony-day">22</span>
               <span class="cd-side" id="ceremony-monthyear">01 - 2027</span>
             </div>
-            <p class="crimson-lunar" id="ceremony-lunar">(Tức ngày 16 tháng 12 năm Bính Ngọ)</p>
+            <p class="crimson-lunar" id="ceremony-lunar">(Tức ngày 15 tháng 12 năm Bính Ngọ)</p>
 
             <div class="crimson-line"></div>
 
@@ -929,12 +943,12 @@
             <span>02</span><span>03</span>
             <span>04</span><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span>
             <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span>
-            <span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span class="cal-heart-day" title="Ngày Cưới 23/01/2027">
+            <span>18</span><span>19</span><span>20</span><span>21</span><span class="cal-heart-day" title="Ngày Cưới 22/01/2027">
               <svg viewBox="0 0 32 30" class="heart-bg-svg" aria-hidden="true">
-                <path d="M16 28.5C16 28.5 2 19.2 2 9.5C2 4.8 5.6 1.5 9.8 1.5C12.5 1.5 14.8 2.9 16 4.9C17.2 2.9 19.5 1.5 22.2 1.5C26.4 1.5 30 4.8 30 9.5C30 19.2 16 28.5 16 28.5Z" fill="#8E1C24"/>
+                <path d="M16 28.5C16 28.5 2 19.2 2 9.5C2 4.8 5.6 1.5 9.8 1.5C12.5 1.5 14.8 2.9 16 4.9C17.2 2.9 19.5 1.5 22.2 1.5C26.4 1.5 30 4.8 30 9.5C30 19.2 16 28.5 16 28.5Z" fill="#155E8A"/>
               </svg>
-              <strong>23</strong>
-            </span><span>24</span>
+              <strong>22</strong>
+            </span><span>22</span><span>24</span>
             <span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
           </div>
         </div>
@@ -1063,8 +1077,8 @@
 
             <div class="rsvp-select-row">
               <select id="rsvp-party" aria-label="Buổi tiệc tham dự">
-                <option value="Tiệc Cưới Nhà Gái (23/01/2027)">Tiệc Cưới Nhà Gái (23/01/2027)</option>
-                <option value="Tiệc Cưới Nhà Trai (23/01/2027)">Tiệc Cưới Nhà Trai (23/01/2027)</option>
+                <option value="Tiệc Cưới Nhà Gái (22/01/2027)">Tiệc Cưới Nhà Gái (22/01/2027)</option>
+                <option value="Tiệc Cưới Nhà Trai (22/01/2027)">Tiệc Cưới Nhà Trai (22/01/2027)</option>
               </select>
               <select id="rsvp-guests" aria-label="Số lượng người tham dự">
                 <option value="1 người">SL tham dự: 1 người</option>
@@ -1145,10 +1159,8 @@
       <section class="sec-closing reveal-up" id="sec-closing">
         <div class="closing-crimson-block">
           <h2 class="closing-title">LỜI NGỎ</h2>
-          <p class="closing-paragraph" id="closing-paragraph">
-            Gửi đến gia đình và bạn bè thân mến,<br />
-            Trong ngày trọng đại đặc biệt, chúng mình chính thức bắt đầu một chặng đường mới của cuộc đời. Niềm hạnh phúc và niềm vui càng trọn vẹn hơn khi được sẻ chia cùng mọi người.<br />
-            Chúng mình trân trọng kính mời bạn đến dự lễ cưới cùng hai gia đình vào ngày 23/01/2027, cùng chung vui và lưu giữ những khoảnh khắc ý nghĩa bên nhau.
+                    <p class="closing-paragraph" id="closing-paragraph">
+            Gửi đến gia đình và bạn bè thân mến, trong ngày trọng đại đặc biệt, chúng mình chính thức bắt đầu một chặng đường mới. Niềm vui sẽ trọn vẹn hơn khi được sẻ chia cùng mọi người. Trân trọng kính mời bạn đến dự tiệc cưới lúc <strong>16h30 ngày 22/01/2027</strong> để cùng chung vui và lưu giữ những khoảnh khắc đáng nhớ.
           </p>
 
           <div class="closing-duet-photos">
@@ -1162,7 +1174,7 @@
           <img src="assets/images/3U7A6149.jpg" alt="Thank you - Nguyễn Văn Thắng &amp; Phan Ngọc Hà" loading="lazy" />
           <div class="thankyou-overlay">
             <span class="thankyou-script">Thank you!</span>
-            <p class="thankyou-names">Nguyễn Văn Thắng &amp; Phan Ngọc Hà • 23.01.2027</p>
+            <p class="thankyou-names">Nguyễn Văn Thắng &amp; Phan Ngọc Hà • 22.01.2027</p>
           </div>
         </div>
       </section>
@@ -1195,42 +1207,42 @@
       const SIDE_DATA = {
         groom: {
           introText: 'ĐẾN DỰ BUỔI TIỆC VÀ<br />CHUNG VUI CÙNG GIA ĐÌNH NHÀ TRAI CHÚNG TÔI',
-          introSub: 'Nhà văn hóa TDP Hữu Thủ 1 • Ngày 23/01/2027',
+          introSub: 'Nhà văn hóa TDP Hữu Thủ 1 • Ngày 22/01/2027',
           cardTitle: 'TIỆC CƯỚI NHÀ TRAI',
-          cardTime: 'Vào Lúc 16:30',
-          weekday: 'THỨ BẢY',
-          day: '23',
+          cardTime: 'Vào Lúc 16h30',
+          weekday: 'THỨ SÁU',
+          day: '22',
           monthYear: '01 - 2027',
-          lunar: '(Tức ngày 16 tháng 12 năm Bính Ngọ)',
+          lunar: '(Tức ngày 15 tháng 12 năm Bính Ngọ)',
           locLabel: 'ĐỊA ĐIỂM TỔ CHỨC TẠI NHÀ TRAI',
           locName: 'NHÀ VĂN HÓA TDP HỮU THỦ 1',
           locAddr: 'Nhà văn hóa TDP Hữu Thủ 1',
           mapUrl: 'https://www.google.com/maps/place/Nh%C3%A0+v%C4%83n+h%C3%B3a+TDP+H%E1%BB%AFu+Th%E1%BB%A7+1/@21.3540137,105.6015083,17z/data=!3m1!4b1!4m6!3m5!1s0x3134e500562131a1:0x6e7593da73b3a6a8!8m2!3d21.3540087!4d105.6040832!16s%2Fg%2F11y6f_x9tm!18m1!1e1?entry=tts&g_ep=EgoyMDI2MTIxNi4wIOC7DCoASAFQAw%3D%3D&skid=ff69b62b-7a6f-40c1-9049-50fc5f803a3b',
           ceremonyHeading: 'LỄ THÀNH HÔN',
-          ceremonyTime: 'Vào Lúc 16:30',
+          ceremonyTime: 'Vào Lúc 16h30',
           ceremonyLocTitle: 'TƯ GIA NHÀ TRAI',
           ceremonyLocAddr: 'Nhà văn hóa TDP Hữu Thủ 1',
-          rsvpValue: 'Tiệc Cưới Nhà Trai (23/01/2027)',
+          rsvpValue: 'Tiệc Cưới Nhà Trai (22/01/2027)',
           toastMsg: 'Đã chuyển sang thiệp Nhà Trai'
         },
         bride: {
           introText: 'ĐẾN DỰ BUỔI TIỆC VÀ<br />CHUNG VUI CÙNG GIA ĐÌNH NHÀ GÁI CHÚNG TÔI',
-          introSub: 'Thôn Đoài Đỗ, Hoàng Vân, Hoàng An, Phú Thọ, Việt Nam • Ngày 23/01/2027',
+          introSub: 'Thôn Đoài Đỗ, Hoàng Vân, Hoàng An, Phú Thọ, Việt Nam • Ngày 22/01/2027',
           cardTitle: 'TIỆC CƯỚI NHÀ GÁI',
-          cardTime: 'Vào Lúc 16:30',
-          weekday: 'THỨ BẢY',
-          day: '23',
+          cardTime: 'Vào Lúc 16h30',
+          weekday: 'THỨ SÁU',
+          day: '22',
           monthYear: '01 - 2027',
-          lunar: '(Tức ngày 16 tháng 12 năm Bính Ngọ)',
+          lunar: '(Tức ngày 15 tháng 12 năm Bính Ngọ)',
           locLabel: 'ĐỊA ĐIỂM TỔ CHỨC TẠI NHÀ GÁI',
           locName: 'TƯ GIA NHÀ GÁI',
           locAddr: 'Thôn Đoài Đỗ, Hoàng Vân, Hoàng An, Phú Thọ, Việt Nam',
           mapUrl: 'https://maps.app.goo.gl/WWnK7iKXEBF25h467',
           ceremonyHeading: 'LỄ THÀNH HÔN',
-          ceremonyTime: 'Vào Lúc 16:30',
+          ceremonyTime: 'Vào Lúc 16h30',
           ceremonyLocTitle: 'TƯ GIA NHÀ GÁI',
           ceremonyLocAddr: 'Thôn Đoài Đỗ, Hoàng Vân, Hoàng An, Phú Thọ, Việt Nam',
-          rsvpValue: 'Tiệc Cưới Nhà Gái (23/01/2027)',
+          rsvpValue: 'Tiệc Cưới Nhà Gái (22/01/2027)',
           toastMsg: 'Đã chuyển sang thiệp Nhà Gái'
         }
       };
@@ -1366,7 +1378,7 @@
         document.addEventListener(evt, () => playMusic(), { once: true });
       });
 
-      const weddingTarget = new Date('2027-01-23T16:30:00+07:00').getTime();
+      const weddingTarget = new Date('2027-01-22T16:30:00+07:00').getTime();
       function updateCountdown() {
         const now = Date.now();
         const diff = Math.max(0, weddingTarget - now);
@@ -1436,7 +1448,7 @@
 
         if (!name) {
           rsvpStatus.textContent = 'Vui lòng nhập họ và tên của bạn nhé!';
-          rsvpStatus.style.color = '#8E1C24';
+          rsvpStatus.style.color = '#155E8A';
           rsvpStatus.classList.remove('hidden');
           return;
         }
@@ -1509,7 +1521,7 @@
             if (p.y > canvas.height + 20) { p.y = -20; p.x = Math.random() * canvas.width; }
             ctx.save();
             ctx.globalAlpha = p.alpha;
-            ctx.fillStyle = '#8E1C24';
+            ctx.fillStyle = '#155E8A';
             ctx.font = `${p.size}px serif`;
             ctx.fillText('囍', p.x, p.y);
             ctx.restore();
