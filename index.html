@@ -32,20 +32,18 @@
 
   <style>
     :root {
-      --bg-outer: #DCEEF8;
-      --bg-paper: #F5FAFD;
-      --bg-card: #FFFFFF;
-      --crimson: #0F5C8A;
-      --crimson-dark: #093E61;
-      --crimson-soft: #56B4E9;
-      --pastel-sky: #B8E1FA;
-      --sky-bright: #4EA8DE;
-      --gold: #C9A25B;
-      --gold-light: #E8F6FF;
-      --ink: #0B2C42;
-      --ink-muted: #3F6882;
-      --border-soft: rgba(15, 92, 138, 0.24);
-      --shadow-card: 0 14px 36px rgba(13, 69, 107, 0.12);
+      --bg-outer: #EAE5DC;
+      --bg-paper: #F7F3EC;
+      --bg-card: #FFFDF9;
+      --crimson: #2A5673;
+      --crimson-dark: #1B3B52;
+      --crimson-soft: #5B89A6;
+      --gold: #B68F46;
+      --gold-light: #E7D4A8;
+      --ink: #1F2E38;
+      --ink-muted: #5C6E7A;
+      --border-soft: rgba(42, 86, 115, 0.22);
+      --shadow-card: 0 14px 34px rgba(27, 59, 82, 0.11);
       --font-script: 'Great Vibes', 'Alex Brush', cursive;
       --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -54,7 +52,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
-      background: radial-gradient(circle at 50% 0%, #E6F4FC 0%, #CBE7F7 52%, #B8DDF2 100%);
+      background: radial-gradient(circle at top, #F6F2EA 0%, #E5DFD5 100%);
       color: var(--ink);
       font-family: var(--font-sans);
       line-height: 1.6;
@@ -114,7 +112,7 @@
       pointer-events: none; overflow: hidden;
     }
     .curtain-half {
-      width: 50%; height: 100%; background: linear-gradient(155deg, #7EC8F2 0%, #2D8BC4 52%, #0F5C8A 100%);
+      width: 50%; height: 100%; background: linear-gradient(160deg, #356787 0%, #1F455E 100%);
       position: relative; overflow: hidden;
       transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
     }
@@ -169,7 +167,7 @@
       cursor: pointer; perspective: 1000px; user-select: none;
     }
     .env-back {
-      position: absolute; inset: 0; background: #16689A; border-radius: 8px;
+      position: absolute; inset: 0; background: #244F6B; border-radius: 8px;
       box-shadow: 0 14px 28px rgba(13, 62, 94, 0.28);
     }
     .env-photo-card {
@@ -185,8 +183,8 @@
     .env-front-left, .env-front-right, .env-front-bottom {
       position: absolute; inset: 0; pointer-events: none; z-index: 3; border-radius: 8px;
     }
-    .env-front-left { background: linear-gradient(135deg, #5BB8EE 50%, transparent 50.5%); }
-    .env-front-right { background: linear-gradient(225deg, #0F5C8A 50%, transparent 50.5%); }
+    .env-front-left { background: linear-gradient(135deg, #3C6F90 50%, transparent 50.5%); }
+    .env-front-right { background: linear-gradient(225deg, #275370 50%, transparent 50.5%); }
     .env-front-bottom {
       background: linear-gradient(0deg, #2A84BA 48%, transparent 48.5%);
       border-bottom: 2px solid rgba(232, 210, 166, 0.45);
@@ -207,8 +205,8 @@
     .envelope-box.is-open .env-wax-seal { opacity: 0; transform: translateX(-50%) scale(0.6); pointer-events: none; }
     .wax-ring {
       width: 46px; height: 46px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #E7C682, #B38338);
-      border: 2px solid #FFF2D6; color: #093E61; font-weight: 700; font-size: 1.2rem;
+      background: radial-gradient(circle at 30% 30%, #ECD7A6, #A9813A);
+      border: 2px solid #FFFDF9; color: #1B3B52; font-weight: 700; font-size: 1.2rem;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     }
@@ -300,7 +298,7 @@
       display: inline-grid;
       grid-template-columns: 1fr 1fr;
       width: 246px;
-      background: linear-gradient(180deg, #DDF1FC 0%, #C5E5F7 100%); border: 1.5px solid rgba(15, 92, 138, 0.28);
+      background: #EFE9DF; border: 1px solid rgba(42, 86, 115, 0.25);
       border-radius: 999px;
       overflow: hidden;
       box-shadow: 0 4px 14px rgba(58, 22, 24, 0.14);
@@ -324,7 +322,7 @@
       left: 2px;
       width: calc(50% - 2px);
       border-radius: 999px;
-      background: linear-gradient(135deg, #3598D4 0%, #0F5C8A 100%);
+      background: linear-gradient(135deg, #356787 0%, #1F455E 100%);
       transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 1;
     }
@@ -342,7 +340,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #1F1F1F;
+      color: #2A4354;
       cursor: pointer;
       transition: color 0.3s ease;
     }
@@ -389,7 +387,7 @@
     .party-loc-addr { font-size: 0.84rem; font-weight: 600; color: var(--ink); margin: 6px 0 16px; line-height: 1.45; }
     .btn-dark-map {
       display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px;
-      background: linear-gradient(135deg, #0F5C8A 0%, #2986BD 100%); color: #FFFFFF; box-shadow: 0 6px 16px rgba(9, 62, 97, 0.24); text-decoration: none; border-radius: 999px;
+      background: linear-gradient(135deg, #2F5D7C 0%, #1D3E54 100%); color: #FFFDF9; box-shadow: 0 6px 16px rgba(27, 59, 82, 0.22); text-decoration: none; border-radius: 999px;
       font-size: 0.8rem; font-weight: 600; transition: background 0.2s, transform 0.2s;
     }
     .btn-dark-map:hover { background: var(--crimson-dark); transform: translateY(-1px); }
@@ -400,7 +398,7 @@
       color: var(--crimson); margin-bottom: 16px;
     }
     .crimson-ceremony-card {
-      background: linear-gradient(155deg, #1B70A2 0%, #093E61 100%);
+      background: linear-gradient(155deg, #2F5D7C 0%, #18364B 100%);
       color: #FFF8F0; border-radius: 16px; padding: 10px;
       box-shadow: 0 16px 36px rgba(13, 62, 94, 0.28);
     }
@@ -487,7 +485,7 @@
     .sweet-phrase-right { text-align: right; }
     .sweet-photo-top, .sweet-photo-bottom {
       height: 245px; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-card);
-      background: #E6F0F6;
+      background: #ECE6DC;
     }
     .sweet-photo-top img, .sweet-photo-bottom img {
       width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%;
@@ -503,7 +501,7 @@
     .about-pair-row.reverse .about-photo-frame { order: 2; }
     .about-photo-frame {
       height: 235px; border-radius: 14px; overflow: hidden;
-      border: 3px solid #FFF; box-shadow: var(--shadow-card); background: #DCE8F0;
+      border: 3px solid #FFF; box-shadow: var(--shadow-card); background: #E4DDD2;
     }
     .about-photo-frame img {
       width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%;
@@ -521,7 +519,7 @@
     }
     .album-slider-frame {
       position: relative; border-radius: 14px; overflow: hidden;
-      box-shadow: var(--shadow-card); background: #D8E6F0;
+      box-shadow: var(--shadow-card); background: #DDD5C8;
     }
     .album-main-viewport { height: 460px; cursor: zoom-in; }
     .album-main-viewport img {
@@ -600,7 +598,7 @@
 
     .wishes-feed { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
     .wish-quote-card {
-      background: #EAF3F9; border-left: 3px solid var(--crimson);
+      background: #F1ECE2; border-left: 3px solid var(--crimson);
       padding: 10px 12px; border-radius: 8px;
     }
     .wish-text { font-size: 0.8rem; font-style: italic; color: var(--ink); }
@@ -642,14 +640,11 @@
     .sec-closing { padding-top: 10px; }
     .closing-crimson-block {
       position: relative;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(214, 243, 255, 0.42) 0%, transparent 48%),
-        radial-gradient(circle at 88% 88%, rgba(116, 198, 242, 0.34) 0%, transparent 52%),
-        linear-gradient(160deg, #5FB9EE 0%, #1E77AD 52%, #0C476E 100%);
-      color: #F7FCFF;
+      background: linear-gradient(165deg, #2F5D7C 0%, #18364B 100%);
+      color: #FFFDF9;
       padding: 38px 22px 34px;
       text-align: center;
-      border-top: 3px solid #CBEBFC;
+      border-top: 2px solid #E7D4A8;
     }
     .closing-title {
       font-family: var(--font-serif);
@@ -677,8 +672,8 @@
       margin-bottom: 10px;
       padding: 3px 12px;
       border-radius: 999px;
-      background: rgba(225, 245, 255, 0.92);
-      color: #0D4D75;
+      background: #E7D4A8;
+      color: #18364B;
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.18em;
@@ -700,9 +695,9 @@
       opacity: 1;
     }
     .closing-paragraph strong {
-      color: #E7F7FF;
+      color: #F3E2BA;
       font-weight: 700;
-      border-bottom: 1px dashed rgba(231, 247, 255, 0.75);
+      border-bottom: 1px dashed rgba(243, 226, 186, 0.75);
       padding-bottom: 1px;
     }
     .closing-sign {
@@ -813,10 +808,10 @@
 
         <div class="top-hy-medallion" aria-hidden="true">
           <svg viewBox="0 0 220 220" width="122" height="122">
-            <circle cx="110" cy="110" r="102" fill="none" stroke="#0F5C8A" stroke-width="2.5"/>
-            <circle cx="110" cy="110" r="95" fill="none" stroke="#0F5C8A" stroke-width="1.2" stroke-dasharray="3 3"/>
-            <circle cx="110" cy="110" r="88" fill="none" stroke="#0F5C8A" stroke-width="2"/>
-            <text x="110" y="150" text-anchor="middle" font-family="serif" font-size="124" font-weight="bold" fill="#0F5C8A">囍</text>
+            <circle cx="110" cy="110" r="102" fill="none" stroke="#2A5673" stroke-width="2.5"/>
+            <circle cx="110" cy="110" r="95" fill="none" stroke="#2A5673" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <circle cx="110" cy="110" r="88" fill="none" stroke="#2A5673" stroke-width="2"/>
+            <text x="110" y="150" text-anchor="middle" font-family="serif" font-size="124" font-weight="bold" fill="#2A5673">囍</text>
           </svg>
         </div>
 
@@ -1000,10 +995,10 @@
             <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span>
             <span>18</span><span>19</span><span>20</span><span>21</span><span class="cal-heart-day" title="Ngày Cưới 22/01/2027">
               <svg viewBox="0 0 32 30" class="heart-bg-svg" aria-hidden="true">
-                <path d="M16 28.5C16 28.5 2 19.2 2 9.5C2 4.8 5.6 1.5 9.8 1.5C12.5 1.5 14.8 2.9 16 4.9C17.2 2.9 19.5 1.5 22.2 1.5C26.4 1.5 30 4.8 30 9.5C30 19.2 16 28.5 16 28.5Z" fill="#0F5C8A"/>
+                <path d="M16 28.5C16 28.5 2 19.2 2 9.5C2 4.8 5.6 1.5 9.8 1.5C12.5 1.5 14.8 2.9 16 4.9C17.2 2.9 19.5 1.5 22.2 1.5C26.4 1.5 30 4.8 30 9.5C30 19.2 16 28.5 16 28.5Z" fill="#2A5673"/>
               </svg>
               <strong>22</strong>
-            </span><span>22</span><span>24</span>
+            </span><span>23</span><span>24</span>
             <span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
           </div>
         </div>
@@ -1507,7 +1502,7 @@
 
         if (!name) {
           rsvpStatus.textContent = 'Vui lòng nhập họ và tên của bạn nhé!';
-          rsvpStatus.style.color = '#0F5C8A';
+          rsvpStatus.style.color = '#2A5673';
           rsvpStatus.classList.remove('hidden');
           return;
         }
@@ -1568,7 +1563,7 @@
           size: 12 + Math.random() * 10,
           speedY: 0.45 + Math.random() * 0.75,
           sway: Math.random() * Math.PI * 2,
-          alpha: 0.14 + Math.random() * 0.22
+          alpha: 0.06 + Math.random() * 0.08
         }));
 
         function animateHy() {
@@ -1580,7 +1575,7 @@
             if (p.y > canvas.height + 20) { p.y = -20; p.x = Math.random() * canvas.width; }
             ctx.save();
             ctx.globalAlpha = p.alpha;
-            ctx.fillStyle = '#0F5C8A';
+            ctx.fillStyle = '#2A5673';
             ctx.font = `${p.size}px serif`;
             ctx.fillText('囍', p.x, p.y);
             ctx.restore();
