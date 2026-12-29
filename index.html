@@ -32,18 +32,20 @@
 
   <style>
     :root {
-      --bg-outer: #E3EEF5;
-      --bg-paper: #F4F9FC;
+      --bg-outer: #DCEEF8;
+      --bg-paper: #F5FAFD;
       --bg-card: #FFFFFF;
-      --crimson: #155E8A;
-      --crimson-dark: #0D3E5E;
-      --crimson-soft: #267FB5;
-      --gold: #D4B475;
-      --gold-light: #DCEEF8;
-      --ink: #172B3A;
-      --ink-muted: #526B7E;
-      --border-soft: rgba(21, 94, 138, 0.22);
-      --shadow-card: 0 12px 34px rgba(15, 58, 88, 0.10);
+      --crimson: #0F5C8A;
+      --crimson-dark: #093E61;
+      --crimson-soft: #56B4E9;
+      --pastel-sky: #B8E1FA;
+      --sky-bright: #4EA8DE;
+      --gold: #C9A25B;
+      --gold-light: #E8F6FF;
+      --ink: #0B2C42;
+      --ink-muted: #3F6882;
+      --border-soft: rgba(15, 92, 138, 0.24);
+      --shadow-card: 0 14px 36px rgba(13, 69, 107, 0.12);
       --font-script: 'Great Vibes', 'Alex Brush', cursive;
       --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -52,7 +54,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
-      background: radial-gradient(circle at top, #F9FCFE 0%, var(--bg-outer) 100%);
+      background: radial-gradient(circle at 50% 0%, #E6F4FC 0%, #CBE7F7 52%, #B8DDF2 100%);
       color: var(--ink);
       font-family: var(--font-sans);
       line-height: 1.6;
@@ -112,7 +114,7 @@
       pointer-events: none; overflow: hidden;
     }
     .curtain-half {
-      width: 50%; height: 100%; background: linear-gradient(160deg, #1D75A8 0%, #0E4366 100%);
+      width: 50%; height: 100%; background: linear-gradient(155deg, #7EC8F2 0%, #2D8BC4 52%, #0F5C8A 100%);
       position: relative; overflow: hidden;
       transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
     }
@@ -167,7 +169,7 @@
       cursor: pointer; perspective: 1000px; user-select: none;
     }
     .env-back {
-      position: absolute; inset: 0; background: #0F4568; border-radius: 8px;
+      position: absolute; inset: 0; background: #16689A; border-radius: 8px;
       box-shadow: 0 14px 28px rgba(13, 62, 94, 0.28);
     }
     .env-photo-card {
@@ -183,15 +185,15 @@
     .env-front-left, .env-front-right, .env-front-bottom {
       position: absolute; inset: 0; pointer-events: none; z-index: 3; border-radius: 8px;
     }
-    .env-front-left { background: linear-gradient(135deg, #1A6B9C 50%, transparent 50.5%); }
-    .env-front-right { background: linear-gradient(225deg, #155E8A 50%, transparent 50.5%); }
+    .env-front-left { background: linear-gradient(135deg, #5BB8EE 50%, transparent 50.5%); }
+    .env-front-right { background: linear-gradient(225deg, #0F5C8A 50%, transparent 50.5%); }
     .env-front-bottom {
-      background: linear-gradient(0deg, #114D73 48%, transparent 48.5%);
+      background: linear-gradient(0deg, #2A84BA 48%, transparent 48.5%);
       border-bottom: 2px solid rgba(232, 210, 166, 0.45);
     }
     .env-flap {
       position: absolute; top: 0; left: 0; right: 0; height: 108px;
-      background: linear-gradient(180deg, #217DB3 0%, #124F75 100%);
+      background: linear-gradient(180deg, #7CC7F2 0%, #1C6E9F 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center; z-index: 4;
       transition: transform 0.65s ease, z-index 0.2s;
@@ -206,7 +208,7 @@
     .wax-ring {
       width: 46px; height: 46px; border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #E7C682, #B38338);
-      border: 2px solid #FFF2D6; color: #0D3D5D; font-weight: 700; font-size: 1.2rem;
+      border: 2px solid #FFF2D6; color: #093E61; font-weight: 700; font-size: 1.2rem;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     }
@@ -298,7 +300,7 @@
       display: inline-grid;
       grid-template-columns: 1fr 1fr;
       width: 246px;
-      background: #CCCCCC;
+      background: linear-gradient(180deg, #DDF1FC 0%, #C5E5F7 100%); border: 1.5px solid rgba(15, 92, 138, 0.28);
       border-radius: 999px;
       overflow: hidden;
       box-shadow: 0 4px 14px rgba(58, 22, 24, 0.14);
@@ -317,11 +319,12 @@
     }
     .side-switch-slider {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 50%;
-      background: #145A85;
+      top: 2px;
+      bottom: 2px;
+      left: 2px;
+      width: calc(50% - 2px);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #3598D4 0%, #0F5C8A 100%);
       transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 1;
     }
@@ -385,8 +388,8 @@
     .party-loc-name { font-family: var(--font-serif); font-size: 1.05rem; color: var(--crimson); margin-top: 4px; }
     .party-loc-addr { font-size: 0.84rem; font-weight: 600; color: var(--ink); margin: 6px 0 16px; line-height: 1.45; }
     .btn-dark-map {
-      display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px;
-      background: #145A85; color: #FFF; text-decoration: none; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px;
+      background: linear-gradient(135deg, #0F5C8A 0%, #2986BD 100%); color: #FFFFFF; box-shadow: 0 6px 16px rgba(9, 62, 97, 0.24); text-decoration: none; border-radius: 999px;
       font-size: 0.8rem; font-weight: 600; transition: background 0.2s, transform 0.2s;
     }
     .btn-dark-map:hover { background: var(--crimson-dark); transform: translateY(-1px); }
@@ -397,7 +400,7 @@
       color: var(--crimson); margin-bottom: 16px;
     }
     .crimson-ceremony-card {
-      background: linear-gradient(155deg, #1B70A2 0%, #0D3D5D 100%);
+      background: linear-gradient(155deg, #1B70A2 0%, #093E61 100%);
       color: #FFF8F0; border-radius: 16px; padding: 10px;
       box-shadow: 0 16px 36px rgba(13, 62, 94, 0.28);
     }
@@ -638,24 +641,76 @@
 
     .sec-closing { padding-top: 10px; }
     .closing-crimson-block {
-      background: linear-gradient(165deg, #1B70A2 0%, #0D3D5D 100%);
-      color: #F4FAFF; padding: 36px 26px; text-align: center;
+      position: relative;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(214, 243, 255, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 88% 88%, rgba(116, 198, 242, 0.34) 0%, transparent 52%),
+        linear-gradient(160deg, #5FB9EE 0%, #1E77AD 52%, #0C476E 100%);
+      color: #F7FCFF;
+      padding: 38px 22px 34px;
+      text-align: center;
+      border-top: 3px solid #CBEBFC;
     }
-    .closing-title { font-family: var(--font-serif); font-size: 1.35rem; letter-spacing: 0.22em; color: var(--gold-light); margin-bottom: 16px; }
-    .closing-paragraph {
-      max-width: 360px;
+    .closing-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      letter-spacing: 0.24em;
+      color: #FFFFFF;
+      text-shadow: 0 2px 10px rgba(7, 41, 65, 0.35);
+      margin-bottom: 16px;
+    }
+    .closing-frame-box {
+      position: relative;
+      max-width: 388px;
       margin: 0 auto;
-      padding: 18px 20px;
-      border-top: 1px solid rgba(220, 238, 248, 0.35);
-      border-bottom: 1px solid rgba(220, 238, 248, 0.35);
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      font-size: 0.86rem;
-      line-height: 1.85;
-      text-align: justify;
-      text-align-last: center;
-      letter-spacing: 0.01em;
-      opacity: 0.97;
+      padding: 22px 20px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(10, 56, 87, 0.42) 100%);
+      border: 1.5px solid rgba(226, 245, 255, 0.72);
+      box-shadow:
+        inset 0 0 0 1px rgba(130, 206, 248, 0.35),
+        0 14px 28px rgba(7, 41, 65, 0.24);
+      backdrop-filter: blur(4px);
+    }
+    .closing-frame-badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: rgba(225, 245, 255, 0.92);
+      color: #0D4D75;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .closing-paragraph {
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      line-height: 1.88;
+      text-align: center;
+      letter-spacing: 0.015em;
+      text-shadow: 0 1px 6px rgba(6, 36, 58, 0.32);
+      opacity: 1;
+    }
+    .closing-paragraph strong {
+      color: #E7F7FF;
+      font-weight: 700;
+      border-bottom: 1px dashed rgba(231, 247, 255, 0.75);
+      padding-bottom: 1px;
+    }
+    .closing-sign {
+      margin-top: 14px;
+      font-family: var(--font-script);
+      font-size: 1.75rem;
+      color: #E7F7FF;
+      text-shadow: 0 2px 8px rgba(6, 36, 58, 0.32);
     }
     .closing-duet-photos {
       display: grid; grid-template-columns: 1fr 42px 1fr; gap: 8px; align-items: center; margin-top: 22px;
@@ -758,10 +813,10 @@
 
         <div class="top-hy-medallion" aria-hidden="true">
           <svg viewBox="0 0 220 220" width="122" height="122">
-            <circle cx="110" cy="110" r="102" fill="none" stroke="#155E8A" stroke-width="2.5"/>
-            <circle cx="110" cy="110" r="95" fill="none" stroke="#155E8A" stroke-width="1.2" stroke-dasharray="3 3"/>
-            <circle cx="110" cy="110" r="88" fill="none" stroke="#155E8A" stroke-width="2"/>
-            <text x="110" y="150" text-anchor="middle" font-family="serif" font-size="124" font-weight="bold" fill="#155E8A">囍</text>
+            <circle cx="110" cy="110" r="102" fill="none" stroke="#0F5C8A" stroke-width="2.5"/>
+            <circle cx="110" cy="110" r="95" fill="none" stroke="#0F5C8A" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <circle cx="110" cy="110" r="88" fill="none" stroke="#0F5C8A" stroke-width="2"/>
+            <text x="110" y="150" text-anchor="middle" font-family="serif" font-size="124" font-weight="bold" fill="#0F5C8A">囍</text>
           </svg>
         </div>
 
@@ -945,7 +1000,7 @@
             <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span>
             <span>18</span><span>19</span><span>20</span><span>21</span><span class="cal-heart-day" title="Ngày Cưới 22/01/2027">
               <svg viewBox="0 0 32 30" class="heart-bg-svg" aria-hidden="true">
-                <path d="M16 28.5C16 28.5 2 19.2 2 9.5C2 4.8 5.6 1.5 9.8 1.5C12.5 1.5 14.8 2.9 16 4.9C17.2 2.9 19.5 1.5 22.2 1.5C26.4 1.5 30 4.8 30 9.5C30 19.2 16 28.5 16 28.5Z" fill="#155E8A"/>
+                <path d="M16 28.5C16 28.5 2 19.2 2 9.5C2 4.8 5.6 1.5 9.8 1.5C12.5 1.5 14.8 2.9 16 4.9C17.2 2.9 19.5 1.5 22.2 1.5C26.4 1.5 30 4.8 30 9.5C30 19.2 16 28.5 16 28.5Z" fill="#0F5C8A"/>
               </svg>
               <strong>22</strong>
             </span><span>22</span><span>24</span>
@@ -1159,9 +1214,13 @@
       <section class="sec-closing reveal-up" id="sec-closing">
         <div class="closing-crimson-block">
           <h2 class="closing-title">LỜI NGỎ</h2>
-                    <p class="closing-paragraph" id="closing-paragraph">
-            Gửi đến gia đình và bạn bè thân mến, trong ngày trọng đại đặc biệt, chúng mình chính thức bắt đầu một chặng đường mới. Niềm vui sẽ trọn vẹn hơn khi được sẻ chia cùng mọi người. Trân trọng kính mời bạn đến dự tiệc cưới lúc <strong>16h30 ngày 22/01/2027</strong> để cùng chung vui và lưu giữ những khoảnh khắc đáng nhớ.
-          </p>
+          <div class="closing-frame-box">
+            <span class="closing-frame-badge">22.01.2027 • 16h30</span>
+            <p class="closing-paragraph" id="closing-paragraph">
+              Gửi đến gia đình và những người thương mến, hành trình đẹp nhất của chúng mình chính thức sang trang mới. Niềm hạnh phúc sẽ thêm rạng rỡ khi có nụ cười và lời chúc của bạn đồng hành. Trân trọng kính mời bạn tới chung vui cùng hai gia đình lúc <strong>16h30 ngày 22/01/2027</strong>, để mỗi khoảnh khắc đều trở thành kỷ niệm khó quên.
+            </p>
+            <div class="closing-sign">Thắng &amp; Hà</div>
+          </div>
 
           <div class="closing-duet-photos">
             <div class="closing-photo-card"><img src="assets/images/groom.jpg" alt="Chú rể" loading="lazy" /></div>
@@ -1448,7 +1507,7 @@
 
         if (!name) {
           rsvpStatus.textContent = 'Vui lòng nhập họ và tên của bạn nhé!';
-          rsvpStatus.style.color = '#155E8A';
+          rsvpStatus.style.color = '#0F5C8A';
           rsvpStatus.classList.remove('hidden');
           return;
         }
@@ -1521,7 +1580,7 @@
             if (p.y > canvas.height + 20) { p.y = -20; p.x = Math.random() * canvas.width; }
             ctx.save();
             ctx.globalAlpha = p.alpha;
-            ctx.fillStyle = '#155E8A';
+            ctx.fillStyle = '#0F5C8A';
             ctx.font = `${p.size}px serif`;
             ctx.fillText('囍', p.x, p.y);
             ctx.restore();
