@@ -862,6 +862,405 @@
     .reveal-up { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal-up.in-view { opacity: 1; transform: translateY(0); }
   </style>
+<style>
+
+  /* =========================================================
+     PREMIUM WEDDING DECOR — lớp trang trí bổ sung
+     Giữ nguyên toàn bộ nội dung, lịch, ảnh, form và JavaScript.
+     ========================================================= */
+  .invitation-column {
+    isolation: isolate;
+    background-color: #fcfaf6;
+    background-image:
+      radial-gradient(ellipse at 4% 8%, rgba(183, 126, 115, .10), transparent 24%),
+      radial-gradient(ellipse at 96% 30%, rgba(181, 145, 91, .09), transparent 22%),
+      radial-gradient(ellipse at 5% 68%, rgba(123, 30, 30, .055), transparent 20%),
+      radial-gradient(rgba(123, 30, 30, .035) .8px, transparent .8px),
+      radial-gradient(rgba(154, 123, 62, .04) .8px, transparent .8px);
+    background-size: auto, auto, auto, 22px 22px, 22px 22px;
+    background-position: center, center, center, 0 0, 11px 11px;
+    border-left: 1px solid rgba(154, 123, 62, .16);
+    border-right: 1px solid rgba(154, 123, 62, .16);
+  }
+
+  /* Những nét trang trí dạng sticker nhỏ nằm ở lề, không che nội dung */
+  .sec-envelope::after,
+  .sec-family-invite::after,
+  .sec-calendar-countdown::after,
+  .sec-sweet-wedding::after,
+  .sec-about::after,
+  .sec-album::after,
+  .sec-rsvp::after,
+  .sec-gifts::after {
+    position: absolute;
+    z-index: 4;
+    pointer-events: none;
+    font-family: var(--font-serif);
+    color: #9a6b52;
+    opacity: .72;
+    text-shadow: 0 2px 5px rgba(123, 30, 30, .10);
+  }
+  .sec-envelope::after { content: "♡"; right: 18px; bottom: 17px; font-size: 34px; transform: rotate(13deg); }
+  .sec-family-invite::after { content: "✧"; left: 12px; bottom: 12px; font-size: 25px; }
+  .sec-calendar-countdown::after { content: "💍"; right: 9px; top: 42px; font-size: 19px; opacity: .62; }
+  .sec-sweet-wedding::after { content: "✿"; left: 12px; top: 12px; font-size: 25px; }
+  .sec-about::after { content: "♡"; right: 15px; top: 16px; font-size: 26px; }
+  .sec-album::after { content: "✦"; left: 14px; top: 12px; font-size: 25px; }
+  .sec-rsvp::after { content: "💌"; right: 12px; top: 12px; font-size: 20px; opacity: .58; }
+  .sec-gifts::after { content: "🎀"; left: 12px; top: 12px; font-size: 20px; opacity: .55; }
+
+  .sec-envelope, .sec-family-invite, .sec-calendar-countdown,
+  .sec-sweet-wedding, .sec-about, .sec-album, .sec-rsvp, .sec-gifts {
+    position: relative;
+  }
+
+  /* OUR WEDDING — đỏ nhung, ánh lụa và hoa văn vàng cổ điển */
+  .sec-our-wedding {
+    padding: 20px 18px 42px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.62), transparent 58%),
+      linear-gradient(180deg, rgba(255,255,255,.16), rgba(154,123,62,.045));
+  }
+  .our-wedding-header {
+    min-height: 48px;
+    margin-bottom: 17px;
+  }
+  .our-wedding-dot {
+    left: 4px;
+    top: -6px;
+    width: 52px;
+    height: 52px;
+    background: radial-gradient(circle at 32% 28%, #fff9f3 0%, #e8c9c0 48%, #c38d86 100%);
+    box-shadow: 0 5px 16px rgba(123,30,30,.12), inset -4px -5px 10px rgba(123,30,30,.08);
+  }
+  .our-wedding-sparkles { left: 40px; top: -12px; }
+  .section-serif-title {
+    color: #6e201d;
+    font-size: clamp(1.28rem, 5vw, 1.58rem);
+    letter-spacing: .19em;
+    text-shadow: 0 2px 0 rgba(255,255,255,.8);
+  }
+  .crimson-ceremony-card {
+    isolation: isolate;
+    border: 1px solid rgba(239, 207, 143, .78);
+    border-radius: 2px;
+    padding: 36px 19px 38px;
+    background-color: #861c25;
+    background-image:
+      radial-gradient(ellipse at 50% 34%, rgba(207, 71, 77, .60) 0%, rgba(151, 31, 40, .35) 38%, transparent 70%),
+      radial-gradient(circle at 10% 12%, rgba(242, 192, 133, .16), transparent 25%),
+      radial-gradient(circle at 92% 88%, rgba(242, 192, 133, .13), transparent 26%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.018) 0 1px, transparent 1px 5px),
+      linear-gradient(145deg, #a82b35 0%, #8b1c27 48%, #65131d 100%);
+    box-shadow:
+      inset 0 0 0 5px rgba(255, 224, 166, .075),
+      inset 0 0 0 7px rgba(255, 224, 166, .10),
+      inset 0 0 52px rgba(35, 3, 8, .42),
+      0 16px 32px rgba(88, 18, 18, .22),
+      0 2px 0 rgba(255,255,255,.55);
+  }
+  /* Khung chỉ vàng kép bên trong tấm thiệp đỏ */
+  .crimson-ceremony-card::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 10px;
+    border: 1px solid rgba(239, 205, 139, .52);
+    outline: 1px solid rgba(239, 205, 139, .20);
+    outline-offset: 4px;
+    pointer-events: none;
+  }
+  /* Hoa văn góc cách điệu như tem dán trang trí */
+  .crimson-ceremony-card::after {
+    content: "❧";
+    position: absolute;
+    z-index: 2;
+    left: 14px;
+    bottom: 4px;
+    color: rgba(245, 213, 157, .72);
+    font-family: Georgia, serif;
+    font-size: 43px;
+    line-height: 1;
+    transform: rotate(-28deg);
+    pointer-events: none;
+  }
+  .crimson-damask-layer {
+    opacity: .95;
+    mix-blend-mode: screen;
+  }
+  .crimson-vignette-overlay {
+    z-index: 2;
+    box-shadow:
+      inset 0 0 42px rgba(38, 3, 8, .42),
+      inset 0 0 0 1px rgba(255, 226, 169, .16);
+  }
+  .gold-firework-deco {
+    top: 2px;
+    right: -4px;
+    width: 112px;
+    opacity: .86;
+    filter: drop-shadow(0 0 7px rgba(244, 205, 133, .25));
+  }
+  .gold-cloud-deco {
+    bottom: -2px;
+    left: -8px;
+    opacity: .68;
+    filter: drop-shadow(0 1px 5px rgba(245, 205, 145, .12));
+  }
+  .gold-hy-circle {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 5px 10px rgba(30, 2, 5, .42));
+  }
+  .crimson-kicker {
+    letter-spacing: .13em;
+    text-shadow: 0 2px 7px rgba(30, 2, 5, .55);
+  }
+  .crimson-script-name {
+    color: #fffaf3;
+    text-shadow: 0 2px 3px rgba(35, 3, 7, .60), 0 0 14px rgba(255, 231, 190, .15);
+  }
+  .crimson-heart-white {
+    color: #f6d8ad;
+    font-size: 1.35rem;
+    text-shadow: 0 0 12px rgba(255, 218, 165, .35);
+  }
+  .crimson-ceremony-heading {
+    color: #f9e5c4;
+    text-shadow: 0 2px 5px rgba(30, 2, 5, .55);
+  }
+  .crimson-date-grid { gap: 13px; }
+  .cd-side {
+    border-color: rgba(249, 224, 181, .85);
+    color: #fff8ed;
+  }
+  .cd-day {
+    color: #fff0d4;
+    text-shadow: 0 2px 7px rgba(30, 2, 5, .58), 0 0 12px rgba(255, 223, 170, .16);
+  }
+  .crimson-loc-title { color: #f9e5c4; }
+  .crimson-loc-addr { overflow-wrap: anywhere; }
+
+  /* Sticker trang trí nền giấy: con dấu, nhẫn và hoa nhỏ */
+  .sec-calendar-countdown::before,
+  .sec-sweet-wedding::before,
+  .sec-about::before,
+  .sec-album::before,
+  .sec-rsvp::before,
+  .sec-gifts::before {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    color: rgba(142, 71, 65, .12);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .sec-calendar-countdown::before { content: "♡"; left: 13px; bottom: 18px; font-size: 48px; transform: rotate(-16deg); }
+  .sec-sweet-wedding::before { content: "✿"; right: 13px; bottom: 20px; font-size: 42px; }
+  .sec-about::before { content: "∞"; left: 8px; bottom: 8px; font-size: 58px; }
+  .sec-album::before { content: "♡"; right: 12px; bottom: 12px; font-size: 48px; }
+  .sec-rsvp::before { content: "✧"; left: 10px; bottom: 15px; font-size: 44px; }
+  .sec-gifts::before { content: "❀"; right: 10px; bottom: 15px; font-size: 44px; }
+
+  @media (max-width: 380px) {
+    .sec-our-wedding { padding-left: 12px; padding-right: 12px; }
+    .crimson-ceremony-card { padding-left: 14px; padding-right: 14px; }
+    .crimson-script-name { font-size: 2.38rem; }
+    .section-serif-title { letter-spacing: .14em; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .our-wedding-dot { animation: softStickerFloat 5s ease-in-out infinite; }
+    .gold-firework-deco { animation: fireworkGlow 4.5s ease-in-out infinite alternate; }
+    @keyframes softStickerFloat {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-4px) rotate(3deg); }
+    }
+    @keyframes fireworkGlow {
+      from { opacity: .68; transform: scale(.97) rotate(-2deg); }
+      to { opacity: .92; transform: scale(1.03) rotate(2deg); }
+    }
+  }
+
+  </style>
+<style>
+
+  /* FINAL ART DIRECTION — nền đỏ gấm dập chìm theo ảnh tham khảo */
+  .sec-our-wedding {
+    padding: 12px 14px 36px !important;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.54), transparent 58%),
+      linear-gradient(180deg, #fbf8f3 0%, #f6f0e9 100%) !important;
+  }
+  .our-wedding-header { margin-bottom: 14px !important; }
+  .section-serif-title {
+    color: #70221f !important;
+    letter-spacing: .16em !important;
+    text-shadow: 0 1px 0 #fff !important;
+  }
+  .crimson-ceremony-card {
+    padding: 34px 18px 36px !important;
+    border: 1px solid rgba(224, 177, 133, .52) !important;
+    border-radius: 1px !important;
+    background-color: #790f17 !important;
+    background-image:
+      radial-gradient(ellipse at 48% 42%, rgba(153, 36, 43, .42) 0%, rgba(112, 13, 22, .08) 62%, transparent 78%),
+      radial-gradient(ellipse at 50% 0%, rgba(206, 91, 87, .17), transparent 52%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0px, rgba(255,255,255,.018) 1px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(90deg, rgba(30,0,4,.025) 0px, rgba(30,0,4,.025) 1px, transparent 1px, transparent 4px),
+      linear-gradient(145deg, #86151e 0%, #760e17 48%, #650b13 100%) !important;
+    box-shadow:
+      inset 0 0 0 1px rgba(246, 209, 165, .17),
+      inset 0 0 24px rgba(31, 0, 5, .40),
+      inset 0 0 65px rgba(35, 0, 5, .25),
+      0 12px 26px rgba(71, 8, 15, .20) !important;
+  }
+  .crimson-ceremony-card::before {
+    inset: 8px !important;
+    border: 1px solid rgba(224, 177, 133, .30) !important;
+    outline: 1px solid rgba(224, 177, 133, .12) !important;
+    outline-offset: 3px !important;
+  }
+  .crimson-ceremony-card::after { display: none !important; }
+  .crimson-damask-layer {
+    opacity: .56 !important;
+    mix-blend-mode: screen !important;
+    filter: saturate(.72) contrast(1.05);
+  }
+  .crimson-vignette-overlay {
+    z-index: 2 !important;
+    box-shadow:
+      inset 0 0 44px rgba(31, 0, 5, .40),
+      inset 0 0 0 1px rgba(239, 192, 144, .12) !important;
+  }
+  .gold-firework-deco {
+    top: -5px !important;
+    right: -13px !important;
+    width: 112px !important;
+    opacity: .66 !important;
+    filter: drop-shadow(0 0 5px rgba(240, 194, 132, .18)) !important;
+  }
+  .gold-cloud-deco {
+    bottom: -8px !important;
+    left: -12px !important;
+    width: 178px !important;
+    opacity: .38 !important;
+    filter: drop-shadow(0 1px 4px rgba(240, 194, 132, .10)) !important;
+  }
+  .gold-hy-circle { width: 96px !important; height: 96px !important; }
+  .crimson-kicker {
+    color: #f8eee6 !important;
+    text-shadow: 0 1px 4px rgba(30,0,4,.45) !important;
+  }
+  .crimson-script-name {
+    color: #fff7f0 !important;
+    text-shadow: 0 2px 4px rgba(30,0,4,.55) !important;
+  }
+  .crimson-heart-white {
+    color: #fff4eb !important;
+    text-shadow: 0 2px 5px rgba(30,0,4,.45) !important;
+  }
+  .crimson-ceremony-heading {
+    color: #f7e6d9 !important;
+    text-shadow: 0 1px 4px rgba(30,0,4,.45) !important;
+  }
+  .cd-side { border-color: rgba(244, 218, 191, .62) !important; }
+  .cd-day { color: #fff5eb !important; text-shadow: 0 2px 5px rgba(30,0,4,.50) !important; }
+  .crimson-loc-title { color: #f6e5d8 !important; }
+  .crimson-loc-addr { color: #fff5ed !important; }
+
+  /* Lề giấy sáng, sticker nhỏ tinh tế như nhãn dán cưới */
+  .invitation-column {
+    background-color: #fbf8f3 !important;
+    background-image:
+      radial-gradient(ellipse at 0% 12%, rgba(178, 121, 112, .10), transparent 22%),
+      radial-gradient(ellipse at 100% 48%, rgba(181, 145, 91, .09), transparent 20%),
+      radial-gradient(rgba(123,30,30,.025) .7px, transparent .7px) !important;
+    background-size: auto, auto, 20px 20px !important;
+  }
+  .sec-envelope::after { content: "♡"; color: #a66c63; opacity: .52; }
+  .sec-family-invite::after { content: "✧"; color: #a66c63; opacity: .52; }
+  .sec-calendar-countdown::after { content: "💍"; opacity: .48; }
+  .sec-sweet-wedding::after { content: "✿"; color: #a66c63; opacity: .48; }
+  .sec-about::after { content: "♡"; color: #a66c63; opacity: .48; }
+  .sec-album::after { content: "✦"; color: #a66c63; opacity: .48; }
+  .sec-rsvp::after { content: "💌"; opacity: .46; }
+  .sec-gifts::after { content: "🎀"; opacity: .46; }
+  @media (max-width: 380px) {
+    .crimson-ceremony-card { padding-left: 14px !important; padding-right: 14px !important; }
+  }
+
+
+  /* =========================================================
+     CINEMATIC SCROLL REVEAL & AUTO-SCROLL
+     ========================================================= */
+  .reveal-up,
+  .motion-from-left,
+  .motion-from-right,
+  .motion-zoom {
+    opacity: 0;
+    will-change: transform, opacity;
+    transition:
+      opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-up { transform: translate3d(0, 28px, 0); }
+  .motion-from-left { transform: translate3d(-34px, 10px, 0); }
+  .motion-from-right { transform: translate3d(34px, 10px, 0); }
+  .motion-zoom { transform: translate3d(0, 20px, 0) scale(0.965); }
+
+  .reveal-up.in-view,
+  .motion-from-left.in-view,
+  .motion-from-right.in-view,
+  .motion-zoom.in-view {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .motion-stagger {
+    transition-delay: var(--motion-delay, 0ms);
+  }
+
+  /* Nút điều khiển tự động cuộn thiệp (nhỏ gọn, đồng bộ tông đỏ rượu) */
+  .floating-autoscroll-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 60;
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 248, 240, 0.72);
+    background: rgba(123, 30, 30, 0.92);
+    color: #FFF8F0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(88, 18, 18, 0.28);
+    backdrop-filter: blur(6px);
+    transition: transform 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+  }
+  .floating-autoscroll-btn:hover {
+    transform: translateY(-1px);
+    background: var(--crimson-dark);
+  }
+  .floating-autoscroll-btn.is-scrolling {
+    background: #581212;
+    box-shadow: 0 0 0 6px rgba(123, 30, 30, 0.18), 0 6px 18px rgba(88, 18, 18, 0.34);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-up, .motion-from-left, .motion-from-right, .motion-zoom {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+
+</style>
 </head>
 <body>
 
@@ -878,6 +1277,11 @@
       <circle cx="18" cy="16" r="3"></circle>
     </svg>
     <span class="music-slash" aria-hidden="true"></span>
+  </button>
+
+  <button type="button" id="auto-scroll-toggle" class="floating-autoscroll-btn hidden" aria-label="Tự động cuộn thiệp" title="Tự động cuộn thiệp">
+    <span id="auto-scroll-icon">▶</span>
+    <span id="auto-scroll-label">Tự cuộn</span>
   </button>
 
   <button type="button" id="back-to-top" class="floating-top-btn hidden" aria-label="Quay lại đầu trang" title="Lên đầu trang">
@@ -1117,11 +1521,20 @@
           <!-- Lớp vân gấm mây cuộn & ánh nhũ chìm -->
           <svg class="crimson-damask-layer" viewBox="0 0 460 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
-              <pattern id="damask-clouds" width="150" height="150" patternUnits="userSpaceOnUse">
-                <path d="M18 82 C18 62, 42 54, 56 64 C66 42, 102 42, 114 66 C132 66, 142 82, 134 98 L24 98 C16 94, 16 88, 18 82 Z" fill="#3B0609" fill-opacity="0.34"/>
-                <path d="M24 84 C36 74, 54 76, 66 86 C82 70, 108 72, 124 88" fill="none" stroke="#C98A63" stroke-opacity="0.16" stroke-width="1.2"/>
-                <circle cx="78" cy="28" r="22" fill="none" stroke="#B87A56" stroke-opacity="0.12" stroke-width="1"/>
-                <path d="M62 28 Q78 12 94 28 Q78 44 62 28 Z" fill="#3B0609" fill-opacity="0.2"/>
+              <pattern id="damask-clouds" width="154" height="154" patternUnits="userSpaceOnUse">
+                <!-- Họa tiết gấm hoa đối xứng, dập chìm trên nền đỏ -->
+                <path d="M77 8 C64 20 60 31 65 42 C49 35 36 40 31 53 C44 52 53 57 58 68 C43 65 29 73 28 88 C43 82 56 86 64 98 C54 103 51 115 57 128 C68 119 72 110 77 99 C82 110 86 119 97 128 C103 115 100 103 90 98 C98 86 111 82 126 88 C125 73 111 65 96 68 C101 57 110 52 123 53 C118 40 105 35 89 42 C94 31 90 20 77 8 Z"
+                      fill="#4b080d" fill-opacity=".28" stroke="#d28b80" stroke-opacity=".17" stroke-width="1.15"/>
+                <path d="M77 19 C69 31 69 41 77 50 C85 41 85 31 77 19 Z M77 104 C68 91 68 82 77 73 C86 82 86 91 77 104 Z"
+                      fill="#4b080d" fill-opacity=".24" stroke="#e4a49a" stroke-opacity=".13" stroke-width=".9"/>
+                <path d="M36 77 C48 69 58 70 66 77 C58 84 48 85 36 77 Z M118 77 C106 69 96 70 88 77 C96 84 106 85 118 77 Z"
+                      fill="#4b080d" fill-opacity=".22" stroke="#e4a49a" stroke-opacity=".12" stroke-width=".9"/>
+                <path d="M77 0 C91 13 100 22 113 23 C101 35 95 45 96 58 C83 51 71 51 58 58 C59 45 53 35 41 23 C54 22 63 13 77 0 Z"
+                      fill="none" stroke="#e0a198" stroke-opacity=".10" stroke-width="1"/>
+                <path d="M77 154 C91 141 100 132 113 131 C101 119 95 109 96 96 C83 103 71 103 58 96 C59 109 53 119 41 131 C54 132 63 141 77 154 Z"
+                      fill="none" stroke="#e0a198" stroke-opacity=".10" stroke-width="1"/>
+                <circle cx="77" cy="77" r="5" fill="#e2a69a" fill-opacity=".13"/>
+                <circle cx="77" cy="77" r="15" fill="none" stroke="#e2a69a" stroke-opacity=".12" stroke-width=".8"/>
               </pattern>
               <radialGradient id="firework-glow" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stop-color="#F6D59A" stop-opacity="0.35"/>
@@ -1726,10 +2139,136 @@
       window.addEventListener('scroll', () => { if (backTopBtn) backTopBtn.classList.toggle('hidden', window.scrollY < 420); });
       backTopBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('in-view'); });
-      }, { threshold: 0.12 });
-      document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+      // Gán hướng bay vào tự nhiên cho từng nhóm phần tử (không đổi bố cục/nội dung)
+      const directionalRules = [
+        { selector: '.fam-side-left, .about-pair-row:not(.reverse) .about-photo-frame, .about-pair-row.reverse .about-quote-card, .sweet-phrase-left, .sweet-photo-bottom, .closing-photo-card:first-child', cls: 'motion-from-left' },
+        { selector: '.fam-side-right, .about-pair-row:not(.reverse) .about-quote-card, .about-pair-row.reverse .about-photo-frame, .sweet-photo-top, .sweet-phrase-right, .closing-photo-card:last-child', cls: 'motion-from-right' },
+        { selector: '.crimson-names, .gold-hy-circle, .album-slider-frame, .party-loc-inner-box, .closing-frame-box', cls: 'motion-zoom' }
+      ];
+      directionalRules.forEach(({ selector, cls }) => {
+        document.querySelectorAll(selector).forEach((el, idx) => {
+          el.classList.add(cls, 'motion-stagger');
+          el.style.setProperty('--motion-delay', `${Math.min(idx * 90, 360)}ms`);
+        });
+      });
+
+      const motionTargets = document.querySelectorAll(
+        '.reveal-up, .motion-from-left, .motion-from-right, .motion-zoom'
+      );
+
+      // Hiện ngay phần đầu khi vừa mở thiệp
+      const secEnv = document.getElementById('sec-envelope');
+      if (secEnv) secEnv.classList.add('in-view');
+
+      // Hỗ trợ cả cuộn xuống lẫn cuộn ngược lên: vào khung nhìn thì bay vào, rời hẳn khung nhìn thì reset nhẹ để lần sau xuất hiện lại tự nhiên
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const el = entry.target;
+          if (entry.isIntersecting) {
+            el.classList.add('in-view');
+          } else {
+            const rect = entry.boundingClientRect;
+            // Chỉ reset khi phần tử nằm ngoài vùng nhìn (trên hoặc dưới) để không giật khi đang đọc
+            if (rect.top > window.innerHeight * 0.96 || rect.bottom < -window.innerHeight * 0.12) {
+              el.classList.remove('in-view');
+            }
+          }
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -4% 0px'
+      });
+      motionTargets.forEach((el) => revealObserver.observe(el));
+
+      // Tự động cuộn chậm rãi, mềm mại từ trên xuống dưới sau khi mở thiệp
+      const autoScrollBtn = document.getElementById('auto-scroll-toggle');
+      const autoScrollIcon = document.getElementById('auto-scroll-icon');
+      const autoScrollLabel = document.getElementById('auto-scroll-label');
+      let autoScrollRaf = null;
+      let isAutoScrolling = false;
+      let lastFrameTime = 0;
+      let autoScrollStartedOnce = false;
+      const SCROLL_SPEED_PX_PER_SEC = 26; // Tốc độ chậm rãi, dễ đọc như lật thiệp
+
+      function syncAutoScrollUi() {
+        if (!autoScrollBtn) return;
+        autoScrollBtn.classList.toggle('is-scrolling', isAutoScrolling);
+        if (autoScrollIcon) autoScrollIcon.textContent = isAutoScrolling ? '❚❚' : '▶';
+        if (autoScrollLabel) autoScrollLabel.textContent = isAutoScrolling ? 'Tạm dừng' : 'Tự cuộn';
+      }
+
+      function stopAutoScroll() {
+        isAutoScrolling = false;
+        lastFrameTime = 0;
+        if (autoScrollRaf) {
+          cancelAnimationFrame(autoScrollRaf);
+          autoScrollRaf = null;
+        }
+        syncAutoScrollUi();
+      }
+
+      function stepAutoScroll(now) {
+        if (!isAutoScrolling) return;
+        if (!lastFrameTime) lastFrameTime = now;
+        const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+        lastFrameTime = now;
+
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (window.scrollY >= maxScroll - 2) {
+          stopAutoScroll();
+          return;
+        }
+        window.scrollTo({ top: Math.min(maxScroll, window.scrollY + SCROLL_SPEED_PX_PER_SEC * dt), behavior: 'instant' });
+        autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+      }
+
+      function startAutoScroll() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (window.scrollY >= maxScroll - 8) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        isAutoScrolling = true;
+        lastFrameTime = 0;
+        syncAutoScrollUi();
+        autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+      }
+
+      function triggerAutoScrollAfterOpen() {
+        if (autoScrollStartedOnce) return;
+        autoScrollStartedOnce = true;
+        if (autoScrollBtn) autoScrollBtn.classList.remove('hidden');
+        setTimeout(() => {
+          if (!isAutoScrolling) startAutoScroll();
+        }, 1650);
+      }
+
+      // Gắn vào thao tác mở phong bì hoặc chạm đầu tiên sau khi rèm mở
+      envBox?.addEventListener('click', () => {
+        if (envBox.classList.contains('is-open')) triggerAutoScrollAfterOpen();
+      });
+      setTimeout(() => {
+        if (autoScrollBtn) autoScrollBtn.classList.remove('hidden');
+        triggerAutoScrollAfterOpen();
+      }, 2400);
+
+      autoScrollBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isAutoScrolling) stopAutoScroll();
+        else startAutoScroll();
+      });
+
+      // Nếu người dùng chủ động kéo/vuốt/lăn chuột thì dừng tự cuộn ngay để không giật tay
+      let userInteractPauseTimer = null;
+      const pauseOnUserScroll = () => {
+        if (!isAutoScrolling) return;
+        stopAutoScroll();
+        clearTimeout(userInteractPauseTimer);
+      };
+      window.addEventListener('wheel', pauseOnUserScroll, { passive: true });
+      window.addEventListener('touchstart', pauseOnUserScroll, { passive: true });
+      document.getElementById('rsvp-name')?.addEventListener('focus', stopAutoScroll);
+      document.getElementById('rsvp-wish')?.addEventListener('focus', stopAutoScroll);
 
       // Hạt 囍 rơi nhẹ màu đỏ đô
       const canvas = document.getElementById('hy-falling-canvas');
