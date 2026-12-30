@@ -140,7 +140,7 @@
     .env-back { position: absolute; inset: 0; background: #6A161D; border-radius: 6px; box-shadow: 0 14px 28px rgba(88, 18, 18, 0.28); }
     .env-photo-card { position: absolute; left: 16px; right: 16px; bottom: 12px; height: 176px; background: #FFF; padding: 6px; border-radius: 4px; box-shadow: 0 6px 16px rgba(0,0,0,0.18); z-index: 2; transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
     .env-photo-inner { width: 100%; height: 100%; overflow: hidden; border-radius: 3px; }
-    .env-photo-inner img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+    .env-photo-inner img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
     .envelope-box.is-open .env-photo-card { transform: translateY(-76px) scale(1.03); z-index: 5; }
     .env-front-left, .env-front-right, .env-front-bottom { position: absolute; inset: 0; pointer-events: none; z-index: 3; border-radius: 6px; }
     .env-front-left { background: linear-gradient(135deg, #8A2029 50%, transparent 50.5%); }
@@ -180,7 +180,7 @@
     .tri-card { border-radius: 3px; overflow: hidden; box-shadow: var(--shadow-card); border: 2px solid var(--crimson); }
     .tri-card.side { height: 205px; }
     .tri-card.center { height: 245px; }
-    .tri-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+    .tri-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
     .party-intro-bold { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; color: #4A4A4A; letter-spacing: 0.04em; line-height: 1.55; text-transform: uppercase; }
     .party-click-hint { font-size: 0.76rem; color: #7C7C7C; margin-top: 8px; line-height: 1.45; padding: 0 10px; }
 
@@ -270,9 +270,9 @@
     .sweet-phrase-left { position: relative; z-index: 2; width: 44%; padding: 54px 8px 0 12px; text-align: center; font-family: var(--font-sans); font-size: 1.78rem; font-weight: 500; color: #8E433A; line-height: 1.32; letter-spacing: 0.14em; }
     .sweet-phrase-left span { display: block; }
     .sweet-photo-top { position: absolute; top: 24px; right: 16px; width: 55%; height: 215px; z-index: 2; background: #FFFFFF; padding: 5px; border: 1.5px solid rgba(255, 255, 255, 0.75); box-shadow: 0 10px 24px rgba(36, 8, 8, 0.22); overflow: hidden; }
-    .sweet-photo-top img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transform: translate3d(0, var(--sweet-shift, 0px), 0) scale(1.03); transition: transform 0.3s ease-out; }
+    .sweet-photo-top img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transform: translate3d(0, var(--sweet-shift, 0px), 0) scale(1.03); transition: transform 0.3s ease-out; }
     .sweet-photo-bottom { position: relative; z-index: 2; width: 60%; height: 345px; margin-top: 34px; margin-left: 2px; background: #FFFFFF; box-shadow: 0 12px 26px rgba(36, 8, 8, 0.2); overflow: hidden; }
-    .sweet-photo-bottom img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transform: translate3d(0, var(--sweet-shift, 0px), 0) scale(1.03); transition: transform 0.3s ease-out; }
+    .sweet-photo-bottom img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transform: translate3d(0, var(--sweet-shift, 0px), 0) scale(1.03); transition: transform 0.3s ease-out; }
     .sweet-hearts-cluster { position: absolute; right: 8px; top: 312px; width: 132px; height: 112px; z-index: 3; pointer-events: none; }
     .sweet-phrase-right { position: absolute; right: 8px; bottom: 132px; width: 42%; z-index: 3; text-align: center; font-family: var(--font-sans); font-size: 1.65rem; font-weight: 400; color: #F6ECE8; line-height: 1.35; letter-spacing: 0.14em; text-shadow: 0 2px 8px rgba(42, 8, 8, 0.35); }
     .sweet-phrase-right span { display: block; }
@@ -286,7 +286,7 @@
     .about-pair-row.reverse { grid-template-columns: 0.96fr 1.04fr; }
     .about-pair-row.reverse .about-photo-frame { order: 2; }
     .about-photo-frame { position: relative; z-index: 2; height: 255px; overflow: hidden; box-shadow: 0 10px 24px rgba(42, 12, 12, 0.16); background: #EAE3DA; }
-    .about-photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+    .about-photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
     .about-quote-card { position: relative; z-index: 1; border: 1.5px solid #7D362D; background: #FCFBF8; padding: 20px 14px; min-height: 206px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
     .about-pair-row:not(.reverse) .about-quote-card { margin-left: -4px; padding-left: 18px; }
     .about-pair-row.reverse .about-quote-card { margin-right: -4px; padding-right: 18px; }
@@ -296,7 +296,7 @@
     .about-ring-deco { position: absolute; right: 2px; bottom: -20px; width: 76px; height: 64px; z-index: 4; pointer-events: none; }
     .about-bouquet-deco { position: absolute; left: -6px; bottom: -20px; width: 74px; height: 74px; z-index: 4; pointer-events: none; }
 
-    /* 8. Album — căn chủ thể chuẩn khung */
+    /* 8. Album */
     .sec-album { padding: 18px 16px 26px; text-align: center; position: relative; }
     .album-heading-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; padding: 4px 36px; }
     .album-heading-wrap::before, .album-heading-wrap::after { content: ""; position: absolute; top: 50%; width: 46px; height: 46px; border-radius: 50%; transform: translateY(-50%); background: radial-gradient(circle, rgba(177, 118, 108, 0.42) 0%, rgba(177, 118, 108, 0) 72%); pointer-events: none; }
@@ -305,27 +305,27 @@
     .album-display-title { font-family: var(--font-serif); font-size: 1.45rem; letter-spacing: 0.28em; color: var(--crimson); font-weight: 500; border-bottom: 1.5px solid var(--crimson); padding-bottom: 2px; margin: 0; }
     .album-slider-frame { position: relative; border: 2px solid var(--crimson); background: #FFFFFF; box-shadow: var(--shadow-card); overflow: hidden; }
     .album-main-viewport { position: relative; width: 100%; aspect-ratio: 3 / 4; cursor: zoom-in; background: #F4EFE8; overflow: hidden; }
-    .album-main-viewport img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transition: opacity 0.28s ease; }
+    .album-main-viewport img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transition: opacity 0.28s ease; }
     .slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(123, 30, 30, 0.22); background: rgba(255, 255, 255, 0.88); color: var(--crimson); font-size: 1.15rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .slider-arrow.prev { left: 8px; }
     .slider-arrow.next { right: 8px; }
     .album-thumbs-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 4px; background: #FFFFFF; border-top: 1px solid rgba(123, 30, 30, 0.2); }
     .thumb-item { aspect-ratio: 1 / 1; border: 2px solid transparent; padding: 0; cursor: pointer; opacity: 0.72; overflow: hidden; background: #F4EFE8; transition: opacity 0.2s, border-color 0.2s; }
     .thumb-item.active { border-color: var(--crimson); opacity: 1; }
-    .thumb-item img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+    .thumb-item img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 
     .album-editorial-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
     .album-split-row { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 10px; align-items: center; }
     .album-split-tall { aspect-ratio: 3 / 4; overflow: hidden; cursor: zoom-in; box-shadow: var(--shadow-card); }
-    .album-split-tall img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; }
+    .album-split-tall img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
     .album-split-side { display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .album-love-script { font-family: var(--font-script); font-size: 1.65rem; color: #9C5A52; line-height: 1; }
     .album-split-small { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in; box-shadow: var(--shadow-card); }
-    .album-split-small img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+    .album-split-small img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
     .album-wide-photo { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; cursor: zoom-in; box-shadow: var(--shadow-card); }
-    .album-wide-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+    .album-wide-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
 
-    /* 9. RSVP */
+    /* 9. RSVP — căn giữa chủ thể 3 lát ảnh */
     .sec-rsvp { padding: 14px 20px 34px; text-align: center; position: relative; }
     .rsvp-top-title { font-family: var(--font-serif); font-size: 1.35rem; letter-spacing: 0.35em; color: var(--crimson); margin-bottom: 14px; }
     .rsvp-visual-strip { position: relative; display: grid; grid-template-columns: 28px 1fr 28px; gap: 8px; align-items: center; padding: 16px 6px; margin-bottom: 18px; background: linear-gradient(90deg, rgba(168, 128, 126, 0.28) 0 74%, var(--crimson-dark) 74% 100%); }
@@ -333,8 +333,12 @@
     .vertical-script-left { transform: rotate(180deg); color: #8D5550; }
     .vertical-script-right { color: #F5DFAC; }
     .rsvp-stacked-photos { display: flex; flex-direction: column; gap: 6px; }
-    .rsvp-photo-slice { height: 128px; overflow: hidden; }
-    .rsvp-photo-slice img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+    .rsvp-photo-slice { height: 152px; overflow: hidden; border-radius: 2px; background: #EFE7E2; }
+    .rsvp-photo-slice img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rsvp-slice-1 img { object-position: 50% 58%; transform-origin: 50% 58%; }
+    .rsvp-slice-2 img { object-position: 50% 62%; transform-origin: 50% 62%; }
+    .rsvp-slice-3 img { object-position: 50% 72%; transform-origin: 50% 72%; }
+
     .rsvp-form-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 14px; padding: 22px 16px; box-shadow: var(--shadow-card); }
     .rsvp-form-heading { font-family: var(--font-serif); font-size: 1.1rem; letter-spacing: 0.12em; color: var(--crimson); margin-bottom: 14px; }
     .rsvp-field { margin-bottom: 12px; }
@@ -357,7 +361,7 @@
     .gift-cards-stack { display: flex; flex-direction: column; gap: 14px; }
     .gift-person-card { display: grid; grid-template-columns: 64px 1fr 104px; gap: 10px; align-items: center; background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 14px; padding: 12px; box-shadow: var(--shadow-card); }
     .gift-avatar { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; border: 2px solid var(--crimson); }
-    .gift-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+    .gift-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
     .gift-role { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-muted); font-weight: 600; }
     .gift-name { font-family: var(--font-serif); font-size: 1rem; color: var(--crimson); margin: 2px 0; }
     .gift-bank { font-size: 0.74rem; color: var(--ink); line-height: 1.4; }
@@ -381,10 +385,10 @@
     .closing-sign { margin-top: 14px; font-family: var(--font-script); font-size: 1.85rem; color: #F5DFAC; }
     .closing-duet-photos { display: grid; grid-template-columns: 1fr 42px 1fr; gap: 8px; align-items: center; margin-top: 22px; }
     .closing-photo-card { height: 175px; border-radius: 10px; overflow: hidden; border: 2px solid rgba(223, 195, 132, 0.65); }
-    .closing-photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+    .closing-photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
     .closing-center-hy { font-size: 1.65rem; color: #DFC384; }
     .closing-thankyou-photo { position: relative; height: 390px; overflow: hidden; }
-    .closing-thankyou-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+    .closing-thankyou-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
     .thankyou-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(65, 12, 16, 0.82) 0%, rgba(65, 12, 16, 0.12) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 26px 16px; color: #FFF; text-align: center; }
     .thankyou-script { font-family: var(--font-script); font-size: 3rem; line-height: 1; color: #FFF; }
     .thankyou-names { font-size: 0.78rem; letter-spacing: 0.14em; margin-top: 6px; color: #DFC384; }
@@ -829,9 +833,9 @@
         <div class="rsvp-visual-strip">
           <span class="vertical-script-left">I love you forever</span>
           <div class="rsvp-stacked-photos">
-            <div class="rsvp-photo-slice"><img src="assets/images/album-2.jpg" alt="RSVP 1" loading="lazy" /></div>
-            <div class="rsvp-photo-slice"><img src="assets/images/album-4.jpg" alt="RSVP 2" loading="lazy" /></div>
-            <div class="rsvp-photo-slice"><img src="assets/images/album-5.jpg" alt="RSVP 3" loading="lazy" /></div>
+            <div class="rsvp-photo-slice rsvp-slice-1"><img src="assets/images/album-2.jpg" alt="RSVP 1" loading="lazy" /></div>
+            <div class="rsvp-photo-slice rsvp-slice-2"><img src="assets/images/album-4.jpg" alt="RSVP 2" loading="lazy" /></div>
+            <div class="rsvp-photo-slice rsvp-slice-3"><img src="assets/images/album-5.jpg" alt="RSVP 3" loading="lazy" /></div>
           </div>
           <span class="vertical-script-right">To have and to hold</span>
         </div>
