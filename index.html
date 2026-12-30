@@ -1,3 +1,362 @@
+
+Trò chuyện với Gemini
+hãy chỉnh lại code , tôi muốn sửa theo phong cách mix thiệp của tôi màu xanh pastel với màu xanh da trời làm sao cho nó vừa cá tính có nét riêng vừa phối màu đẹp mà chữ không bị chìm, phần chữ trong lời ngỏ hãy viết hãy hơn và phần khung của lời ngỏ đẹp hơn
+
+Đã hoàn thiện bản phối mới trong index-v6.html  theo đúng tinh thần mix xanh pastel + xanh da trời có chiều sâu và giữ độ tương phản rõ ràng:
+
+Biểu tượng HTML
+index-v6
+ HTML 
+Phối màu cá tính, chống chìm chữ
+
+Nền tổng thể chuyển sang dải xanh pastel dịu (#E6F4FC → #B8DDF2), kết hợp xanh da trời (#5BB6EB / #1E77AD) và xanh navy đậm (#0C476E / #093E61) cho chữ chính, nút bấm và viền.
+
+Thanh gạt Nhà Trai / Nhà Gái bo tròn nổi bật trên nền xanh pastel, phần rèm mở và thẻ Our Wedding giữ độ sáng vừa đủ để chữ trắng không bị lóa hay chìm.
+
+Khung & nội dung Lời ngỏ
+
+Bọc đoạn văn trong .closing-frame-box kính mờ viền sáng (border-radius: 18px), kèm huy hiệu 22.01.2027 • 16h30 và chữ ký script Thắng & Hà.
+
+Viết lại lời ngỏ mượt và giàu cảm xúc hơn, làm nổi bật mốc 16h30 ngày 22/01/2027 với gạch chân nét đứt sáng màu.
+
+Khi cập nhật lên GitHub Pages, chỉ cần đổi tên file thành index.html và giữ nguyên cấu trúc thư mục assets/ hiện có.
+
+tôi thấy cứ sao sao ý, ý là không đẹp hãy gợi ý cho tôi màu đẹp để làm tone màu chủ đạo nhưng kết hợp hài hòa màu của chi tiết khác để các màu chi tiết khác không bị xấu và vẫn nổi bật và hài hòa và làm thử tôi xem
+
+Ảnh chụp ở bản trước bị cảm giác "cứ sao sao" chủ yếu vì 3 lỗi thị giác thường gặp khi làm thiệp xanh:
+
+Xanh pastel + xanh da trời gắt chia mảng phẳng (nhất là trên phong bì và nền trắng lạnh) khiến thiệp nhìn giống giao diện app/tài liệu hơn là thiệp cưới, chữ script mảnh trên nền sáng cũng bớt sang.
+
+Thiếu điểm neo ấm để cân bằng sắc xanh, nên huy hiệu 囍 vàng đồng ở giữa bị "lạc" khỏi tổng thể.
+
+Chữ 囍 rơi chìm đè lên chữ/tiêu đề (nhìn thấy ở Thiệp Mời Cưới, 22.01, Thư Mời Cưới).
+
+3 bảng màu xanh đẹp & hài hòa chi tiết cho thiệp cưới
+Dusty Steel Blue + Warm Linen Cream + Champagne Gold (đã áp dụng thử vào index-v7.html): Xanh thép dịu (#2A5673 / #1B3B52) làm chủ đạo, nền giấy kem lanh ấm (#F7F3EC), điểm nhấn vàng champagne (#B68F46 / #E7D4A8) cho seal, viền, badge. Vừa giữ được màu xanh bạn thích, vừa sang và nổi chữ.
+
+Slate Teal + Ivory + Soft Sage: Xanh cổ vịt trầm (#2B5B6C), nền ngà (#F6F4EE), chi tiết phụ xanh xô thơm nhạt (#8FA8A3). Hợp kiểu cưới ngoài trời, tối giản.
+
+Midnight Navy + Pearl Mist + Antique Brass: Xanh đêm (#18324A), nền sương ngọc (#F3F6F9), nhũ đồng cổ (#C59B52). Hợp tiệc tối, sang trọng cổ điển.
+
+Bản làm thử: index-v7.html
+Đổi toàn bộ biến màu, phong bì, thanh gạt Nhà Trai/Nhà Gái, thẻ Our Wedding và khung Lời ngỏ sang Steel Blue + Kem ấm + Champagne Gold.   
+index-v6.html
++ 1
+
+Giữ nguyên mốc 16h30 ngày 22/01/2027 và bố cục căn lề của Lời ngỏ.   
+index-v6.html
+
+Mẹo nhỏ khi test: giảm alpha hạt 囍 rơi xuống khoảng 0.08–0.14 (hoặc ẩn khi qua vùng chữ) để không đè lên Thư Mời Cưới như ở ảnh chụp.   
+index-v6.html
++ 1
+
+Bạn mở thử index-v7.html thấy hợp mắt hơn chưa, hay muốn đổi sang Slate Teal / Midnight Navy?
+
+hãy viết câu lệnh chỉnh màu hoàn chỉnh cho từng phần của thiệp mời cho tôi
+
+Dưới đây là bộ câu lệnh (prompt/patch CSS & JS) hoàn chỉnh cho từng phần của thiệp cưới Nguyễn Văn Thắng & Phan Ngọc Hà (16h30 ngày 22/01/2027), bám theo bảng màu Dusty Steel Blue (#2A5673) + Warm Linen Cream (#F7F3EC) + Champagne Gold (#B68F46) đã làm thử ở index-v7.html — vừa giữ sắc xanh chủ đạo, vừa chống chìm chữ và giảm cảm giác bị hạt 囍 đè lên tiêu đề.   
+index-v7.html
+
+1. Biến nền & rèm mở (:root, body, .curtain-intro)
+Plaintext
+Chỉnh :root, body và .curtain-intro sang bảng Steel Blue & Linen Cream:
+--bg-outer: #EAE5DC; --bg-paper: #F7F3EC; --bg-card: #FFFDF9;
+--crimson: #2A5673; --crimson-dark: #1B3B52; --crimson-soft: #5B89A6;
+--gold: #B68F46; --gold-light: #E7D4A8; --ink: #1F2E38; --ink-muted: #5C6E7A;
+--border-soft: rgba(42, 86, 115, 0.22); --shadow-card: 0 14px 34px rgba(27, 59, 82, 0.11);
+body dùng radial-gradient(circle at top, #F6F2EA 0%, #E5DFD5 100%);
+.curtain-half dùng linear-gradient(160deg, #356787 0%, #1F455E 100%), viền ghép rgba(231, 212, 168, 0.4).
+2. Phong bì & chữ tên cô dâu chú rể (.sec-envelope, .envelope-box, .hero-couple-banner)
+Plaintext
+Chỉnh phong bì và phần mở đầu:
+.env-back: #244F6B; .env-front-left: linear-gradient(135deg, #3C6F90 50%, transparent 50.5%);
+.env-front-right: linear-gradient(225deg, #275370 50%, transparent 50.5%);
+.env-front-bottom: linear-gradient(0deg, #1E445D 48%, transparent 48.5%), border-bottom 1.5px solid rgba(231, 212, 168, 0.65);
+.env-flap: linear-gradient(180deg, #437697 0%, #244F6B 100%);
+.wax-ring: radial-gradient(circle at 30% 30%, #ECD7A6, #A9813A), viền #FFFDF9, chữ 囍 màu #1B3B52.
+Tên script, ngày 22.01 / 2027 và 囍 hai bên dùng #2A5673; gạch dọc khung ngày dùng 1.5px solid #2A5673.
+3. Gia đình hai bên & thanh gạt Nhà Trai / Nhà Gái (.sec-family-invite, .side-switch-pill)
+Plaintext
+Chỉnh phần gia đình và nút chuyển đổi:
+Giữ đường kẻ trên/dưới .family-two-cols và gạch chân nét đứt .invite-guest-name ở rgba(42, 86, 115, 0.35) / #2A5673.
+.side-switch-pill: nền #EFE9DF, viền 1px solid rgba(42, 86, 115, 0.25), vạch chia giữa rgba(255, 255, 255, 0.65).
+.side-switch-slider: bo tròn inset 2px, nền linear-gradient(135deg, #356787 0%, #1F455E 100%).
+Chữ nút thường #2A4354, nút đang chọn #FFFFFF.
+4. Thiệp tiệc cưới & nút bản đồ (.sec-bride-party, .btn-dark-map)
+Plaintext
+Chỉnh thiệp tiệc cưới:
+.party-detail-card nền #FFFDF9, viền 1.5px solid rgba(42, 86, 115, 0.22); .card-inner-ornament viền 1px solid rgba(42, 86, 115, 0.28).
+Tiêu đề, ngày 22, địa điểm dùng #2A5673; giờ 16h30 và địa chỉ dùng #1F2E38; ngày âm dùng #5C6E7A.
+.btn-dark-map dùng linear-gradient(135deg, #2F5D7C 0%, #1D3E54 100%), chữ #FFFDF9, đổ bóng 0 6px 16px rgba(27, 59, 82, 0.22).
+5. Our Wedding, Lịch 01.2027 & Đếm ngược (.crimson-ceremony-card, .calendar-card, .cd-box)
+Plaintext
+Chỉnh thẻ lễ cưới, lịch và đồng hồ:
+.crimson-ceremony-card dùng linear-gradient(155deg, #2F5D7C 0%, #18364B 100%), viền trong 1.5px solid rgba(231, 212, 168, 0.65), chữ chính #FFFDF9, điểm nhấn #E7D4A8.
+.calendar-banner-red và .cd-box dùng #2A5673, chữ #FFFDF9; ô trái tim ngày 22 dùng fill="#2A5673" với số 22 màu #FFFFFF.
+6. Sweet Wedding, About Us, Album & RSVP (.sweet-split-grid, .album-slider-frame, .rsvp-form-card, .wish-quote-card)
+Plaintext
+Chỉnh các khối nội dung và ảnh:
+Chữ MARRY ME? / YES! I DO, tiêu đề ALBUM, RSVP dùng #2A5673.
+Khung nền ảnh chờ dùng #ECE6DC / #E4DDD2 / #DDD5C8; viền ảnh active .thumb-item.active dùng #2A5673.
+.rsvp-form-card nền #FFFDF9, viền input/select rgba(42, 86, 115, 0.28), nút gửi #2A5673 chữ #FFF8F0.
+.wish-quote-card nền #F1ECE2, viền trái 3px solid #2A5673.
+7. Gửi quà mừng (.sec-gift, .gift-person-card)
+Plaintext
+Chỉnh khối mừng cưới:
+.gift-envelopes-icon nền #2A5673 chữ #FFF; .gift-person-card nền #FFFDF9, viền rgba(42, 86, 115, 0.22).
+.gift-avatar viền 2px solid #2A5673; .gift-name màu #2A5673; .gift-bank strong màu #1B3B52.
+.btn-save-qr viền & chữ #2A5673, hover nền #2A5673 chữ #FFF.
+8. Lời ngỏ, Thank you & Hạt 囍 rơi (.closing-crimson-block, .closing-frame-box, #hy-falling-canvas)
+Plaintext
+Chỉnh phần kết và hạt rơi:
+.closing-crimson-block dùng linear-gradient(165deg, #2F5D7C 0%, #18364B 100%), border-top 2px solid #E7D4A8.
+.closing-frame-box bo 18px, nền kính mờ nhẹ rgba(255, 255, 255, 0.14) pha xanh đậm, viền rgba(231, 212, 168, 0.7).
+.closing-frame-badge nền #E7D4A8 chữ #18364B; .closing-paragraph chữ #FFFFFF; mốc 16h30 ngày 22/01/2027 màu #F3E2BA gạch chân nét đứt.
+.thankyou-overlay gradient từ rgba(24, 54, 75, 0.84) lên trong suốt, tên #E7D4A8.
+Canvas hạt 囍 đổi fillStyle thành '#2A5673' và hạ alpha xuống 0.08–0.16 (nếu muốn sạch chữ hơn, chỉ vẽ hạt khi p.x < 36 hoặc p.x > canvas.width - 36 ở màn hình rộng).
+Nếu bạn muốn gửi tiếp cho AI sửa nhanh từng đoạn, chỉ cần copy đúng 1 khối ở trên kèm câu "Áp dụng đúng khối này vào file hiện tại, giữ nguyên cấu trúc HTML và JS".
+
+tổng hợp và đưa ra 1 code hoàn chỉnh cho toàn bộ thiệp mời
+
+Đã tổng hợp toàn bộ chỉnh sửa vào một file hoàn chỉnh duy nhất: index-final.html .
+
+Biểu tượng HTML
+index-final
+ HTML 
+Những điểm đã gộp và sửa trong bản này:
+
+Bảng màu hài hòa: Dusty Steel Blue (#2A5673 / #1B3B52) phối nền kem lanh ấm (#F7F3EC) và điểm nhấn Champagne Gold (#B68F46 / #E7D4A8) cho toàn bộ phong bì, nút chuyển Nhà Trai/Nhà Gái, thẻ Our Wedding, album, RSVP, quà mừng và khung Lời ngỏ.   
+index-v7.html
+
+Thời gian & lịch: Đồng bộ 16h30 ngày 22/01/2027 (Thứ Sáu, 15/12 âm lịch Bính Ngọ), đếm ngược, form RSVP và sửa lỗi lặp số 22 trên lịch tháng 01.2027.   
+index-v7.html
+
+Lời ngỏ & chữ rơi: Khung kính mờ viền sáng, chữ rõ nét kèm Thắng & Hà; hạ độ đậm hạt 囍 rơi xuống 0.06–0.14 để không đè lên tiêu đề.   
+image_634dc4.png
++ 1
+
+Khi đưa lên GitHub Pages, bạn chỉ cần đổi tên index-final.html thành index.html và giữ nguyên thư mục assets/images/, assets/qr/, assets/music/.
+
+hãy nhìn vào trang trí họa tiết xung quanh của thiệp như là khung thiệp và các họa tiết nhỏ đi kèm, cả phần tên nhà trai/ nhà gái tôi muốn nó nhiều họa tết và có màu chữ như vậy và chỉnh căn lề như vậy. ở ảnh thứ 3, tôi muốn để thời gian mời khách là 16 giờ ngày 22/01/2027, tôi cũng muốn có khung thiệp và họa tiết như vậy và ở dưới chữ :" chung vui cùng gia đình chúng tôi sẽ hiện chữ :"Click vào sự kiện Nhà Gái – Nhà Trai để xem chi tiết lịch trình đám cưới chúng mình nhé!" như trong ảnh. ở phần our wending tôi muốn được thiết kế đẹp như bức ảnh thứ 4 tôi gửi và thông tin thời gian là 23/01/2027 vào hồi 9h sáng Hãy sửa và viết lại toàn bộ code gửi tôi
+
+File HTML hoàn chỉnh của bạn đã sẵn sàng:
+
+Biểu tượng HTML
+index-v8
+ HTML 
+Mình đã sửa toàn bộ bố cục, họa tiết và thời gian đúng theo 4 ảnh bạn gửi:
+
+Phần mở đầu & phong bì: Họa tiết góc kiểu truyền thống màu đỏ đô, huy hiệu 囍 tròn lớn, phong bì đỏ rượu có đường kẻ chéo vàng đồng mảnh, con dấu sáp và hai chữ 囍 nét mảnh đối xứng hai bên.
+
+Phần Nhà Trai – Nhà Gái: Giữ đúng kiểu căn lề sát đường kẻ dọc giữa (Nhà Trai căn phải, Nhà Gái căn trái), chữ phụ huynh màu đỏ nâu, tên Văn Thắng 囍 Ngọc Hà viết tay kèm hoa văn gạch ngang bên dưới.
+
+Phần Tiệc Cưới & nút chuyển đổi: Thêm 3 ảnh viền đỏ rượu, dòng hướng dẫn "Click vào sự kiện Nhà Gái – Nhà Trai để xem chi tiết lịch trình đám cưới chúng mình nhé!", khung tiệc có họa tiết góc chữ Vạn vàng đồng, cành trúc – quạt, hai đèn lồng chữ 福 hai bên, thời gian 16:00 ngày 22/01/2027 (Thứ Sáu, 15/12 âm lịch Bính Ngọ).
+
+Phần OUR WEDDING: Thiết kế nền đỏ rượu họa tiết mây/pháo hoa vàng chìm, huy hiệu 囍 vàng đồng, chữ trắng nổi bật, thời gian 09:00 ngày 23/01/2027 (Thứ Bảy, 16/12 âm lịch Bính Ngọ) và đồng bộ luôn lịch + đồng hồ đếm ngược.
+
+Khi đưa lên GitHub Pages, bạn chỉ cần đổi tên index-v8.html thành index.html và giữ nguyên thư mục assets/ hiện tại là chạy ngay.
+
+Hãy tạo câu lệnh để phần our wending nó được thiết kế như vậy( như ảnh 1 tôi gửi) không đơn sơ như ảnh 2
+
+Ảnh 2 đang đơn sơ vì nền đỏ dùng repeating-radial-gradient tạo vòng tròn đồng tâm cứng, còn họa tiết mây/pháo hoa chỉ là vài nét SVG thưa; trong khi ảnh 1 có nền gấm đỏ trầm chiều sâu, vân mây rồng chìm, lấp lánh nhẹ và chi tiết trang trí dày hơn.
+
+Bạn có thể copy thẳng câu lệnh (prompt) dưới đây để dán vào AI/trình sửa code (giữ nguyên thông tin Phan Ngọc Hà ♥ Nguyễn Văn Thắng, 09:00 ngày 23/01/2027, Tư gia Nhà Gái – Thôn Đoài Đỗ, Hoàng Vân, Hoàng An, Phú Thọ, Việt Nam, và khi chuyển tab Nhà Trai thì cập nhật địa điểm Nhà văn hóa TDP Hữu Thủ 1):
+
+Plaintext
+Hãy viết lại riêng phần CSS + HTML + SVG trang trí cho mục #sec-ceremony ("OUR WEDDING") để giống độ chi tiết và chiều sâu của ảnh 1, thay cho nền vòng tròn đồng tâm đơn sơ ở ảnh 2. Giữ nguyên nội dung và dữ liệu của Nguyễn Văn Thắng & Phan Ngọc Hà (09:00 ngày 23/01/2027, 16/12 Bính Ngọ, đổi địa điểm theo tab Nhà Trai / Nhà Gái).
+
+Yêu cầu chi tiết:
+1. Header "OUR WEDDING": giữ chấm tròn mờ bên trái, thêm cụm sao lấp lánh 4 cánh màu hồng đào/vàng nhạt phía trên bên trái, chữ serif đỏ trầm giãn chữ.
+2. Nền card đỏ gấm chiều sâu (không dùng repeating-radial-gradient vòng tròn đồng tâm):
+   - Lớp nền đỏ trầm nhiều tầng (đỏ rượu vang -> đỏ đô đậm ở rìa, vignette tối nhẹ 4 góc).
+   - Lớp vân gấm/mây cuộn cổ điển chìm (SVG pattern/overlay opacity thấp ~0.12-0.18) + hiệu ứng grain/nhiễu giấy gấm nhẹ để không bị phẳng.
+   - Điểm nhấn ánh sáng/sparkle nhỏ (bông tuyết/sao 4 cánh trắng-vàng nhạt rải rác tinh tế).
+3. Họa tiết góc & viền:
+   - Góc trên phải có chùm pháo hoa vàng đồng/đỏ sáng nhiều tia mảnh, có độ tỏa nhẹ.
+   - Góc dưới trái có dải mây cuộn cổ điển chìm rõ nét hơn.
+   - Huy hiệu 囍 tròn vàng đồng ở trên cùng có viền đôi/nhám nhẹ, nổi bật trên nền gấm.
+4. Typography & bố cục:
+   - Kicker "TRÂN TRỌNG THÔNG BÁO HÔN LỄ CỦA" chữ in hoa mảnh, hơi nghiêng nhẹ hoặc giãn chữ tinh tế.
+   - Tên cô dâu chú rể ("Phan Ngọc Hà ♥ Nguyễn Văn Thắng") chữ thư pháp có bóng đổ nhẹ (`text-shadow`) để tách nền, tim trắng ở giữa.
+   - Khối "LỄ THÀNH HÔN / Vào Lúc 09:00", hàng ngày "THỨ BẢY | 23 | 01 - 2027" có gạch ngang mảnh hai bên, âm lịch nghiêng, và phần địa điểm rõ nét.
+5. Xuất ra mã hoàn chỉnh, tự chạy được, tương thích mobile max-width 480px.
+Nếu bạn muốn làm nhanh mà không phụ thuộc SVG vẽ tay (vì vân gấm rồng/mây phức tạp của ảnh 1 vẽ bằng code thuần luôn có giới hạn), cách đẹp nhất là xuất 1 ảnh nền gấm đỏ (assets/images/wedding-bg.jpg) rồi đặt làm background cho .crimson-ceremony-card, sau đó phủ chữ và họa tiết HTML/CSS lên trên. Bạn có muốn mình xuất thêm đoạn CSS dùng ảnh nền gấm đó kèm fallback thuần CSS không?
+
+hãy chỉnh vào code chỉnh vừa đưa lại code đó cho tôi
+
+Mình đã cập nhật trực tiếp vào file index-v8.html (bản mới xuất ra ở dưới), thay nền vòng tròn đồng tâm đơn sơ ở mục OUR WEDDING bằng chiều sâu và họa tiết giống ảnh 1:
+
+Nền gấm & chiều sâu: Đổi sang lớp nền đỏ đô nhiều tầng + vignette tối nhẹ ở viền + SVG <pattern id="damask-clouds"> tạo vân mây/gấm chìm thay cho repeating-radial-gradient.
+
+Trang trí & nhũ sáng: Thêm cụm sao 4 cánh ở tiêu đề OUR WEDDING, chùm pháo hoa nhiều tia + nét đứt ánh vàng ở góc trên phải, dải mây cuộn góc dưới trái, sparkle nhỏ rải rác và huy hiệu 囍 viền đôi.
+
+Chữ nổi bật hơn: Thêm text-shadow cho tên cô dâu chú rể, ngày tháng, địa điểm và giữ nguyên logic chuyển tab Nhà Trai / Nhà Gái (09:00 ngày 23/01/2027).
+
+Biểu tượng HTML
+index-v8
+ HTML 
+tôi thấy phần our wending của thiệp tôi đang bị đỏ, nó đang bị đậm quá, hãy chỉnh nó nhạt hơn hãy tham khảo như hình đầu, và chỉnh cho phông chữ và cỡ chữ hợp lý hơn như hình đầu cả chữ hỉ cho nó to hơn. ở phần khung :" tiệc cưới nhà trai/gái " ở phía trên our wedding hãy chỉnh cho khung và trong khung có nhiều họa tiết hơn có thể tham khảo ở hình 1 và hình 3 tôi gửi. Sửa lại toàn bộ rồi gửi cho tôi
+
+Mình đã cập nhật toàn bộ file và xuất ra bản mới ở dưới (index-v8.html) theo đúng các yêu cầu từ ảnh tham khảo của bạn:
+
+OUR WEDDING nhạt & ấm hơn: Hạ tông nền đỏ từ đỏ sẫm sang đỏ gạch/đỏ rượu sáng vừa (#B53238 → #932227 → #74181D), giảm độ tối của vignette để giữ chiều sâu vân gấm mà không bị gắt.
+
+Chữ Hỷ & chữ trong khung: Tăng kích thước huy hiệu 囍 lên 96px (viền đôi ánh vàng nhạt), tinh chỉnh cỡ chữ & khoảng cách chữ (Playfair Display cho tiêu đề/kicker/ngày, Great Vibes 2.62rem cho tên cô dâu chú rể).
+
+Khung Tiệc Cưới Nhà Trai / Nhà Gái nhiều họa tiết hơn: Thêm lớp hoa văn lưới thoi + viền nét đứt chìm bên trong khung, tăng kích thước cành trúc/quạt/đèn lồng Phúc, thêm viền trang trí phụ bên trong hộp địa điểm.
+
+Biểu tượng HTML
+index-v8
+ HTML 
+phần này, tôi muốn khi ai nhập xác nhận tham dự sẽ hiện xuống dưới như comment trên các trang mạng xã hội và tất cả mọi người đều thấy có được không ? Tôi code trên github
+
+Được hoàn toàn, nhưng bạn cần kết nối thêm một nơi lưu trữ dữ liệu trực tuyến (backend/database), vì GitHub Pages chỉ là web tĩnh — code hiện tại mới chỉ thêm comment vào màn hình của riêng người vừa bấm gửi, khi tải lại trang (F5) hoặc người khác mở link thì sẽ không thấy.
+
+Với thiệp cưới trên GitHub Pages, có 2 cách dễ và miễn phí nhất để làm:
+
+Cách 1: Google Sheets + Google Apps Script (Khuyên dùng)
+Ưu điểm: Miễn phí 100%, không cần thẻ tín dụng, toàn bộ danh sách khách xác nhận + số lượng người + lời chúc tự động lưu vào 1 file Google Sheet để bạn dễ quản lý.
+
+Cách làm ngắn gọn:
+
+Tạo 1 file Google Sheet mới với các cột: Thời gian, Họ tên, Tham dự, Buổi tiệc, Số lượng, Lời chúc.
+
+Vào Tiện ích mở rộng (Extensions) → Apps Script, dán đoạn code nhận (doPost) và trả danh sách (doGet) dạng JSON.
+
+Nhấn Triển khai (Deploy) → Tùy chọn triển khai mới → Ứng dụng web (Web app), chọn quyền truy cập là Bất kỳ ai (Anyone) rồi copy đường link /exec.
+
+Dán đường link đó vào file index-v8.html để:
+
+Khi mở trang web: tự động tải toàn bộ lời chúc đã lưu trong Google Sheet hiện xuống dưới.
+
+Khi khách bấm gửi: vừa gửi dữ liệu lên Sheet, vừa hiện ngay comment mới xuống dưới.
+
+Cách 2: Firebase Firestore (Realtime)
+Ưu điểm: Tốc độ cực nhanh, khách A vừa gửi là trên máy khách B tự nhảy comment ngay lập tức giống mạng xã hội (không cần F5).
+
+Nhược điểm: Cần tạo project trên Firebase Console và lấy cấu hình firebaseConfig dán vào HTML (thiết lập lâu hơn Google Sheets một chút).
+
+Bạn muốn mình viết sẵn bộ code Google Apps Script + cập nhật trực tiếp vào index-v8.html (chỉ việc dán link là chạy), hay bạn thích dùng Firebase hơn?
+
+Phần sweet wedding tôi muốn được thiết kế như vậy cả phông chữ và cỡ chữ nữa hãy code lại cho tôi
+
+Mình đã code lại phần SWEET WEDDING (và đồng bộ luôn phần About us bên dưới cho liền mạch theo ảnh mẫu bạn gửi), xuất trực tiếp ra file index-v8.html ở dưới:
+
+SWEET WEDDING:
+
+Tiêu đề SWEET WEDDING dùng serif thưa chữ (Playfair Display, letter-spacing: 0.24em), kèm vòng tròn nhạt + cụm sparkle nhỏ góc trên trái.
+
+Dải nền đỏ gạch chạy dọc bên phải (width: 47%), ảnh trên có khung viền sáng nổi trên nền đỏ, chữ MARRY ME? dùng sans-serif mảnh (1.78rem) bên trái, ảnh lớn bên dưới lệch trái, cụm trái tim đỏ gradiente nổi ở giữa và chữ YES! / I DO (1.65rem) nằm trên dải đỏ bên phải.
+
+About us:
+
+Đổi sang bố cục 2 hàng đối xứng (ảnh + khung viền mảnh đỏ gạch 1.5px), tên script Văn Thắng / Ngọc Hà, kèm họa tiết hộp nhẫn và bó hoa nhỏ ở góc.
+
+Biểu tượng HTML
+index-v8
+ HTML 
+Hãy sửa code theo yêu cầu sau Khi mở thiệp: Thiệp tự động cuộn từ từ từ trên xuống dưới, giống như đang đọc một cuốn thiệp cưới.
+Khi đến từng phần: Tiêu đề, hình ảnh, tên cô dâu chú rể và thông tin lần lượt bay vào từ hai bên hoặc từ dưới lên.
+Hiệu ứng cuộn: Chuyển động mềm mại, chậm rãi, không giật.
+Khi cuộn ngược lên: Các hiệu ứng xuất hiện lại tự nhiên.
+Giữ nguyên thiết kế: Không thay đổi nền gấm đỏ, họa tiết, màu sắc, bố cục và nội dung hiện tại.
+Mình đã cập nhật file thiệp cưới giữ nguyên toàn bộ nền gấm đỏ, họa tiết, màu sắc, bố cục và nội dung gốc, đồng thời bổ sung hiệu ứng tự động cuộn và chuyển động theo đúng yêu cầu của bạn:
+
+Tự động cuộn chậm rãi sau khi mở thiệp: Dùng requestAnimationFrame với tốc độ 26px/giây để cuộn mượt, không giật; thêm nút Tự cuộn / Tạm dừng ở góc trên bên phải và tự dừng khi khách lăn chuột, chạm màn hình hoặc nhập form RSVP.
+
+Bay vào đa hướng theo từng phần: Kết hợp motion-from-left, motion-from-right, motion-zoom và reveal-up với cubic-bezier(0.22, 1, 0.36, 1) để ảnh, tên cô dâu chú rể, khung địa điểm và lời ngỏ vào nhịp nhàng.
+
+Tái hiện khi cuộn ngược lên: IntersectionObserver tự gỡ in-view khi phần tử rời hẳn khung nhìn nên khi cuộn lên lại, hiệu ứng xuất hiện lại tự nhiên.
+
+
+thiep-cuoi-van-thang-ngoc-ha-nen-gam-do.html
+Biểu tượng HTML
+thiep-cuoi-van-thang-ngoc-ha-nen-gam-do-motion
+ HTML 
+Nhận xét thiệp của tôi hiện tại và hãy gợi ý nên sửa và thêm gì cho thiệp của tôi đẹp hơn
+
+Nhìn tổng thể, bản thiep-cuoi-van-thang-ngoc-ha-nen-gam-do-motion.html hiện tại đã đi đúng hướng cho một thiệp cưới truyền thống nền gấm đỏ: có rèm mở, phong bì tương tác, chuyển đổi Nhà Trai/Nhà Gái, lịch 01/2027 + đếm ngược, album, RSVP, QR mừng cưới và tự động cuộn. Tuy nhiên, nếu xét theo độ chỉn chu khi gửi thật cho khách trên mobile và GitHub Pages, thiệp vẫn còn một vài điểm dễ làm giảm trải nghiệm.
+
+Nhận xét hiện tại
+Điểm mạnh
+
+Bản sắc & nhịp kể chuyện: Tông đỏ rượu/gấm dập chìm, chữ 囍, khung trúc/đèn lồng và cách chia 11 chặng tạo cảm giác ấm cúng, đúng tinh thần cưới của Nguyễn Văn Thắng và Phan Ngọc Hà.
+
+Tương tác khá đầy đủ: Đổi ?side=groom|bride, cá nhân hóa ?guest=..., mở phong bì, phóng to ảnh/QR, đếm ngược tới 23/01/2027 09:00 và nút Tự cuộn.
+
+Chuyển động có chiều sâu: Các hướng bay vào và cơ chế dừng tự cuộn khi khách chạm/lăn chuột giúp trang đỡ bị "giật tay".
+
+Điểm cần sửa ngay (lỗi kỹ thuật & chi tiết nhỏ)
+
+Tự cuộn dễ xung đột với thao tác mở phong bì: Block tự cuộn đang hẹn giờ chạy sau 2400ms kể cả khi khách chưa kịp ngắm phong bì mở, đồng thời behavior: 'instant' có thể hơi kén trình duyệt cũ; nên ưu tiên tự cuộn sau khi khách bấm mở phong bì (hoặc chỉ bật nút Tự cuộn để khách chủ động).
+
+Reset in-view khi cuộn ngược dễ làm "nháy" khối cao: Với các section dài như #sec-album hay #sec-sweet, việc gỡ in-view khi rời khung nhìn dễ khiến khách cuộn lên lại thấy trống một nhịp trước khi kịp bay vào.
+
+Một vài selector/thông tin chưa khớp hoàn toàn: CSS có nhắc .sec-about nhưng HTML dùng .sec-about-us; phần Gửi quà mừng vẫn để Cập nhật STK; và ở SIDE_DATA nhánh bride đang dùng <br /> cho locAddr nhưng lại gán qua .textContent ở ceremony-loc-addr (nếu đổi sang chuỗi có <br> sẽ in nguyên thẻ).
+
+Chia sẻ Zalo/Facebook & tài nguyên: Thẻ og:image trỏ tới 3U7A6149.jpg (cần đảm bảo ảnh này có thật trong assets/images/), và danh sách albumPhotos chưa đồng bộ hết nếu bạn thêm ảnh mới vào thư mục.
+
+Gợi ý nên sửa và thêm gì để thiệp đẹp hơn
+Nâng cấp phần nhìn & bố cục
+
+Làm khung Tiệc cưới và Our Wedding bớt dày chữ bằng cách tăng khoảng thở dọc nhẹ giữa các dòng ngày/giờ và địa điểm.
+
+Thêm hiệu ứng parallax rất nhẹ (chỉ 8–14px) cho lớp gấm đỏ và khung ảnh Sweet Wedding thay vì ép toàn bộ phần tử reset animation khi cuộn lên.
+
+Thêm mục lục chấm nhỏ / thanh tiến độ mỏng ở cạnh bên hoặc dưới cùng (ẩn khi in) để khách nhảy nhanh tới Lịch tiệc, Album, RSVP, Mừng cưới.
+
+Nâng cấp tính năng thực tế cho khách mời
+
+Nút "Thêm vào Lịch" (.ics / Google Calendar) cho cả mốc 16:00 22/01/2027 và 09:00 23/01/2027 theo đúng bên Nhà Trai / Nhà Gái đang chọn.
+
+Nút Copy nhanh STK + nội dung chuyển khoản (VD: Mung cuoi Thang Ha - [Tên khách]) cạnh nút Tải ảnh QR, và thay Cập nhật STK bằng số thật trước khi gửi.
+
+Lưu lời chúc & RSVP bền hơn: Hiện form chỉ cập nhật tạm trên DOM; nếu deploy tĩnh trên GitHub Pages, bạn có thể gắn thêm localStorage để giữ lời chúc trên máy người gửi hoặc nối Google Apps Script/Form endpoint để gia đình thu danh sách.
+
+Tối ưu hiệu năng cho mobile
+
+Giảm mật độ hạt trên #hy-falling-canvas khi màn hình nhỏ hoặc bật prefers-reduced-motion, đồng thời kiểm tra object-position của từng ảnh chân dung (nhất là ảnh chụp nhóm/cô dâu chú rể) để không bị cắt trán.
+
+Bạn muốn mình sửa trực tiếp file HTML theo hướng nào trước: tinh chỉnh mượt lại auto-scroll + hiệu ứng cuộn, thêm nút Lịch/Copy STK, hay nối form RSVP?
+
+hãy theo gợi ý đó và sửa cho tôi
+
+Mình đã sửa trực tiếp file thiệp cưới theo đúng các gợi ý trước đó:
+
+Tự cuộn & hiệu ứng cuộn mượt hơn
+
+Bỏ hẹn giờ tự cuộn 2,4s gây bất ngờ khi vừa tải trang; nút Tự cuộn chỉ kích hoạt sau khi khách mở phong bì hoặc chủ động bấm.
+
+Sửa IntersectionObserver để không reset các section cao khi cuộn ngược lên, tránh hiện tượng "nháy" trống.
+
+Thêm thanh tiến độ cuộn mỏng ở mép trên cùng và hiệu ứng parallax nhẹ cho lớp gấm đỏ cùng cặp ảnh Sweet Wedding.
+
+Sửa chi tiết & đồng bộ dữ liệu
+
+Sửa selector sticker .sec-about thành .sec-about-us cho khớp HTML.
+
+Đổi ceremony-loc-addr sang innerHTML và thêm <br /> cho nhánh bride để xuống dòng chuẩn.
+
+Tính năng cho khách mời
+
+Thêm nút + Google Calendar và Tải lịch (.ics) dưới phần đếm ngược, tự đổi nội dung/địa điểm theo bên Nhà Trai hoặc Nhà Gái đang chọn.
+
+Thêm nút Copy STK ở cả 2 thẻ quà mừng (kèm thông báo nhắc thay Cập nhật STK bằng số thật trước khi gửi).
+
+Lưu lời chúc tạm thời trên trình duyệt bằng localStorage để khách tải lại trang vẫn thấy lời chúc mình vừa gửi.
+
+Biểu tượng HTML
+thiep-cuoi-van-thang-ngoc-ha-nen-gam-do-motion
+ HTML 
+
+
+
+
+
+
+Gemini là một AI và có thể mắc sai sót.
+
+Đang phân tích
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -888,7 +1247,7 @@
   .sec-family-invite::after,
   .sec-calendar-countdown::after,
   .sec-sweet-wedding::after,
-  .sec-about::after,
+  .sec-about-us::after,
   .sec-album::after,
   .sec-rsvp::after,
   .sec-gifts::after {
@@ -904,7 +1263,7 @@
   .sec-family-invite::after { content: "✧"; left: 12px; bottom: 12px; font-size: 25px; }
   .sec-calendar-countdown::after { content: "💍"; right: 9px; top: 42px; font-size: 19px; opacity: .62; }
   .sec-sweet-wedding::after { content: "✿"; left: 12px; top: 12px; font-size: 25px; }
-  .sec-about::after { content: "♡"; right: 15px; top: 16px; font-size: 26px; }
+  .sec-about-us::after { content: "♡"; right: 15px; top: 16px; font-size: 26px; }
   .sec-album::after { content: "✦"; left: 14px; top: 12px; font-size: 25px; }
   .sec-rsvp::after { content: "💌"; right: 12px; top: 12px; font-size: 20px; opacity: .58; }
   .sec-gifts::after { content: "🎀"; left: 12px; top: 12px; font-size: 20px; opacity: .55; }
@@ -1045,7 +1404,7 @@
   /* Sticker trang trí nền giấy: con dấu, nhẫn và hoa nhỏ */
   .sec-calendar-countdown::before,
   .sec-sweet-wedding::before,
-  .sec-about::before,
+  .sec-about-us::before,
   .sec-album::before,
   .sec-rsvp::before,
   .sec-gifts::before {
@@ -1058,7 +1417,7 @@
   }
   .sec-calendar-countdown::before { content: "♡"; left: 13px; bottom: 18px; font-size: 48px; transform: rotate(-16deg); }
   .sec-sweet-wedding::before { content: "✿"; right: 13px; bottom: 20px; font-size: 42px; }
-  .sec-about::before { content: "∞"; left: 8px; bottom: 8px; font-size: 58px; }
+  .sec-about-us::before { content: "∞"; left: 8px; bottom: 8px; font-size: 58px; }
   .sec-album::before { content: "♡"; right: 12px; bottom: 12px; font-size: 48px; }
   .sec-rsvp::before { content: "✧"; left: 10px; bottom: 15px; font-size: 44px; }
   .sec-gifts::before { content: "❀"; right: 10px; bottom: 15px; font-size: 44px; }
@@ -1182,7 +1541,7 @@
   .sec-family-invite::after { content: "✧"; color: #a66c63; opacity: .52; }
   .sec-calendar-countdown::after { content: "💍"; opacity: .48; }
   .sec-sweet-wedding::after { content: "✿"; color: #a66c63; opacity: .48; }
-  .sec-about::after { content: "♡"; color: #a66c63; opacity: .48; }
+  .sec-about-us::after { content: "♡"; color: #a66c63; opacity: .48; }
   .sec-album::after { content: "✦"; color: #a66c63; opacity: .48; }
   .sec-rsvp::after { content: "💌"; opacity: .46; }
   .sec-gifts::after { content: "🎀"; opacity: .46; }
@@ -1260,10 +1619,59 @@
     }
   }
 
+
+  /* Thanh tiến độ cuộn mỏng ở mép trên cột thiệp */
+  .scroll-progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    z-index: 75; background: linear-gradient(90deg, #9E3B3B, #DFC384, #7B1E1E);
+    pointer-events: none; transition: width 0.12s linear;
+  }
+
+  /* Nút thêm lịch & copy STK */
+  .party-actions-row {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    margin-top: 2px;
+  }
+  .btn-sub-action {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 7px 14px; border-radius: 999px;
+    border: 1px solid rgba(100, 25, 19, 0.35);
+    background: rgba(255, 255, 255, 0.92); color: #641913;
+    font-size: 0.75rem; font-weight: 600; text-decoration: none; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-sub-action:hover { background: #F5ECE6; transform: translateY(-1px); }
+
+  .gift-actions-mini {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+  }
+  .btn-copy-stk {
+    border: 1px solid rgba(123, 30, 30, 0.45); background: #FCF7F3;
+    color: var(--crimson); font-size: 0.68rem; font-weight: 600;
+    padding: 3px 9px; border-radius: 999px; cursor: pointer;
+  }
+  .btn-copy-stk:hover { background: var(--crimson); color: #FFF; }
+
+  .calendar-actions-row {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    margin-top: 12px;
+  }
+
+  /* Parallax nhẹ cho lớp gấm đỏ và khung ảnh Sweet Wedding */
+  .crimson-damask-layer {
+    transform: translate3d(0, var(--damask-shift, 0px), 0);
+    transition: transform 0.25s ease-out;
+  }
+  .sweet-photo-top img, .sweet-photo-bottom img {
+    transform: translate3d(0, var(--sweet-shift, 0px), 0) scale(1.03);
+    transition: transform 0.3s ease-out;
+  }
+
 </style>
 </head>
 <body>
 
+  <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
   <canvas id="hy-falling-canvas" aria-hidden="true"></canvas>
 
   <audio id="bg-music" loop preload="auto" playsinline>
@@ -1638,6 +2046,9 @@
           <div class="cd-box"><span class="cd-val" id="cd-hours">00</span><span class="cd-lbl">Giờ</span></div>
           <div class="cd-box"><span class="cd-val" id="cd-minutes">00</span><span class="cd-lbl">Phút</span></div>
           <div class="cd-box"><span class="cd-val" id="cd-seconds">00</span><span class="cd-lbl">Giây</span></div>
+        <div class="calendar-actions-row">
+          <button type="button" class="btn-sub-action" id="btn-add-gcal">+ Google Calendar</button>
+          <button type="button" class="btn-sub-action" id="btn-download-ics">Tải lịch (.ics)</button>
         </div>
       </section>
 
@@ -1831,7 +2242,10 @@
             <div class="gift-info">
               <span class="gift-role">Chú Rể</span>
               <h3 class="gift-name">Nguyễn Văn Thắng</h3>
-              <p class="gift-bank"><strong>VietinBank</strong> (CN Vĩnh Phúc)<br />STK: <strong>Cập nhật STK</strong></p>
+              <p class="gift-bank"><strong>VietinBank</strong> (CN Vĩnh Phúc)<br />STK: <strong id="stk-groom">Cập nhật STK</strong></p>
+              <div class="gift-actions-mini">
+                <button type="button" class="btn-copy-stk" data-copy-target="stk-groom" data-label="Nguyễn Văn Thắng">Copy STK</button>
+              </div>
             </div>
             <div class="gift-qr-box">
               <img src="assets/qr/qr-groom.jpg" alt="QR VietinBank Nguyễn Văn Thắng" class="zoomable-qr" />
@@ -1844,7 +2258,10 @@
             <div class="gift-info">
               <span class="gift-role">Cô Dâu</span>
               <h3 class="gift-name">Phan Ngọc Hà</h3>
-              <p class="gift-bank"><strong>BIDV</strong> (CN Bắc Ninh)<br />STK: <strong>Cập nhật STK</strong></p>
+              <p class="gift-bank"><strong>BIDV</strong> (CN Bắc Ninh)<br />STK: <strong id="stk-bride">Cập nhật STK</strong></p>
+              <div class="gift-actions-mini">
+                <button type="button" class="btn-copy-stk" data-copy-target="stk-bride" data-label="Phan Ngọc Hà">Copy STK</button>
+              </div>
             </div>
             <div class="gift-qr-box">
               <img src="assets/qr/qr-bride.jpg" alt="QR BIDV Phan Ngọc Hà" class="zoomable-qr" />
@@ -1944,7 +2361,7 @@
           ceremonyMonthYear: '01 - 2027',
           ceremonyLunar: '(Tức ngày 16 tháng 12 năm Bính Ngọ)',
           ceremonyLocTitle: 'TƯ GIA NHÀ GÁI',
-          ceremonyLocAddr: 'Thôn Đoài Đỗ, Hoàng Vân, Hoàng An, Phú Thọ, Việt Nam',
+          ceremonyLocAddr: 'Thôn Đoài Đỗ, Hoàng Vân, Hoàng An,<br />Phú Thọ, Việt Nam',
           rsvpValue: 'Tiệc Cưới Nhà Gái (16:00 • 22/01/2027)',
           toastMsg: 'Đã chuyển sang thiệp Nhà Gái'
         }
@@ -2000,7 +2417,7 @@
           document.getElementById('ceremony-monthyear').textContent = data.ceremonyMonthYear;
           document.getElementById('ceremony-lunar').textContent = data.ceremonyLunar;
           document.getElementById('ceremony-loc-title').textContent = data.ceremonyLocTitle;
-          document.getElementById('ceremony-loc-addr').textContent = data.ceremonyLocAddr;
+          document.getElementById('ceremony-loc-addr').innerHTML = data.ceremonyLocAddr;
 
           const rsvpPartySelect = document.getElementById('rsvp-party');
           if (rsvpPartySelect) rsvpPartySelect.value = data.rsvpValue;
@@ -2168,15 +2585,15 @@
             el.classList.add('in-view');
           } else {
             const rect = entry.boundingClientRect;
-            // Chỉ reset khi phần tử nằm ngoài vùng nhìn (trên hoặc dưới) để không giật khi đang đọc
-            if (rect.top > window.innerHeight * 0.96 || rect.bottom < -window.innerHeight * 0.12) {
+            const isTall = rect.height > window.innerHeight * 0.85;
+            if (!isTall && rect.top > window.innerHeight * 1.02) {
               el.classList.remove('in-view');
             }
           }
         });
       }, {
-        threshold: 0.08,
-        rootMargin: '0px 0px -4% 0px'
+        threshold: 0.06,
+        rootMargin: '0px 0px -3% 0px'
       });
       motionTargets.forEach((el) => revealObserver.observe(el));
 
@@ -2243,14 +2660,14 @@
         }, 1650);
       }
 
-      // Gắn vào thao tác mở phong bì hoặc chạm đầu tiên sau khi rèm mở
+      // Chỉ hiện nút Tự cuộn và tự động cuộn sau khi khách bấm mở phong bì
       envBox?.addEventListener('click', () => {
+        if (autoScrollBtn) autoScrollBtn.classList.remove('hidden');
         if (envBox.classList.contains('is-open')) triggerAutoScrollAfterOpen();
       });
       setTimeout(() => {
         if (autoScrollBtn) autoScrollBtn.classList.remove('hidden');
-        triggerAutoScrollAfterOpen();
-      }, 2400);
+      }, 1500);
 
       autoScrollBtn?.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -2269,6 +2686,121 @@
       window.addEventListener('touchstart', pauseOnUserScroll, { passive: true });
       document.getElementById('rsvp-name')?.addEventListener('focus', stopAutoScroll);
       document.getElementById('rsvp-wish')?.addEventListener('focus', stopAutoScroll);
+
+
+      // Thanh tiến độ cuộn & parallax nhẹ
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const damaskEl = document.querySelector('.crimson-damask-layer');
+      const sweetTopImg = document.querySelector('.sweet-photo-top img');
+      const sweetBottomImg = document.querySelector('.sweet-photo-bottom img');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function updateScrollEffects() {
+        const scrollTop = window.scrollY;
+        const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progressBar) progressBar.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+
+        if (!prefersReduced) {
+          const shift = ((scrollTop % 600) / 600 - 0.5) * 14;
+          damaskEl?.style.setProperty('--damask-shift', `${shift.toFixed(1)}px`);
+          const sweetShift = ((scrollTop % 900) / 900 - 0.5) * 10;
+          sweetTopImg?.style.setProperty('--sweet-shift', `${sweetShift.toFixed(1)}px`);
+          sweetBottomImg?.style.setProperty('--sweet-shift', `${(-sweetShift).toFixed(1)}px`);
+        }
+      }
+      window.addEventListener('scroll', updateScrollEffects, { passive: true });
+      updateScrollEffects();
+
+      // Thêm vào Google Calendar & tải .ics theo bên đang chọn
+      function getCalendarPayload() {
+        const isGroom = currentSide === 'groom';
+        const loc = isGroom
+          ? 'Nhà văn hóa TDP Hữu Thủ 1, Phú Thọ'
+          : 'Thôn Đoài Đỗ, Hoàng Vân, Hoàng An, Phú Thọ';
+        return {
+          title: isGroom
+            ? 'Tiệc Cưới Nhà Trai - Văn Thắng & Ngọc Hà'
+            : 'Tiệc Cưới Nhà Gái - Văn Thắng & Ngọc Hà',
+          start: '20270122T090000Z', // 16:00 +07
+          end: '20270122T120000Z',
+          loc
+        };
+      }
+      document.getElementById('btn-add-gcal')?.addEventListener('click', () => {
+        const p = getCalendarPayload();
+        const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(p.title)}&dates=${p.start}/${p.end}&location=${encodeURIComponent(p.loc)}&details=${encodeURIComponent('Lễ Thành Hôn 09:00 ngày 23/01/2027')}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+      document.getElementById('btn-download-ics')?.addEventListener('click', () => {
+        const p = getCalendarPayload();
+        const ics = [
+          'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Wedding//ThangHa//VI',
+          'BEGIN:VEVENT', `DTSTART:${p.start}`, `DTEND:${p.end}`,
+          `SUMMARY:${p.title}`, `LOCATION:${p.loc}`,
+          'DESCRIPTION:Tiec cuoi 16:00 22/01/2027 - Le Thanh Hon 09:00 23/01/2027',
+          'END:VEVENT', 'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'Tiec-Cuoi-Thang-Ha.ics';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Đã tải file lịch .ics');
+      });
+
+      // Copy STK
+      document.querySelectorAll('.btn-copy-stk').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const el = document.getElementById(btn.dataset.copyTarget);
+          const text = el ? el.textContent.trim() : '';
+          if (!text || text === 'Cập nhật STK') {
+            showToast('Hãy cập nhật số tài khoản thật trước khi gửi nhé');
+            return;
+          }
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast(`Đã copy STK ${btn.dataset.label}`);
+          } catch {
+            showToast('Không thể copy tự động trên trình duyệt này');
+          }
+        });
+      });
+
+      // Lưu lời chúc tạm thời trên trình duyệt bằng localStorage
+      const WISH_STORAGE_KEY = 'wedding_wishes_thang_ha_2027';
+      function renderSavedWishes() {
+        if (!wishesFeed) return;
+        try {
+          const saved = JSON.parse(localStorage.getItem(WISH_STORAGE_KEY) || '[]');
+          saved.slice(0, 15).forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'wish-quote-card';
+            const p = document.createElement('p');
+            p.className = 'wish-text';
+            p.textContent = `“${item.wish}”`;
+            const span = document.createElement('span');
+            span.className = 'wish-author';
+            span.textContent = `- ${item.name} (${item.party}) -`;
+            card.append(p, span);
+            wishesFeed.prepend(card);
+          });
+        } catch {}
+      }
+      renderSavedWishes();
+
+      rsvpForm?.addEventListener('submit', () => {
+        const name = document.getElementById('rsvp-name')?.value.trim();
+        const wish = document.getElementById('rsvp-wish')?.value.trim();
+        const party = document.getElementById('rsvp-party')?.value || '';
+        if (name && wish) {
+          try {
+            const saved = JSON.parse(localStorage.getItem(WISH_STORAGE_KEY) || '[]');
+            saved.push({ name, wish, party });
+            localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(saved.slice(-20)));
+          } catch {}
+        }
+      }, true);
 
       // Hạt 囍 rơi nhẹ màu đỏ đô
       const canvas = document.getElementById('hy-falling-canvas');
@@ -2307,3 +2839,5 @@
   </script>
 </body>
 </html>
+thiep-cuoi-van-thang-ngoc-ha-nen-gam-do-motion.html
+Đang hiển thị thiep-cuoi-van-thang-ngoc-ha-nen-gam-do-motion.html.
