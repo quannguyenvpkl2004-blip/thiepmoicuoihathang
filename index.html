@@ -296,7 +296,6 @@
     .about-ring-deco { position: absolute; right: 2px; bottom: -20px; width: 76px; height: 64px; z-index: 4; pointer-events: none; }
     .about-bouquet-deco { position: absolute; left: -6px; bottom: -20px; width: 74px; height: 74px; z-index: 4; pointer-events: none; }
 
-    /* 8. Album */
     .sec-album { padding: 18px 16px 26px; text-align: center; position: relative; }
     .album-heading-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; padding: 4px 36px; }
     .album-heading-wrap::before, .album-heading-wrap::after { content: ""; position: absolute; top: 50%; width: 46px; height: 46px; border-radius: 50%; transform: translateY(-50%); background: radial-gradient(circle, rgba(177, 118, 108, 0.42) 0%, rgba(177, 118, 108, 0) 72%); pointer-events: none; }
@@ -325,7 +324,6 @@
     .album-wide-photo { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; cursor: zoom-in; box-shadow: var(--shadow-card); }
     .album-wide-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
 
-    /* 9. RSVP — căn giữa chủ thể 3 lát ảnh */
     .sec-rsvp { padding: 14px 20px 34px; text-align: center; position: relative; }
     .rsvp-top-title { font-family: var(--font-serif); font-size: 1.35rem; letter-spacing: 0.35em; color: var(--crimson); margin-bottom: 14px; }
     .rsvp-visual-strip { position: relative; display: grid; grid-template-columns: 28px 1fr 28px; gap: 8px; align-items: center; padding: 16px 6px; margin-bottom: 18px; background: linear-gradient(90deg, rgba(168, 128, 126, 0.28) 0 74%, var(--crimson-dark) 74% 100%); }
@@ -347,13 +345,13 @@
     .rsvp-radio { display: flex; align-items: center; gap: 6px; cursor: pointer; }
     .rsvp-select-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .btn-rsvp-submit { width: 100%; padding: 11px; border: none; border-radius: 999px; background: var(--crimson); color: #FFF8F0; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.82rem; cursor: pointer; }
+    .btn-rsvp-submit:disabled { opacity: 0.65; cursor: not-allowed; }
     .rsvp-status { margin-top: 10px; font-size: 0.82rem; color: #1E6F3D; font-weight: 600; }
     .wishes-feed { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
     .wish-quote-card { background: #F4EFE8; border-left: 3px solid var(--crimson); padding: 10px 12px; border-radius: 8px; }
     .wish-text { font-size: 0.8rem; font-style: italic; color: var(--ink); }
     .wish-author { display: block; margin-top: 4px; font-size: 0.74rem; font-weight: 700; color: var(--crimson); }
 
-    /* 10. Gửi quà mừng */
     .sec-gift { padding: 14px 20px 34px; position: relative; }
     .gift-header { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 16px; }
     .gift-title { font-family: var(--font-serif); font-size: 1.25rem; letter-spacing: 0.14em; color: var(--crimson); }
@@ -374,7 +372,6 @@
     .btn-save-qr { border: 1px solid var(--crimson); background: transparent; color: var(--crimson); font-size: 0.68rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; cursor: pointer; }
     .btn-save-qr:hover { background: var(--crimson); color: #FFF; }
 
-    /* 11. Lời ngỏ & Thank you */
     .sec-closing { padding-top: 10px; }
     .closing-crimson-block { background: linear-gradient(165deg, #8B1C22 0%, #581216 100%); color: #FFFDF9; padding: 38px 22px 34px; text-align: center; border-top: 2px solid #DFC384; }
     .closing-title { font-family: var(--font-serif); font-size: 1.4rem; letter-spacing: 0.24em; color: #FFFFFF; margin-bottom: 16px; }
@@ -783,7 +780,6 @@
         </div>
       </section>
 
-      <!-- 8. Album Ảnh Cưới -->
       <section class="sec-album reveal-up" id="sec-album">
         <div class="album-heading-wrap">
           <h2 class="album-display-title">ALBUM</h2>
@@ -827,7 +823,6 @@
         </div>
       </section>
 
-      <!-- 9. RSVP -->
       <section class="sec-rsvp reveal-up" id="sec-rsvp">
         <h2 class="rsvp-top-title">R S V P</h2>
         <div class="rsvp-visual-strip">
@@ -861,7 +856,7 @@
               </select>
             </div>
             <div class="rsvp-field"><textarea id="rsvp-wish" rows="3" placeholder="Gửi lời chúc phúc tới cô dâu chú rể..."></textarea></div>
-            <button type="submit" class="btn-rsvp-submit">Xác nhận &amp; Gửi lời chúc</button>
+            <button type="submit" class="btn-rsvp-submit" id="rsvp-submit-btn">Xác nhận &amp; Gửi lời chúc</button>
             <div id="rsvp-status" class="rsvp-status hidden" role="status"></div>
           </form>
 
@@ -878,7 +873,6 @@
         </div>
       </section>
 
-      <!-- 10. Gửi quà mừng -->
       <section class="sec-gift reveal-up" id="sec-gift">
         <div class="gift-header">
           <h2 class="gift-title">GỬI QUÀ MỪNG</h2>
@@ -918,7 +912,6 @@
         </div>
       </section>
 
-      <!-- 11. Lời ngỏ & Thank you -->
       <section class="sec-closing reveal-up" id="sec-closing">
         <div class="closing-crimson-block">
           <h2 class="closing-title">LỜI NGỎ</h2>
@@ -954,6 +947,8 @@
   <div id="map-toast" class="map-toast hidden" role="status"></div>
 
   <script>
+    const RSVP_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwlVpxHHqS9XIhPBR4JdQpimKCzOxKhIpjCn5RLUlVZut3g2vqqFNck5q3DJz60wGA_/exec';
+
     document.addEventListener('DOMContentLoaded', () => {
       const curtain = document.getElementById('curtain-intro');
       setTimeout(() => { if (curtain) curtain.classList.add('opened'); }, 450);
@@ -1118,9 +1113,11 @@
       lbModal?.addEventListener('click', (e) => { if (e.target === lbModal) lbModal.classList.add('hidden'); });
 
       const rsvpForm = document.getElementById('rsvp-form');
+      const rsvpSubmitBtn = document.getElementById('rsvp-submit-btn');
       const wishesFeed = document.getElementById('wishes-feed');
       const rsvpStatus = document.getElementById('rsvp-status');
       const WISH_STORAGE_KEY = 'wedding_wishes_thang_ha_2027';
+
       function appendWishCard(name, party, wish, toFront = true) {
         if (!wishesFeed) return;
         const card = document.createElement('div');
@@ -1135,24 +1132,29 @@
         if (toFront) wishesFeed.prepend(card);
         else wishesFeed.append(card);
       }
+
       try {
         const saved = JSON.parse(localStorage.getItem(WISH_STORAGE_KEY) || '[]');
         saved.slice(-15).reverse().forEach(item => appendWishCard(item.name, item.party, item.wish, true));
       } catch {}
 
-      rsvpForm?.addEventListener('submit', (e) => {
+      rsvpForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('rsvp-name').value.trim();
         const wish = document.getElementById('rsvp-wish').value.trim();
         const party = document.getElementById('rsvp-party').value;
         const guests = document.getElementById('rsvp-guests').value;
         const attendance = document.querySelector('input[name="attendance"]:checked')?.value || 'Có, tôi sẽ đến';
+
         if (!name) {
           rsvpStatus.textContent = 'Vui lòng nhập họ và tên của bạn nhé!';
           rsvpStatus.style.color = '#7B1E1E';
           rsvpStatus.classList.remove('hidden');
           return;
         }
+
+        const payload = { name, attendance, party, guests, wish, side: currentSide };
+
         if (wish) {
           appendWishCard(name, party, wish, true);
           try {
@@ -1161,10 +1163,27 @@
             localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(saved.slice(-20)));
           } catch {}
         }
+
         rsvpStatus.style.color = '#1E6F3D';
-        rsvpStatus.textContent = `Cảm ơn ${name}! Đã ghi nhận phản hồi "${attendance}" (${guests} - ${party}).`;
+        rsvpStatus.textContent = 'Đang gửi xác nhận lên Google Sheets...';
         rsvpStatus.classList.remove('hidden');
-        rsvpForm.reset();
+        if (rsvpSubmitBtn) rsvpSubmitBtn.disabled = true;
+
+        try {
+          await fetch(RSVP_SHEET_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          rsvpStatus.textContent = `Cảm ơn ${name}! Đã ghi nhận phản hồi "${attendance}" (${guests} - ${party}).`;
+          rsvpForm.reset();
+        } catch {
+          rsvpStatus.style.color = '#7B1E1E';
+          rsvpStatus.textContent = 'Có lỗi mạng khi gửi lên Sheet, bạn thử lại sau ít phút nhé.';
+        } finally {
+          if (rsvpSubmitBtn) rsvpSubmitBtn.disabled = false;
+        }
       });
 
       document.querySelectorAll('.btn-save-qr').forEach(btn => btn.addEventListener('click', () => {
