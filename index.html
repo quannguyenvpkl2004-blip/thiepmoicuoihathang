@@ -85,6 +85,23 @@
       transform: rotate(-45deg); transition: opacity 0.2s;
     }
     .floating-music-btn.playing .music-slash { opacity: 0; }
+
+    .floating-autoscroll-btn {
+      position: fixed; bottom: 20px; left: 18px; z-index: 60;
+      height: 40px; padding: 0 14px; border-radius: 999px;
+      border: 1.5px solid rgba(223, 195, 132, 0.8);
+      background: rgba(123, 30, 30, 0.92); color: #FFF8F0;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em;
+      cursor: pointer; box-shadow: 0 6px 18px rgba(88, 18, 18, 0.32);
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+    .floating-autoscroll-btn:hover { transform: scale(1.04); background: var(--crimson-dark); }
+    .floating-autoscroll-btn.is-scrolling {
+      background: #581212;
+      box-shadow: 0 0 0 4px rgba(223, 195, 132, 0.35), 0 8px 20px rgba(88, 18, 18, 0.38);
+    }
+
     @keyframes pulseRing {
       0% { box-shadow: 0 0 0 0 rgba(123, 30, 30, 0.52); }
       70% { box-shadow: 0 0 0 12px rgba(123, 30, 30, 0); }
@@ -393,7 +410,7 @@
     .lightbox-modal { position: fixed; inset: 0; z-index: 120; background: rgba(18, 10, 10, 0.92); display: flex; align-items: center; justify-content: center; padding: 18px; }
     .lightbox-modal img { max-height: 88vh; max-width: 94vw; border-radius: 10px; }
     .lb-close { position: absolute; top: 16px; right: 20px; background: none; border: none; color: #FFF; font-size: 2.2rem; cursor: pointer; }
-    .map-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 110; background: var(--crimson-dark); color: #FFF; padding: 10px 18px; border-radius: 999px; font-size: 0.8rem; box-shadow: 0 8px 24px rgba(0,0,0,0.3); white-space: nowrap; }
+    .map-toast { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); z-index: 110; background: var(--crimson-dark); color: #FFF; padding: 10px 18px; border-radius: 999px; font-size: 0.8rem; box-shadow: 0 8px 24px rgba(0,0,0,0.3); white-space: nowrap; }
 
     .sec-envelope::after, .sec-family-invite::after, .sec-calendar-countdown::after,
     .sec-sweet-wedding::after, .sec-about-us::after, .sec-album::after, .sec-rsvp::after, .sec-gift::after {
@@ -437,6 +454,11 @@
       <circle cx="18" cy="16" r="3"></circle>
     </svg>
     <span class="music-slash" aria-hidden="true"></span>
+  </button>
+
+  <button type="button" id="auto-scroll-toggle" class="floating-autoscroll-btn" aria-pressed="false" title="Bật/tắt tự trượt xuống từ từ">
+    <span id="auto-scroll-icon">▶</span>
+    <span id="auto-scroll-label">Tự trượt</span>
   </button>
 
   <button type="button" id="back-to-top" class="floating-top-btn hidden" aria-label="Quay lại đầu trang" title="Lên đầu trang">
@@ -1058,13 +1080,106 @@
         else playMusic();
       });
 
+      // --- AUTO SCROLL MƯỢT (TỰ TRƯỢT XUỐNG TỪ TỪ) ---
+      const autoScrollBtn = document.getElementById('auto-scroll-toggle');
+      const autoScrollIcon = document.getElementById('auto-scroll-icon');
+      const autoScrollLabel = document.getElementById('auto-scroll-label');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let isAutoScrolling = false;
+      let autoScrollRaf = null;
+      let lastScrollTs = 0;
+      let scrollCarry = 0;
+      const AUTO_SCROLL_PX_PER_SEC = 28; // Điều chỉnh tốc độ trượt (px/giây)
+
+      function syncAutoScrollUi() {
+        if (!autoScrollBtn) return;
+        autoScrollBtn.classList.toggle('is-scrolling', isAutoScrolling);
+        autoScrollBtn.setAttribute('aria-pressed', String(isAutoScrolling));
+        if (autoScrollIcon) autoScrollIcon.textContent = isAutoScrolling ? '❚❚' : '▶';
+        if (autoScrollLabel) autoScrollLabel.textContent = isAutoScrolling ? 'Dừng trượt' : 'Tự trượt';
+      }
+
+      function stopAutoScroll(notify = false) {
+        isAutoScrolling = false;
+        scrollCarry = 0;
+        if (autoScrollRaf) {
+          cancelAnimationFrame(autoScrollRaf);
+          autoScrollRaf = null;
+        }
+        syncAutoScrollUi();
+        if (notify) showToast('Đã dừng tự trượt');
+      }
+
+      function stepAutoScroll(ts) {
+        if (!isAutoScrolling) return;
+        if (!lastScrollTs) lastScrollTs = ts;
+        const dt = Math.min(0.05, (ts - lastScrollTs) / 1000);
+        lastScrollTs = ts;
+
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (window.scrollY >= maxScroll - 2) {
+          stopAutoScroll(false);
+          return;
+        }
+
+        scrollCarry += AUTO_SCROLL_PX_PER_SEC * dt;
+        if (scrollCarry >= 1) {
+          const move = Math.floor(scrollCarry);
+          scrollCarry -= move;
+          window.scrollBy(0, move);
+        }
+        autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+      }
+
+      function startAutoScroll(notify = false) {
+        if (prefersReduced) {
+          showToast('Trình duyệt đang bật giảm chuyển động');
+          return;
+        }
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (window.scrollY >= maxScroll - 4) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        isAutoScrolling = true;
+        lastScrollTs = 0;
+        scrollCarry = 0;
+        syncAutoScrollUi();
+        if (notify) showToast('Đang tự trượt xuống từ từ');
+        autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+      }
+
+      autoScrollBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isAutoScrolling) stopAutoScroll(true);
+        else startAutoScroll(true);
+      });
+
+      // Tạm dừng tự trượt khi người dùng chủ động vuốt/kéo/lăn chuột hoặc gõ phím điều hướng
+      let userPauseTimer = null;
+      const pauseForManualScroll = () => {
+        if (!isAutoScrolling) return;
+        stopAutoScroll(false);
+        clearTimeout(userPauseTimer);
+      };
+      window.addEventListener('wheel', pauseForManualScroll, { passive: true });
+      window.addEventListener('touchstart', pauseForManualScroll, { passive: true });
+      window.addEventListener('keydown', (e) => {
+        if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'Home', 'End'].includes(e.code)) {
+          pauseForManualScroll();
+        }
+      });
+
       const envBox = document.getElementById('envelope-box');
       const envHint = document.getElementById('env-hint-text');
       if (envBox) {
         const toggleEnvelope = () => {
+          const opening = !envBox.classList.contains('is-open');
           envBox.classList.toggle('is-open');
           if (envHint) envHint.textContent = envBox.classList.contains('is-open') ? 'CHÀO MỪNG BẠN ĐẾN VỚI LỄ CƯỚI CỦA CHÚNG MÌNH' : '- NHẤP VÀO THIỆP ĐỂ MỞ -';
           playMusic();
+          if (opening && !isAutoScrolling) {
+            setTimeout(() => startAutoScroll(false), 1200);
+          }
         };
         envBox.addEventListener('click', toggleEnvelope);
         envBox.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleEnvelope(); } });
@@ -1105,7 +1220,7 @@
 
       const lbModal = document.getElementById('lightbox-modal');
       const lbImg = document.getElementById('lb-img');
-      function openLightbox(src) { if (!lbModal || !lbImg) return; lbImg.src = src; lbModal.classList.remove('hidden'); }
+      function openLightbox(src) { if (!lbModal || !lbImg) return; stopAutoScroll(false); lbImg.src = src; lbModal.classList.remove('hidden'); }
       document.getElementById('album-main-viewport')?.addEventListener('click', () => openLightbox(albumPhotos[currentSlide]));
       document.querySelectorAll('[data-open-lb]').forEach(el => el.addEventListener('click', () => openLightbox(albumPhotos[Number(el.dataset.openLb)])));
       document.querySelectorAll('.zoomable-qr').forEach(qr => qr.addEventListener('click', () => openLightbox(qr.src)));
@@ -1231,7 +1346,6 @@
       const backTopBtn = document.getElementById('back-to-top');
       const progressBar = document.getElementById('scroll-progress-bar');
       const damaskEl = document.querySelector('.crimson-damask-layer');
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.addEventListener('scroll', () => {
         if (backTopBtn) backTopBtn.classList.toggle('hidden', window.scrollY < 420);
         const scrollTop = window.scrollY;
@@ -1242,7 +1356,7 @@
           damaskEl?.style.setProperty('--damask-shift', `${shift.toFixed(1)}px`);
         }
       }, { passive: true });
-      backTopBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      backTopBtn?.addEventListener('click', () => { stopAutoScroll(false); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
       const directionalRules = [
         { selector: '.fam-side-left, .about-pair-row:not(.reverse) .about-photo-frame, .about-pair-row.reverse .about-quote-card, .sweet-phrase-left, .sweet-photo-bottom, .closing-photo-card:first-child', cls: 'motion-from-left' },
@@ -1259,25 +1373,112 @@
       document.querySelectorAll('.reveal-up, .motion-from-left, .motion-from-right, .motion-zoom').forEach(el => revealObserver.observe(el));
       document.getElementById('sec-envelope')?.classList.add('in-view');
 
+      // --- CHỮ HỈ (囍) & TRÁI TIM RƠI NHIỀU HƠN, ĐA DẠNG KÍCH THƯỚC & ĐỘ ĐẬM ---
       const canvas = document.getElementById('hy-falling-canvas');
       if (canvas) {
         const ctx = canvas.getContext('2d');
-        const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+        const resize = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(window.innerWidth * dpr);
+          canvas.height = Math.floor(window.innerHeight * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
         resize();
         window.addEventListener('resize', resize);
-        const particles = Array.from({ length: 14 }, () => ({
-          x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-          size: 12 + Math.random() * 10, speedY: 0.4 + Math.random() * 0.7,
-          sway: Math.random() * Math.PI * 2, alpha: 0.06 + Math.random() * 0.09
-        }));
+
+        const isMobile = window.innerWidth < 520;
+        const totalParticles = isMobile ? 34 : 48;
+
+        function createParticle(randomY = true) {
+          const type = Math.random() < 0.52 ? 'hy' : 'heart';
+          const tierRoll = Math.random();
+          // 3 tầng: nền nhỏ mờ, vừa sắc nét, to đậm nổi bật
+          let size, alpha, color, speedY;
+          if (tierRoll < 0.45) {
+            size = type === 'hy' ? (12 + Math.random() * 8) : (10 + Math.random() * 7);
+            alpha = 0.14 + Math.random() * 0.12;
+            color = type === 'hy' ? '#9E1F28' : '#C84B52';
+            speedY = 0.55 + Math.random() * 0.55;
+          } else if (tierRoll < 0.8) {
+            size = type === 'hy' ? (21 + Math.random() * 10) : (17 + Math.random() * 9);
+            alpha = 0.28 + Math.random() * 0.16;
+            color = type === 'hy' ? '#7B1E1E' : '#B52C35';
+            speedY = 0.75 + Math.random() * 0.65;
+          } else {
+            size = type === 'hy' ? (32 + Math.random() * 14) : (26 + Math.random() * 12);
+            alpha = 0.45 + Math.random() * 0.22;
+            color = type === 'hy' ? '#5E1117' : '#8F1922';
+            speedY = 0.95 + Math.random() * 0.7;
+          }
+
+          return {
+            type,
+            x: Math.random() * window.innerWidth,
+            y: randomY ? Math.random() * window.innerHeight : -50 - Math.random() * 120,
+            size,
+            alpha,
+            color,
+            speedY,
+            swayPhase: Math.random() * Math.PI * 2,
+            swaySpeed: 0.012 + Math.random() * 0.018,
+            swayAmp: 0.35 + Math.random() * 0.85,
+            rot: (Math.random() - 0.5) * 0.45,
+            rotSpeed: (Math.random() - 0.5) * 0.008
+          };
+        }
+
+        function drawHeart(x, y, size, color, alpha, rot) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = color;
+          const s = size / 24;
+          ctx.scale(s, s);
+          ctx.beginPath();
+          ctx.moveTo(0, 7);
+          ctx.bezierCurveTo(0, 2, -6, -4, -12, -4);
+          ctx.bezierCurveTo(-19, -4, -22, 3, -22, 9);
+          ctx.bezierCurveTo(-22, 17, -11, 23, 0, 30);
+          ctx.bezierCurveTo(11, 23, 22, 17, 22, 9);
+          ctx.bezierCurveTo(22, 3, 19, -4, 12, -4);
+          ctx.bezierCurveTo(6, -4, 0, 2, 0, 7);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        const particles = Array.from({ length: totalParticles }, () => createParticle(true));
+
         function animateHy() {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          particles.forEach(p => {
-            p.y += p.speedY; p.sway += 0.015; p.x += Math.sin(p.sway) * 0.4;
-            if (p.y > canvas.height + 20) { p.y = -20; p.x = Math.random() * canvas.width; }
-            ctx.save(); ctx.globalAlpha = p.alpha; ctx.fillStyle = '#9E1F28';
-            ctx.font = `${p.size}px serif`; ctx.fillText('囍', p.x, p.y); ctx.restore();
-          });
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.y += p.speedY;
+            p.swayPhase += p.swaySpeed;
+            p.x += Math.sin(p.swayPhase) * p.swayAmp;
+            p.rot += p.rotSpeed;
+
+            if (p.y > window.innerHeight + 60) {
+              particles[i] = createParticle(false);
+              continue;
+            }
+
+            if (p.type === 'hy') {
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.globalAlpha = p.alpha;
+              ctx.fillStyle = p.color;
+              ctx.font = `700 ${p.size}px "Noto Serif SC", "Songti SC", "SimSun", serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('囍', 0, 0);
+              ctx.restore();
+            } else {
+              drawHeart(p.x, p.y, p.size, p.color, p.alpha, p.rot);
+            }
+          }
           requestAnimationFrame(animateHy);
         }
         animateHy();
