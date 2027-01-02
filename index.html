@@ -52,7 +52,24 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
     html.is-auto-scrolling { scroll-behavior: auto !important; }
-    body {
+    <script>
+  (function () {
+    function forceOpenCurtain() {
+      var c = document.getElementById('curtain-intro');
+      if (!c) return;
+      c.classList.add('opened');
+      c.style.pointerEvents = 'none';
+      setTimeout(function () {
+        c.style.display = 'none';
+      }, 1500);
+    }
+    window.addEventListener('DOMContentLoaded', function () {
+      setTimeout(forceOpenCurtain, 300);
+    });
+    setTimeout(forceOpenCurtain, 1800);
+  })();
+</script>
+      body {
       background: radial-gradient(circle at top, #F6F2EB 0%, #E6DFD3 100%);
       color: var(--ink);
       font-family: var(--font-sans);
