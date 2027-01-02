@@ -6,7 +6,6 @@
   <title>Thiệp Mời Cưới | Văn Thắng ❤️ Ngọc Hà</title>
   <meta name="description" content="TRÂN TRỌNG KÍNH MỜI ❤️" />
 
-  <!-- Open Graph / Facebook / Zalo / Messenger Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="vi_VN" />
   <meta property="og:site_name" content="Thiệp Mời Cưới" />
@@ -14,17 +13,6 @@
   <meta property="og:title" content="Thiệp Mời Cưới | Văn Thắng ❤️ Ngọc Hà" />
   <meta property="og:description" content="TRÂN TRỌNG KÍNH MỜI ❤️" />
   <meta property="og:image" content="https://quannguyenvpkl2004-blip.github.io/thiepmoicuoihathang/assets/images/anhcuoi%20(31).jpg" />
-  <meta property="og:image:secure_url" content="https://quannguyenvpkl2004-blip.github.io/thiepmoicuoihathang/assets/images/anhcuoi%20(31).jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Thiệp Mời Cưới | Văn Thắng ❤️ Ngọc Hà" />
-
-  <!-- Twitter / Link Card Fallback -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Thiệp Mời Cưới | Văn Thắng ❤️ Ngọc Hà" />
-  <meta name="twitter:description" content="TRÂN TRỌNG KÍNH MỜI ❤️" />
-  <meta name="twitter:image" content="https://quannguyenvpkl2004-blip.github.io/thiepmoicuoihathang/assets/images/anhcuoi%20(31).jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,12 +20,10 @@
 
   <style>
     :root {
-      --bg-outer: #EFEBE4;
       --bg-paper: #FCFBF8;
       --bg-card: #FFFFFF;
       --crimson: #7B1E1E;
       --crimson-dark: #581212;
-      --crimson-soft: #9E3B3B;
       --gold: #9A7B3E;
       --gold-light: #DFC384;
       --ink: #2E2A27;
@@ -52,24 +38,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
     html.is-auto-scrolling { scroll-behavior: auto !important; }
-    <script>
-  (function () {
-    function forceOpenCurtain() {
-      var c = document.getElementById('curtain-intro');
-      if (!c) return;
-      c.classList.add('opened');
-      c.style.pointerEvents = 'none';
-      setTimeout(function () {
-        c.style.display = 'none';
-      }, 1500);
-    }
-    window.addEventListener('DOMContentLoaded', function () {
-      setTimeout(forceOpenCurtain, 300);
-    });
-    setTimeout(forceOpenCurtain, 1800);
-  })();
-</script>
-      body {
+    body {
       background: radial-gradient(circle at top, #F6F2EB 0%, #E6DFD3 100%);
       color: var(--ink);
       font-family: var(--font-sans);
@@ -113,6 +82,7 @@
     .curtain-intro {
       position: fixed; inset: 0; z-index: 100; display: flex;
       pointer-events: none; overflow: hidden;
+      transition: opacity 0.5s ease 0.9s, visibility 0s linear 1.4s;
     }
     .curtain-half {
       width: 50%; height: 100%; background: linear-gradient(160deg, #8B1C22 0%, #560F13 100%);
@@ -126,6 +96,7 @@
     .curtain-right .curtain-emblem { left: -120px; }
     .curtain-intro.opened .curtain-left { transform: translateX(-102%); }
     .curtain-intro.opened .curtain-right { transform: translateX(102%); }
+    .curtain-intro.opened { opacity: 0; visibility: hidden; }
 
     .invitation-shell { display: flex; justify-content: center; min-height: 100vh; padding: 0 10px; }
     .invitation-column {
@@ -245,19 +216,19 @@
     .gold-firework-deco { position: absolute; top: -6px; right: -14px; width: 118px; height: 118px; opacity: 0.72; pointer-events: none; z-index: 2; }
     .gold-cloud-deco { position: absolute; bottom: -6px; left: -10px; width: 190px; height: 105px; opacity: 0.56; pointer-events: none; z-index: 2; }
     .gold-hy-circle { width: 96px; height: 96px; margin: 0 auto 14px; position: relative; z-index: 3; filter: drop-shadow(0 4px 10px rgba(45, 5, 7, 0.28)); }
-    .crimson-kicker { font-family: var(--font-serif); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.11em; font-style: italic; color: #FFF9F2; margin-bottom: 12px; position: relative; z-index: 3; text-shadow: 0 1px 5px rgba(45, 5, 7, 0.35); }
+    .crimson-kicker { font-family: var(--font-serif); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.11em; font-style: italic; color: #FFF9F2; margin-bottom: 12px; position: relative; z-index: 3; }
     .crimson-names { margin: 10px 0 16px; position: relative; z-index: 3; }
-    .crimson-script-name { font-family: var(--font-script); font-size: 2.62rem; font-weight: 400; color: #FFFFFF; line-height: 1.12; text-shadow: 0 2px 8px rgba(45, 5, 7, 0.42); }
-    .crimson-heart-white { font-size: 1.5rem; color: #FFFFFF; margin: 4px 0; display: block; text-shadow: 0 2px 6px rgba(45, 5, 7, 0.38); }
-    .crimson-ceremony-heading { font-family: var(--font-serif); font-size: 1.24rem; font-weight: 600; letter-spacing: 0.16em; color: #FFFFFF; margin-top: 8px; position: relative; z-index: 3; text-shadow: 0 2px 6px rgba(45, 5, 7, 0.35); }
-    .crimson-time { font-family: var(--font-sans); font-size: 0.92rem; font-weight: 700; margin-top: 4px; position: relative; z-index: 3; text-shadow: 0 1px 5px rgba(45, 5, 7, 0.35); }
+    .crimson-script-name { font-family: var(--font-script); font-size: 2.62rem; font-weight: 400; color: #FFFFFF; line-height: 1.12; }
+    .crimson-heart-white { font-size: 1.5rem; color: #FFFFFF; margin: 4px 0; display: block; }
+    .crimson-ceremony-heading { font-family: var(--font-serif); font-size: 1.24rem; font-weight: 600; letter-spacing: 0.16em; color: #FFFFFF; margin-top: 8px; position: relative; z-index: 3; }
+    .crimson-time { font-family: var(--font-sans); font-size: 0.92rem; font-weight: 700; margin-top: 4px; position: relative; z-index: 3; }
     .crimson-date-grid { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px 0 8px; position: relative; z-index: 3; }
-    .cd-side { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: #FFFFFF; border-top: 1px solid rgba(255, 248, 236, 0.85); border-bottom: 1px solid rgba(255, 248, 236, 0.85); padding: 4px 10px; min-width: 90px; text-shadow: 0 1px 4px rgba(45, 5, 7, 0.35); }
-    .cd-day { font-family: var(--font-serif); font-size: 2.75rem; font-weight: 700; color: #FFFFFF; line-height: 1; text-shadow: 0 2px 8px rgba(45, 5, 7, 0.4); }
-    .crimson-lunar { font-size: 0.78rem; font-style: italic; color: rgba(255, 250, 244, 0.96); margin-bottom: 16px; position: relative; z-index: 3; text-shadow: 0 1px 4px rgba(45, 5, 7, 0.35); }
-    .crimson-loc-kicker { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.1em; color: #FFF9F2; position: relative; z-index: 3; text-shadow: 0 1px 4px rgba(45, 5, 7, 0.35); }
-    .crimson-loc-title { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; margin-top: 4px; letter-spacing: 0.08em; position: relative; z-index: 3; text-shadow: 0 2px 6px rgba(45, 5, 7, 0.38); }
-    .crimson-loc-addr { font-size: 0.8rem; color: rgba(255, 255, 255, 0.97); margin-top: 6px; line-height: 1.45; position: relative; z-index: 3; text-shadow: 0 1px 5px rgba(45, 5, 7, 0.4); }
+    .cd-side { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: #FFFFFF; border-top: 1px solid rgba(255, 248, 236, 0.85); border-bottom: 1px solid rgba(255, 248, 236, 0.85); padding: 4px 10px; min-width: 90px; }
+    .cd-day { font-family: var(--font-serif); font-size: 2.75rem; font-weight: 700; color: #FFFFFF; line-height: 1; }
+    .crimson-lunar { font-size: 0.78rem; font-style: italic; color: rgba(255, 250, 244, 0.96); margin-bottom: 16px; position: relative; z-index: 3; }
+    .crimson-loc-kicker { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.1em; color: #FFF9F2; position: relative; z-index: 3; }
+    .crimson-loc-title { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; margin-top: 4px; letter-spacing: 0.08em; position: relative; z-index: 3; }
+    .crimson-loc-addr { font-size: 0.8rem; color: rgba(255, 255, 255, 0.97); margin-top: 6px; line-height: 1.45; position: relative; z-index: 3; }
 
     .sec-calendar-countdown { padding: 10px 20px 34px; text-align: center; position: relative; }
     .section-script-heading { font-family: var(--font-script); font-size: 2.45rem; color: var(--crimson); margin-bottom: 12px; }
@@ -293,7 +264,7 @@
     .sweet-photo-bottom { position: relative; z-index: 2; width: 60%; height: 345px; margin-top: 34px; margin-left: 2px; background: #FFFFFF; box-shadow: 0 12px 26px rgba(36, 8, 8, 0.2); overflow: hidden; }
     .sweet-photo-bottom img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
     .sweet-hearts-cluster { position: absolute; right: 8px; top: 312px; width: 132px; height: 112px; z-index: 3; pointer-events: none; }
-    .sweet-phrase-right { position: absolute; right: 8px; bottom: 132px; width: 42%; z-index: 3; text-align: center; font-family: var(--font-sans); font-size: 1.65rem; font-weight: 400; color: #F6ECE8; line-height: 1.35; letter-spacing: 0.14em; text-shadow: 0 2px 8px rgba(42, 8, 8, 0.35); }
+    .sweet-phrase-right { position: absolute; right: 8px; bottom: 132px; width: 42%; z-index: 3; text-align: center; font-family: var(--font-sans); font-size: 1.65rem; font-weight: 400; color: #F6ECE8; line-height: 1.35; letter-spacing: 0.14em; }
     .sweet-phrase-right span { display: block; }
 
     .sec-about-us { padding: 18px 14px 34px; text-align: center; position: relative; }
@@ -311,24 +282,21 @@
     .about-pair-row.reverse .about-quote-card { margin-right: -4px; padding-right: 18px; }
     .about-role { font-family: var(--font-serif); font-size: 0.86rem; color: #7D362D; font-weight: 700; letter-spacing: 0.04em; }
     .about-script-name { font-family: var(--font-script); font-size: 2.15rem; color: #7D362D; line-height: 1.1; margin: 4px 0 8px; }
-    .about-quote-text { font-family: var(--font-sans); font-size: 0.78rem; font-style: normal; color: #6E6A67; line-height: 1.55; max-width: 185px; }
+    .about-quote-text { font-family: var(--font-sans); font-size: 0.78rem; color: #6E6A67; line-height: 1.55; max-width: 185px; }
     .about-ring-deco { position: absolute; right: 2px; bottom: -20px; width: 76px; height: 64px; z-index: 4; pointer-events: none; }
     .about-bouquet-deco { position: absolute; left: -6px; bottom: -20px; width: 74px; height: 74px; z-index: 4; pointer-events: none; }
 
     .sec-album { padding: 18px 16px 26px; text-align: center; position: relative; }
     .album-heading-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; padding: 4px 36px; }
-    .album-heading-wrap::before, .album-heading-wrap::after { content: ""; position: absolute; top: 50%; width: 46px; height: 46px; border-radius: 50%; transform: translateY(-50%); background: radial-gradient(circle, rgba(177, 118, 108, 0.42) 0%, rgba(177, 118, 108, 0) 72%); pointer-events: none; }
-    .album-heading-wrap::before { left: -8px; }
-    .album-heading-wrap::after { right: -8px; }
     .album-display-title { font-family: var(--font-serif); font-size: 1.45rem; letter-spacing: 0.28em; color: var(--crimson); font-weight: 500; border-bottom: 1.5px solid var(--crimson); padding-bottom: 2px; margin: 0; }
     .album-slider-frame { position: relative; border: 2px solid var(--crimson); background: #FFFFFF; box-shadow: var(--shadow-card); overflow: hidden; }
     .album-main-viewport { position: relative; width: 100%; aspect-ratio: 3 / 4; cursor: zoom-in; background: #F4EFE8; overflow: hidden; }
-    .album-main-viewport img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: opacity 0.28s ease; }
-    .slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(123, 30, 30, 0.22); background: rgba(255, 255, 255, 0.88); color: var(--crimson); font-size: 1.15rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .album-main-viewport img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+    .slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(123, 30, 30, 0.22); background: rgba(255, 255, 255, 0.88); color: var(--crimson); font-size: 1.15rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .slider-arrow.prev { left: 8px; }
     .slider-arrow.next { right: 8px; }
-    .album-thumbs-strip { display: flex; gap: 4px; padding: 4px; background: #FFFFFF; border-top: 1px solid rgba(123, 30, 30, 0.2); overflow-x: auto; scroll-behavior: smooth; scrollbar-width: thin; }
-    .thumb-item { flex: 0 0 calc((100% - 16px) / 5); aspect-ratio: 1 / 1; border: 2px solid transparent; padding: 0; cursor: pointer; opacity: 0.72; overflow: hidden; background: #F4EFE8; transition: opacity 0.2s, border-color 0.2s; }
+    .album-thumbs-strip { display: flex; gap: 4px; padding: 4px; background: #FFFFFF; border-top: 1px solid rgba(123, 30, 30, 0.2); overflow-x: auto; scroll-behavior: smooth; }
+    .thumb-item { flex: 0 0 calc((100% - 16px) / 5); aspect-ratio: 1 / 1; border: 2px solid transparent; padding: 0; cursor: pointer; opacity: 0.72; overflow: hidden; background: #F4EFE8; }
     .thumb-item.active { border-color: var(--crimson); opacity: 1; }
     .thumb-item img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 
@@ -346,12 +314,12 @@
     .sec-rsvp { padding: 14px 20px 34px; text-align: center; position: relative; }
     .rsvp-top-title { font-family: var(--font-serif); font-size: 1.35rem; letter-spacing: 0.35em; color: var(--crimson); margin-bottom: 14px; }
     .rsvp-visual-strip { position: relative; display: grid; grid-template-columns: 28px 1fr 28px; gap: 8px; align-items: center; padding: 16px 6px; margin-bottom: 18px; background: linear-gradient(90deg, rgba(168, 128, 126, 0.28) 0 74%, var(--crimson-dark) 74% 100%); }
-    .vertical-script-left, .vertical-script-right { writing-mode: vertical-rl; font-family: var(--font-script); font-size: 1.25rem; letter-spacing: 0.04em; }
+    .vertical-script-left, .vertical-script-right { writing-mode: vertical-rl; font-family: var(--font-script); font-size: 1.25rem; }
     .vertical-script-left { transform: rotate(180deg); color: #8D5550; }
     .vertical-script-right { color: #F5DFAC; }
     .rsvp-stacked-photos { display: flex; flex-direction: column; gap: 6px; }
     .rsvp-photo-slice { height: 152px; overflow: hidden; border-radius: 2px; background: #EFE7E2; }
-    .rsvp-photo-slice img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; }
+    .rsvp-photo-slice img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 
     .rsvp-form-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 14px; padding: 22px 16px; box-shadow: var(--shadow-card); }
     .rsvp-form-heading { font-family: var(--font-serif); font-size: 1.1rem; letter-spacing: 0.12em; color: var(--crimson); margin-bottom: 14px; }
@@ -382,11 +350,9 @@
     .gift-bank strong { color: var(--crimson-dark); }
     .gift-actions-mini { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .btn-copy-stk { border: 1px solid rgba(123, 30, 30, 0.45); background: #FCF7F3; color: var(--crimson); font-size: 0.68rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; cursor: pointer; }
-    .btn-copy-stk:hover { background: var(--crimson); color: #FFF; }
     .gift-qr-box { text-align: center; }
     .gift-qr-box img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-soft); margin: 0 auto 6px; cursor: zoom-in; }
     .btn-save-qr { border: 1px solid var(--crimson); background: transparent; color: var(--crimson); font-size: 0.68rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; cursor: pointer; }
-    .btn-save-qr:hover { background: var(--crimson); color: #FFF; }
 
     .sec-closing { padding-top: 10px; }
     .closing-crimson-block { background: linear-gradient(165deg, #8B1C22 0%, #581216 100%); color: #FFFDF9; padding: 38px 22px 34px; text-align: center; border-top: 2px solid #DFC384; }
@@ -411,27 +377,14 @@
     .lb-close { position: absolute; top: 16px; right: 20px; background: none; border: none; color: #FFF; font-size: 2.2rem; cursor: pointer; }
     .map-toast { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); z-index: 110; background: var(--crimson-dark); color: #FFF; padding: 10px 18px; border-radius: 999px; font-size: 0.8rem; box-shadow: 0 8px 24px rgba(0,0,0,0.3); white-space: nowrap; }
 
-    .sec-envelope::after, .sec-family-invite::after, .sec-calendar-countdown::after,
-    .sec-sweet-wedding::after, .sec-about-us::after, .sec-album::after, .sec-rsvp::after, .sec-gift::after {
-      position: absolute; z-index: 4; pointer-events: none; font-family: var(--font-serif); color: #a66c63; opacity: .52;
-    }
-    .sec-envelope::after { content: "♡"; right: 18px; bottom: 17px; font-size: 34px; transform: rotate(13deg); }
-    .sec-family-invite::after { content: "✧"; left: 12px; bottom: 12px; font-size: 25px; }
-    .sec-calendar-countdown::after { content: "💍"; right: 9px; top: 42px; font-size: 19px; opacity: .48; }
-    .sec-sweet-wedding::after { content: "✿"; left: 12px; top: 12px; font-size: 25px; }
-    .sec-about-us::after { content: "♡"; right: 15px; top: 16px; font-size: 26px; }
-    .sec-album::after { content: "✦"; left: 14px; top: 12px; font-size: 25px; }
-    .sec-rsvp::after { content: "💌"; right: 12px; top: 12px; font-size: 20px; opacity: .46; }
-    .sec-gift::after { content: "🎀"; left: 12px; top: 12px; font-size: 20px; opacity: .46; }
-
     .reveal-up, .motion-from-left, .motion-from-right, .motion-zoom {
       opacity: 0; will-change: transform, opacity;
-      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal-up { transform: translate3d(0, 28px, 0); }
-    .motion-from-left { transform: translate3d(-34px, 10px, 0); }
-    .motion-from-right { transform: translate3d(34px, 10px, 0); }
-    .motion-zoom { transform: translate3d(0, 20px, 0) scale(0.965); }
+    .reveal-up { transform: translate3d(0, 24px, 0); }
+    .motion-from-left { transform: translate3d(-28px, 8px, 0); }
+    .motion-from-right { transform: translate3d(28px, 8px, 0); }
+    .motion-zoom { transform: translate3d(0, 18px, 0) scale(0.97); }
     .reveal-up.in-view, .motion-from-left.in-view, .motion-from-right.in-view, .motion-zoom.in-view { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     .motion-stagger { transition-delay: var(--motion-delay, 0ms); }
     .scroll-progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 75; background: linear-gradient(90deg, #9E3B3B, #DFC384, #7B1E1E); pointer-events: none; transition: width 0.12s linear; }
@@ -491,11 +444,9 @@
       <section class="sec-envelope" id="sec-envelope">
         <svg class="ornate-corner tl" viewBox="0 0 100 100" fill="none" stroke="#9B1B30" stroke-width="2.2">
           <path d="M6 94V6h88M14 94V14h80M6 26h28V6M26 6v28H6M18 18h20v20H18z"/>
-          <path d="M38 14v12H14M14 38h12V14" stroke-width="1.6"/>
         </svg>
         <svg class="ornate-corner tr" viewBox="0 0 100 100" fill="none" stroke="#9B1B30" stroke-width="2.2">
           <path d="M6 94V6h88M14 94V14h80M6 26h28V6M26 6v28H6M18 18h20v20H18z"/>
-          <path d="M38 14v12H14M14 38h12V14" stroke-width="1.6"/>
         </svg>
 
         <div class="env-heading-group">
@@ -521,10 +472,6 @@
             <div class="env-front-left"></div>
             <div class="env-front-right"></div>
             <div class="env-front-bottom"></div>
-            <svg class="env-diagonal-lines" viewBox="0 0 296 202" preserveAspectRatio="none">
-              <line x1="0" y1="0" x2="296" y2="202" stroke="rgba(223,195,132,0.55)" stroke-width="1.2"/>
-              <line x1="296" y1="0" x2="0" y2="202" stroke="rgba(223,195,132,0.55)" stroke-width="1.2"/>
-            </svg>
             <div class="env-flap"></div>
             <div class="env-wax-seal" aria-hidden="true">
               <div class="wax-ring"><span>囍</span></div>
@@ -588,7 +535,7 @@
         <p class="party-click-hint">Click vào sự kiện Nhà Gái – Nhà Trai để xem chi tiết lịch trình đám cưới chúng mình nhé!</p>
 
         <div class="side-switch-wrapper">
-          <div class="side-switch-pill" id="side-switch-pill" data-active="bride" role="tablist" aria-label="Chuyển đổi thiệp nhà trai và nhà gái">
+          <div class="side-switch-pill" id="side-switch-pill" data-active="bride" role="tablist">
             <div class="side-switch-slider" aria-hidden="true"></div>
             <button type="button" class="side-switch-btn" data-side="groom" role="tab" aria-selected="false">Nhà Trai</button>
             <button type="button" class="side-switch-btn active" data-side="bride" role="tab" aria-selected="true">Nhà Gái</button>
@@ -598,36 +545,6 @@
 
       <section class="sec-party-ornate reveal-up" id="sec-party">
         <div class="party-outer-frame side-transition-target" id="party-card-box">
-          <svg class="party-inner-pattern" viewBox="0 0 420 420" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <pattern id="party-lattice" width="44" height="44" patternUnits="userSpaceOnUse">
-                <path d="M22 0 L44 22 L22 44 L0 22 Z" fill="none" stroke="#9A7B3E" stroke-width="0.6" opacity="0.24"/>
-                <circle cx="22" cy="22" r="2.2" fill="#9A7B3E" opacity="0.22"/>
-              </pattern>
-            </defs>
-            <rect width="420" height="420" fill="url(#party-lattice)"/>
-            <rect x="10" y="10" width="400" height="400" fill="none" stroke="#9A7B3E" stroke-width="0.9" stroke-dasharray="6 4" opacity="0.35"/>
-          </svg>
-          <svg class="party-corner-fret" viewBox="0 0 60 60" fill="none" stroke="#9A7B3E" stroke-width="2">
-            <path d="M0 4h56v56M10 14h36v36M20 4v20H46M46 24v16H28"/>
-          </svg>
-          <svg class="party-branch-deco" viewBox="0 0 120 150" fill="none" stroke="#9A7B3E" stroke-width="1.3">
-            <path d="M8 20 Q45 10 95 2M12 6 L12 120M12 40 L35 28M12 65 L32 52"/>
-            <path d="M12 95 L54 112 A36 36 0 0 1 12 138 Z" stroke-width="1.2" opacity="0.75"/>
-            <path d="M12 95 L42 124M12 95 L28 134" stroke-width="0.9" opacity="0.65"/>
-            <circle cx="28" cy="22" r="14" stroke-dasharray="2 2" opacity="0.6"/>
-          </svg>
-          <svg class="lantern-deco left" viewBox="0 0 40 150" fill="none" stroke="#9A7B3E" stroke-width="1.4">
-            <line x1="20" y1="0" x2="20" y2="54"/><circle cx="20" cy="74" r="18" fill="#FCFBF8"/><circle cx="20" cy="74" r="14"/>
-            <text x="20" y="80" text-anchor="middle" font-family="serif" font-size="16" fill="#9A7B3E">福</text>
-            <line x1="20" y1="92" x2="20" y2="128"/><line x1="16" y1="100" x2="14" y2="124"/><line x1="24" y1="100" x2="26" y2="124"/>
-          </svg>
-          <svg class="lantern-deco right" viewBox="0 0 40 150" fill="none" stroke="#9A7B3E" stroke-width="1.4">
-            <line x1="20" y1="0" x2="20" y2="54"/><circle cx="20" cy="74" r="18" fill="#FCFBF8"/><circle cx="20" cy="74" r="14"/>
-            <text x="20" y="80" text-anchor="middle" font-family="serif" font-size="16" fill="#9A7B3E">福</text>
-            <line x1="20" y1="92" x2="20" y2="128"/><line x1="16" y1="100" x2="14" y2="124"/><line x1="24" y1="100" x2="26" y2="124"/>
-          </svg>
-
           <h3 class="party-card-title" id="party-card-title">TIỆC CƯỚI NHÀ GÁI</h3>
           <p class="party-card-time" id="party-card-time">Vào Lúc 16:00</p>
 
@@ -650,39 +567,14 @@
       <section class="sec-our-wedding reveal-up" id="sec-ceremony">
         <div class="our-wedding-header">
           <span class="our-wedding-dot" aria-hidden="true"></span>
-          <svg class="our-wedding-sparkles" viewBox="0 0 80 56" fill="none" aria-hidden="true">
-            <path d="M24 6 L27 15 L36 18 L27 21 L24 30 L21 21 L12 18 L21 15 Z" fill="#F2C8B8" opacity="0.85"/>
-            <path d="M56 14 L58 20 L64 22 L58 24 L56 30 L54 24 L48 22 L54 20 Z" fill="#E8B89A" opacity="0.78"/>
-            <circle cx="42" cy="9" r="2" fill="#F5DFAC" opacity="0.85"/>
-          </svg>
           <h2 class="section-serif-title">OUR WEDDING</h2>
         </div>
 
         <div class="crimson-ceremony-card side-transition-target" id="ceremony-card-box">
-          <svg class="crimson-damask-layer" viewBox="0 0 460 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs>
-              <pattern id="damask-clouds" width="154" height="154" patternUnits="userSpaceOnUse">
-                <path d="M77 8 C64 20 60 31 65 42 C49 35 36 40 31 53 C44 52 53 57 58 68 C43 65 29 73 28 88 C43 82 56 86 64 98 C54 103 51 115 57 128 C68 119 72 110 77 99 C82 110 86 119 97 128 C103 115 100 103 90 98 C98 86 111 82 126 88 C125 73 111 65 96 68 C101 57 110 52 123 53 C118 40 105 35 89 42 C94 31 90 20 77 8 Z"
-                      fill="#4b080d" fill-opacity=".28" stroke="#d28b80" stroke-opacity=".17" stroke-width="1.15"/>
-              </pattern>
-            </defs>
-            <rect width="460" height="660" fill="url(#damask-clouds)"/>
-          </svg>
           <div class="crimson-vignette-overlay" aria-hidden="true"></div>
-          <svg class="gold-firework-deco" viewBox="0 0 120 120" stroke="#E8C688" stroke-linecap="round" fill="none">
-            <g stroke-width="1.2" opacity="0.85">
-              <line x1="60" y1="60" x2="60" y2="8"/><line x1="60" y1="60" x2="86" y2="14"/><line x1="60" y1="60" x2="105" y2="32"/><line x1="60" y1="60" x2="112" y2="60"/>
-              <line x1="60" y1="60" x2="104" y2="86"/><line x1="60" y1="60" x2="86" y2="104"/><line x1="60" y1="60" x2="60" y2="112"/><line x1="60" y1="60" x2="34" y2="104"/>
-              <line x1="60" y1="60" x2="14" y2="86"/><line x1="60" y1="60" x2="8" y2="60"/><line x1="60" y1="60" x2="16" y2="34"/><line x1="60" y1="60" x2="34" y2="14"/>
-            </g>
-          </svg>
-          <svg class="gold-cloud-deco" viewBox="0 0 220 120" stroke="#DFC384" stroke-width="1.35" fill="none">
-            <path d="M-8 112 C4 82, 34 74, 54 88 C68 58, 114 58, 130 88 C158 84, 184 96, 206 116"/>
-          </svg>
           <div class="gold-hy-circle" aria-hidden="true">
             <svg viewBox="0 0 120 120" width="96" height="96">
               <circle cx="60" cy="60" r="54" fill="rgba(92, 16, 20, 0.28)" stroke="#E6C785" stroke-width="3.5"/>
-              <circle cx="60" cy="60" r="47" fill="none" stroke="#F5DFAC" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.82"/>
               <text x="60" y="88" text-anchor="middle" font-family="serif" font-size="78" font-weight="900" fill="#F2D79B">囍</text>
             </svg>
           </div>
@@ -741,10 +633,6 @@
       <section class="sec-sweet-wedding reveal-up" id="sec-sweet">
         <div class="sweet-top-header">
           <span class="sweet-circle-accent" aria-hidden="true"></span>
-          <svg class="sweet-sparkles" viewBox="0 0 80 56" fill="none" aria-hidden="true">
-            <path d="M24 6 L27 15 L36 18 L27 21 L24 30 L21 21 L12 18 L21 15 Z" fill="#F2C8B8" opacity="0.88"/>
-            <path d="M56 14 L58 20 L64 22 L58 24 L56 30 L54 24 L48 22 L54 20 Z" fill="#E8B89A" opacity="0.8"/>
-          </svg>
           <h2 class="sweet-title">SWEET WEDDING</h2>
         </div>
         <div class="sweet-editorial-stage">
@@ -753,11 +641,6 @@
           <div class="sweet-phrase-left"><span>MARRY</span><span>ME?</span></div>
           <div class="sweet-photo-top"><img src="assets/images/anhcuoi (29).jpg" alt="Marry Me" loading="lazy" /></div>
           <div class="sweet-photo-bottom"><img src="assets/images/anhcuoi (30).jpg" alt="Yes I Do" loading="lazy" /></div>
-          <svg class="sweet-hearts-cluster" viewBox="0 0 180 150" aria-hidden="true">
-            <defs><linearGradient id="heart-grad-main" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E67A7A"/><stop offset="100%" stop-color="#A83A32"/></linearGradient></defs>
-            <path d="M108 66 C108 42, 74 36, 66 56 C58 36, 24 42, 24 66 C24 98, 66 118, 66 132 C66 118, 108 98, 108 66 Z" fill="url(#heart-grad-main)" opacity="0.92"/>
-            <path d="M162 88 C162 72, 140 68, 135 81 C130 68, 108 72, 108 88 C108 108, 135 121, 135 130 C135 121, 162 108, 162 88 Z" fill="#A23931" opacity="0.88"/>
-          </svg>
           <div class="sweet-phrase-right"><span>YES!</span><span>I DO</span></div>
         </div>
       </section>
@@ -765,10 +648,6 @@
       <section class="sec-about-us reveal-up" id="sec-about">
         <div class="about-header">
           <span class="about-circle-accent" aria-hidden="true"></span>
-          <svg class="about-sparkles" viewBox="0 0 80 56" fill="none" aria-hidden="true">
-            <path d="M24 6 L27 15 L36 18 L27 21 L24 30 L21 21 L12 18 L21 15 Z" fill="#F2C8B8" opacity="0.88"/>
-            <path d="M56 14 L58 20 L64 22 L58 24 L56 30 L54 24 L48 22 L54 20 Z" fill="#E8B89A" opacity="0.8"/>
-          </svg>
           <h2 class="section-script-heading">About us</h2>
         </div>
         <div class="about-pair-row">
@@ -778,10 +657,6 @@
             <h3 class="about-script-name">Văn Thắng</h3>
             <p class="about-quote-text">Khoảnh khắc gặp được em, anh đã quyết định sẽ cùng em đi đến hết cuộc đời.</p>
           </div>
-          <svg class="about-ring-deco" viewBox="0 0 90 76" fill="none" aria-hidden="true">
-            <rect x="14" y="28" width="58" height="38" rx="6" fill="#F7C9C4" stroke="#D99B96" stroke-width="1.5"/>
-            <circle cx="43" cy="24" r="11" fill="none" stroke="#E5B74B" stroke-width="3.5"/>
-          </svg>
         </div>
         <div class="about-pair-row reverse">
           <div class="about-photo-frame"><img src="assets/images/anhcuoi (3).jpg" alt="Cô dâu Phan Ngọc Hà" loading="lazy" /></div>
@@ -790,9 +665,6 @@
             <h3 class="about-script-name">Ngọc Hà</h3>
             <p class="about-quote-text">Giữa thế gian huyên náo, anh là lý do để em mỉm cười mỗi ngày.</p>
           </div>
-          <svg class="about-bouquet-deco" viewBox="0 0 90 90" fill="none" aria-hidden="true">
-            <circle cx="28" cy="44" r="10" fill="#F5A3B2"/><circle cx="46" cy="34" r="12" fill="#F9BCC7"/><circle cx="62" cy="48" r="10" fill="#EE8D9E"/>
-          </svg>
         </div>
       </section>
 
@@ -831,24 +703,14 @@
 
         <div class="album-editorial-stack">
           <div class="album-split-row">
-            <div class="album-split-tall" data-open-lb="1">
-              <img src="assets/images/anhcuoi (2).jpg" alt="Ảnh cưới dọc" loading="lazy" />
-            </div>
+            <div class="album-split-tall" data-open-lb="1"><img src="assets/images/anhcuoi (2).jpg" alt="Ảnh cưới dọc" loading="lazy" /></div>
             <div class="album-split-side">
               <div class="album-love-script">Love Melody</div>
-              <div class="album-split-small" data-open-lb="14">
-                <img src="assets/images/anhcuoi (26).jpg" alt="Ảnh cưới ngang" loading="lazy" />
-              </div>
+              <div class="album-split-small" data-open-lb="14"><img src="assets/images/anhcuoi (26).jpg" alt="Ảnh cưới ngang" loading="lazy" /></div>
             </div>
           </div>
-
-          <div class="album-wide-photo" data-open-lb="15">
-            <img src="assets/images/anhcuoi (27).jpg" alt="Ảnh cưới áo dài" loading="lazy" />
-          </div>
-
-          <div class="album-wide-photo" data-open-lb="16">
-            <img src="assets/images/anhcuoi (28).jpg" alt="Ảnh cưới đôi" loading="lazy" />
-          </div>
+          <div class="album-wide-photo" data-open-lb="15"><img src="assets/images/anhcuoi (27).jpg" alt="Ảnh cưới áo dài" loading="lazy" /></div>
+          <div class="album-wide-photo" data-open-lb="16"><img src="assets/images/anhcuoi (28).jpg" alt="Ảnh cưới đôi" loading="lazy" /></div>
         </div>
       </section>
 
@@ -893,10 +755,6 @@
             <div class="wish-quote-card">
               <p class="wish-text">“Chúc hai bạn trăm năm hạnh phúc viên mãn, mãi nắm tay nhau đi hết chặng đường dài!”</p>
               <span class="wish-author">- Gia Đình &amp; Bạn Bè -</span>
-            </div>
-            <div class="wish-quote-card">
-              <p class="wish-text">“Chúc mừng hạnh phúc Nguyễn Văn Thắng và Phan Ngọc Hà. Mãi rạng rỡ như ngày hôm nay nhé!”</p>
-              <span class="wish-author">- Hội Bạn Thân -</span>
             </div>
           </div>
         </div>
@@ -947,7 +805,7 @@
           <div class="closing-frame-box">
             <span class="closing-frame-badge">22–23.01.2027</span>
             <p class="closing-paragraph">
-              Gửi đến gia đình và những người thương mến, hành trình đẹp nhất của chúng mình chính thức sang trang mới. Niềm hạnh phúc sẽ thêm rạng rỡ khi có nụ cười và lời chúc của bạn đồng hành. Trân trọng kính mời bạn tới dự tiệc lúc <strong>16:00 ngày 22/01/2027</strong> và chung vui trong lễ cưới lúc <strong>09:00 ngày 23/01/2027</strong>.
+              Gửi đến gia đình và những người thương mến, hành trình đẹp nhất của chúng mình chính thức sang trang mới. Trân trọng kính mời bạn tới dự tiệc lúc <strong>16:00 ngày 22/01/2027</strong> và chung vui trong lễ cưới lúc <strong>09:00 ngày 23/01/2027</strong>.
             </p>
             <div class="closing-sign">Thắng &amp; Hà</div>
           </div>
@@ -978,11 +836,17 @@
   <script>
     const RSVP_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwlVpxHHqS9XIhPBR4JdQpimKCzOxKhIpjCn5RLUlVZut3g2vqqFNck5q3DJz60wGA_/exec';
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function openCurtainSafely() {
       const curtain = document.getElementById('curtain-intro');
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (curtain) curtain.classList.add('opened');
+    }
+    setTimeout(openCurtainSafely, 450);
+    window.addEventListener('load', () => setTimeout(openCurtainSafely, 1200));
 
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const params = new URLSearchParams(window.location.search);
+
       const guestParam = params.get('guest');
       if (guestParam && guestParam.trim()) {
         const guestEl = document.getElementById('guest-display-name');
@@ -994,7 +858,7 @@
           cardTitle: 'TIỆC CƯỚI NHÀ TRAI', cardTime: 'Vào Lúc 16:00', weekday: 'THỨ SÁU', day: '22',
           monthYear: '01 - 2027', lunar: '(Tức ngày 15 tháng 12 năm Bính Ngọ)',
           locName: 'NHÀ VĂN HÓA TDP HỮU THỦ 1', locAddr: 'Nhà văn hóa TDP Hữu Thủ 1',
-          mapUrl: 'https://www.google.com/maps/place/Nh%C3%A0+v%C4%83n+h%C3%B3a+TDP+H%E1%BB%AFu+Th%E1%BB%A7+1/@21.3540137,105.6015083,17z/data=!3m1!4b1!4m6!3m5!1s0x3134e500562131a1:0x6e7593da73b3a6a8!8m2!3d21.3540087!4d105.6040832!16s%2Fg%2F11y6f_x9tm!18m1!1e1?entry=tts&g_ep=EgoyMDI2MTIxNi4wIOC7DCoASAFQAw%3D%3D&skid=ff69b62b-7a6f-40c1-9049-50fc5f803a3b',
+          mapUrl: 'https://www.google.com/maps/place/Nh%C3%A0+v%C4%83n+h%C3%B3a+TDP+H%E1%BB%AFu+Th%E1%BB%A7+1/@21.3540137,105.6015083,17z/data=!3m1!4b1!4m6!3m5!1s0x3134e500562131a1:0x6e7593da73b3a6a8!8m2!3d21.3540087!4d105.6040832!16s%2Fg%2F11y6f_x9tm',
           ceremonyHeading: 'LỄ THÀNH HÔN', ceremonyTime: 'Vào Lúc 09:00', ceremonyWeekday: 'THỨ BẢY', dayCeremony: '23',
           ceremonyMonthYear: '01 - 2027', ceremonyLunar: '(Tức ngày 16 tháng 12 năm Bính Ngọ)',
           ceremonyLocTitle: 'TƯ GIA NHÀ TRAI', ceremonyLocAddr: 'Nhà văn hóa TDP Hữu Thủ 1',
@@ -1064,7 +928,7 @@
 
           transitionTargets.forEach(el => el?.classList.remove('is-switching'));
           if (notify) showToast(data.toastMsg);
-        }, 260);
+        }, 240);
       }
 
       switchBtns.forEach(btn => btn.addEventListener('click', () => {
@@ -1087,7 +951,6 @@
         else playMusic();
       });
 
-      // --- TỰ ĐỘNG TRƯỢT KHI MỞ THIỆP (MOBILE + DESKTOP, KHÔNG NÚT ĐIỀU KHIỂN) ---
       let isAutoScrolling = false;
       let autoScrollRaf = null;
       let lastScrollTs = 0;
@@ -1158,16 +1021,12 @@
       ['touchstart', 'wheel'].forEach(evt => {
         window.addEventListener(evt, () => pauseAutoScrollTemporarily(3500), { passive: true });
       });
-      document.querySelectorAll('#rsvp-form input, #rsvp-form textarea, #rsvp-form select').forEach(el => {
-        el.addEventListener('focus', () => { clearTimeout(resumeAutoScrollTimer); stopAutoScroll(); });
-      });
-
-      setTimeout(() => { if (curtain) curtain.classList.add('opened'); }, 450);
 
       const envBox = document.getElementById('envelope-box');
       const envHint = document.getElementById('env-hint-text');
       if (envBox) {
         const openEnvelope = () => {
+          openCurtainSafely();
           envBox.classList.add('is-open');
           if (envHint) envHint.textContent = 'CHÀO MỪNG BẠN ĐẾN VỚI LỄ CƯỚI CỦA CHÚNG MÌNH';
           playMusic();
@@ -1178,7 +1037,6 @@
         envBox.addEventListener('click', openEnvelope);
         envBox.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); } });
       }
-      ['click', 'touchstart'].forEach(evt => document.addEventListener(evt, () => playMusic(), { once: true }));
 
       const weddingTarget = new Date('2027-01-23T09:00:00+07:00').getTime();
       function updateCountdown() {
@@ -1191,26 +1049,13 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      // --- ALBUM: 5 GIÂY CHUYỂN ẢNH + ĐỒNG BỘ THUMBNAIL ---
       const albumPhotos = [
-        'assets/images/anhcuoi (1).jpg',
-        'assets/images/anhcuoi (2).jpg',
-        'assets/images/anhcuoi (4).jpg',
-        'assets/images/anhcuoi (5).jpg',
-        'assets/images/anhcuoi (6).jpg',
-        'assets/images/anhcuoi (7).jpg',
-        'assets/images/anhcuoi (8).jpg',
-        'assets/images/anhcuoi (9).jpg',
-        'assets/images/anhcuoi (10).jpg',
-        'assets/images/anhcuoi (11).jpg',
-        'assets/images/anhcuoi (12).jpg',
-        'assets/images/anhcuoi (13).jpg',
-        'assets/images/anhcuoi (15).jpg',
-        'assets/images/anhcuoi (16).jpg',
-        'assets/images/anhcuoi (26).jpg',
-        'assets/images/anhcuoi (27).jpg',
-        'assets/images/anhcuoi (28).jpg',
-        'assets/images/anhcuoi (31).jpg'
+        'assets/images/anhcuoi (1).jpg', 'assets/images/anhcuoi (2).jpg', 'assets/images/anhcuoi (4).jpg',
+        'assets/images/anhcuoi (5).jpg', 'assets/images/anhcuoi (6).jpg', 'assets/images/anhcuoi (7).jpg',
+        'assets/images/anhcuoi (8).jpg', 'assets/images/anhcuoi (9).jpg', 'assets/images/anhcuoi (10).jpg',
+        'assets/images/anhcuoi (11).jpg', 'assets/images/anhcuoi (12).jpg', 'assets/images/anhcuoi (13).jpg',
+        'assets/images/anhcuoi (15).jpg', 'assets/images/anhcuoi (16).jpg', 'assets/images/anhcuoi (26).jpg',
+        'assets/images/anhcuoi (27).jpg', 'assets/images/anhcuoi (28).jpg', 'assets/images/anhcuoi (31).jpg'
       ];
       let currentSlide = 0;
       let albumTimer = null;
@@ -1232,14 +1077,12 @@
         });
         if (resetTimer && albumInView) startAlbumAutoPlay();
       }
-
       function startAlbumAutoPlay() {
         clearInterval(albumTimer);
         albumTimer = setInterval(() => setSlide(currentSlide + 1, false), 5000);
       }
-
       const albumSection = document.getElementById('sec-album');
-      if (albumSection) {
+      if (albumSection && 'IntersectionObserver' in window) {
         const albumObserver = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             albumInView = entry.isIntersecting;
@@ -1249,7 +1092,6 @@
         }, { threshold: 0.25 });
         albumObserver.observe(albumSection);
       }
-
       document.getElementById('album-prev')?.addEventListener('click', (e) => { e.stopPropagation(); setSlide(currentSlide - 1, true); });
       document.getElementById('album-next')?.addEventListener('click', (e) => { e.stopPropagation(); setSlide(currentSlide + 1, true); });
       thumbs.forEach(t => t.addEventListener('click', () => setSlide(Number(t.dataset.idx), true)));
@@ -1306,16 +1148,13 @@
         const party = document.getElementById('rsvp-party').value;
         const guests = document.getElementById('rsvp-guests').value;
         const attendance = document.querySelector('input[name="attendance"]:checked')?.value || 'Có, tôi sẽ đến';
-
         if (!name) {
           rsvpStatus.textContent = 'Vui lòng nhập họ và tên của bạn nhé!';
           rsvpStatus.style.color = '#7B1E1E';
           rsvpStatus.classList.remove('hidden');
           return;
         }
-
         const payload = { name, attendance, party, guests, wish, side: currentSide };
-
         if (wish) {
           appendWishCard(name, party, wish, true);
           try {
@@ -1324,16 +1163,13 @@
             localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(saved.slice(-20)));
           } catch {}
         }
-
         rsvpStatus.style.color = '#1E6F3D';
         rsvpStatus.textContent = 'Đang gửi xác nhận lên Google Sheets...';
         rsvpStatus.classList.remove('hidden');
         if (rsvpSubmitBtn) rsvpSubmitBtn.disabled = true;
-
         try {
           await fetch(RSVP_SHEET_WEBHOOK_URL, {
-            method: 'POST',
-            mode: 'no-cors',
+            method: 'POST', mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
           });
@@ -1368,18 +1204,17 @@
         const isGroom = currentSide === 'groom';
         return {
           title: isGroom ? 'Tiệc Cưới Nhà Trai - Văn Thắng & Ngọc Hà' : 'Tiệc Cưới Nhà Gái - Văn Thắng & Ngọc Hà',
-          start: '20270122T090000Z',
-          end: '20270122T120000Z',
+          start: '20270122T090000Z', end: '20270122T120000Z',
           loc: isGroom ? 'Nhà văn hóa TDP Hữu Thủ 1, Phú Thọ' : 'Thôn Đoài Đỗ, Hoàng Vân, Hoàng An, Phú Thọ'
         };
       }
       document.getElementById('btn-add-gcal')?.addEventListener('click', () => {
         const p = getCalendarPayload();
-        window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(p.title)}&dates=${p.start}/${p.end}&location=${encodeURIComponent(p.loc)}&details=${encodeURIComponent('Lễ Thành Hôn 09:00 ngày 23/01/2027')}`, '_blank', 'noopener,noreferrer');
+        window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(p.title)}&dates=${p.start}/${p.end}&location=${encodeURIComponent(p.loc)}`, '_blank', 'noopener,noreferrer');
       });
       document.getElementById('btn-download-ics')?.addEventListener('click', () => {
         const p = getCalendarPayload();
-        const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wedding//ThangHa//VI','BEGIN:VEVENT',`DTSTART:${p.start}`,`DTEND:${p.end}`,`SUMMARY:${p.title}`,`LOCATION:${p.loc}`,'DESCRIPTION:Tiec cuoi 16:00 22/01/2027 - Le Thanh Hon 09:00 23/01/2027','END:VEVENT','END:VCALENDAR'].join('\r\n');
+        const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',`DTSTART:${p.start}`,`DTEND:${p.end}`,`SUMMARY:${p.title}`,`LOCATION:${p.loc}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
         const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -1391,16 +1226,11 @@
 
       const backTopBtn = document.getElementById('back-to-top');
       const progressBar = document.getElementById('scroll-progress-bar');
-      const damaskEl = document.querySelector('.crimson-damask-layer');
       window.addEventListener('scroll', () => {
         const y = getScrollTop();
         if (backTopBtn) backTopBtn.classList.toggle('hidden', y < 420);
         const docHeight = Math.max(1, getScroller().scrollHeight - window.innerHeight);
         if (progressBar) progressBar.style.width = `${Math.min(100, (y / docHeight) * 100)}%`;
-        if (!prefersReduced) {
-          const shift = ((y % 600) / 600 - 0.5) * 14;
-          damaskEl?.style.setProperty('--damask-shift', `${shift.toFixed(1)}px`);
-        }
       }, { passive: true });
       backTopBtn?.addEventListener('click', () => {
         clearTimeout(resumeAutoScrollTimer);
@@ -1408,24 +1238,19 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      const directionalRules = [
-        { selector: '.fam-side-left, .about-pair-row:not(.reverse) .about-photo-frame, .about-pair-row.reverse .about-quote-card, .sweet-phrase-left, .sweet-photo-bottom, .closing-photo-card:first-child', cls: 'motion-from-left' },
-        { selector: '.fam-side-right, .about-pair-row:not(.reverse) .about-quote-card, .about-pair-row.reverse .about-photo-frame, .sweet-photo-top, .sweet-phrase-right, .closing-photo-card:last-child', cls: 'motion-from-right' },
-        { selector: '.crimson-names, .gold-hy-circle, .album-slider-frame, .party-loc-inner-box, .closing-frame-box', cls: 'motion-zoom' }
-      ];
-      directionalRules.forEach(({ selector, cls }) => document.querySelectorAll(selector).forEach((el, idx) => {
-        el.classList.add(cls, 'motion-stagger');
-        el.style.setProperty('--motion-delay', `${Math.min(idx * 90, 360)}ms`);
-      }));
-      const revealObserver = new IntersectionObserver((entries) => entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('in-view');
-      }), { threshold: 0.06, rootMargin: '0px 0px -3% 0px' });
-      document.querySelectorAll('.reveal-up, .motion-from-left, .motion-from-right, .motion-zoom').forEach(el => revealObserver.observe(el));
+      const revealEls = document.querySelectorAll('.reveal-up, .motion-from-left, .motion-from-right, .motion-zoom');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('in-view');
+        }), { threshold: 0.05 });
+        revealEls.forEach(el => revealObserver.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('in-view'));
+      }
       document.getElementById('sec-envelope')?.classList.add('in-view');
 
-      // --- CHỮ HỈ (囍) & TRÁI TIM RƠI: ÍT HƠN & MỜ HƠN ---
       const canvas = document.getElementById('hy-falling-canvas');
-      if (canvas) {
+      if (canvas && canvas.getContext) {
         const ctx = canvas.getContext('2d');
         const resize = () => {
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1437,32 +1262,64 @@
         window.addEventListener('resize', resize);
 
         const totalParticles = window.innerWidth < 768 ? 10 : 16;
-
         function createParticle(randomY = true) {
           const type = Math.random() < 0.55 ? 'hy' : 'heart';
-          const tierRoll = Math.random();
-          let size, alpha, color, speedY;
-          if (tierRoll < 0.55) {
-            size = type === 'hy' ? (12 + Math.random() * 6) : (10 + Math.random() * 5);
-            alpha = 0.05 + Math.random() * 0.05;
-            color = type === 'hy' ? '#9E1F28' : '#C84B52';
-            speedY = 0.42 + Math.random() * 0.42;
-          } else if (tierRoll < 0.85) {
-            size = type === 'hy' ? (19 + Math.random() * 8) : (16 + Math.random() * 6);
-            alpha = 0.09 + Math.random() * 0.06;
-            color = type === 'hy' ? '#7B1E1E' : '#B52C35';
-            speedY = 0.58 + Math.random() * 0.48;
-          } else {
-            size = type === 'hy' ? (28 + Math.random() * 10) : (23 + Math.random() * 8);
-            alpha = 0.14 + Math.random() * 0.07;
-            color = type === 'hy' ? '#6A161D' : '#96222B';
-            speedY = 0.72 + Math.random() * 0.5;
-          }
-
+          const size = type === 'hy' ? (14 + Math.random() * 14) : (12 + Math.random() * 11);
+          const alpha = 0.07 + Math.random() * 0.10;
+          const color = type === 'hy' ? '#7B1E1E' : '#B52C35';
+          const speedY = 0.45 + Math.random() * 0.65;
           return {
-            type,
-            x: Math.random() * window.innerWidth,
-            y: randomY ? Math.random() * window.innerHeight : -40 - Math.random() * 90,
+            type, x: Math.random() * window.innerWidth,
+            y: randomY ? Math.random() * window.innerHeight : -36 - Math.random() * 70,
             size, alpha, color, speedY,
             swayPhase: Math.random() * Math.PI * 2,
-            swaySpeed:
+            swaySpeed: 0.01 + Math.random() * 0.014,
+            swayAmp: 0.3 + Math.random() * 0.55,
+            rot: (Math.random() - 0.5) * 0.35,
+            rotSpeed: (Math.random() - 0.5) * 0.006
+          };
+        }
+
+        const particles = Array.from({ length: totalParticles }, () => createParticle(true));
+        function animateHy() {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.y += p.speedY;
+            p.swayPhase += p.swaySpeed;
+            p.x += Math.sin(p.swayPhase) * p.swayAmp;
+            p.rot += p.rotSpeed;
+            if (p.y > window.innerHeight + 50) { particles[i] = createParticle(false); continue; }
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            if (p.type === 'hy') {
+              ctx.font = `700 ${p.size}px serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('囍', 0, 0);
+            } else {
+              const s = p.size / 24;
+              ctx.scale(s, s);
+              ctx.beginPath();
+              ctx.moveTo(0, 7);
+              ctx.bezierCurveTo(0, 2, -6, -4, -12, -4);
+              ctx.bezierCurveTo(-19, -4, -22, 3, -22, 9);
+              ctx.bezierCurveTo(-22, 17, -11, 23, 0, 30);
+              ctx.bezierCurveTo(11, 23, 22, 17, 22, 9);
+              ctx.bezierCurveTo(22, 3, 19, -4, 12, -4);
+              ctx.closePath();
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+          requestAnimationFrame(animateHy);
+        }
+        animateHy();
+      }
+    });
+  </script>
+</body>
+</html>
