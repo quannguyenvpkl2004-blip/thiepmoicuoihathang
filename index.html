@@ -51,6 +51,7 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
+    html.is-auto-scrolling { scroll-behavior: auto !important; }
     body {
       background: radial-gradient(circle at top, #F6F2EB 0%, #E6DFD3 100%);
       color: var(--ink);
@@ -85,22 +86,6 @@
       transform: rotate(-45deg); transition: opacity 0.2s;
     }
     .floating-music-btn.playing .music-slash { opacity: 0; }
-
-    .floating-autoscroll-btn {
-      position: fixed; bottom: 20px; left: 18px; z-index: 60;
-      height: 40px; padding: 0 14px; border-radius: 999px;
-      border: 1.5px solid rgba(223, 195, 132, 0.8);
-      background: rgba(123, 30, 30, 0.92); color: #FFF8F0;
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em;
-      cursor: pointer; box-shadow: 0 6px 18px rgba(88, 18, 18, 0.32);
-      transition: transform 0.22s ease, background 0.22s ease;
-    }
-    .floating-autoscroll-btn:hover { transform: scale(1.04); background: var(--crimson-dark); }
-    .floating-autoscroll-btn.is-scrolling {
-      background: #581212;
-      box-shadow: 0 0 0 4px rgba(223, 195, 132, 0.35), 0 8px 20px rgba(88, 18, 18, 0.38);
-    }
 
     @keyframes pulseRing {
       0% { box-shadow: 0 0 0 0 rgba(123, 30, 30, 0.52); }
@@ -325,8 +310,8 @@
     .slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(123, 30, 30, 0.22); background: rgba(255, 255, 255, 0.88); color: var(--crimson); font-size: 1.15rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .slider-arrow.prev { left: 8px; }
     .slider-arrow.next { right: 8px; }
-    .album-thumbs-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 4px; background: #FFFFFF; border-top: 1px solid rgba(123, 30, 30, 0.2); }
-    .thumb-item { aspect-ratio: 1 / 1; border: 2px solid transparent; padding: 0; cursor: pointer; opacity: 0.72; overflow: hidden; background: #F4EFE8; transition: opacity 0.2s, border-color 0.2s; }
+    .album-thumbs-strip { display: flex; gap: 4px; padding: 4px; background: #FFFFFF; border-top: 1px solid rgba(123, 30, 30, 0.2); overflow-x: auto; scroll-behavior: smooth; scrollbar-width: thin; }
+    .thumb-item { flex: 0 0 calc((100% - 16px) / 5); aspect-ratio: 1 / 1; border: 2px solid transparent; padding: 0; cursor: pointer; opacity: 0.72; overflow: hidden; background: #F4EFE8; transition: opacity 0.2s, border-color 0.2s; }
     .thumb-item.active { border-color: var(--crimson); opacity: 1; }
     .thumb-item img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 
@@ -456,11 +441,6 @@
     <span class="music-slash" aria-hidden="true"></span>
   </button>
 
-  <button type="button" id="auto-scroll-toggle" class="floating-autoscroll-btn" aria-pressed="false" title="Bật/tắt tự trượt xuống từ từ">
-    <span id="auto-scroll-icon">▶</span>
-    <span id="auto-scroll-label">Tự trượt</span>
-  </button>
-
   <button type="button" id="back-to-top" class="floating-top-btn hidden" aria-label="Quay lại đầu trang" title="Lên đầu trang">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <line x1="12" y1="19" x2="12" y2="5"></line>
@@ -521,7 +501,7 @@
             <div class="env-back"></div>
             <div class="env-photo-card">
               <div class="env-photo-inner">
-                <img src="assets/images/album-1.jpg" alt="Nguyễn Văn Thắng &amp; Phan Ngọc Hà" />
+                <img src="assets/images/3U7A6186.jpg" alt="Nguyễn Văn Thắng &amp; Phan Ngọc Hà" />
               </div>
             </div>
             <div class="env-front-left"></div>
@@ -585,9 +565,9 @@
         </div>
 
         <div class="triptych-photos reveal-up">
-          <div class="tri-card side"><img src="assets/images/album-3.jpg" alt="Ảnh cưới 1" loading="lazy" /></div>
-          <div class="tri-card center"><img src="assets/images/album-2.jpg" alt="Ảnh cưới chính" loading="lazy" /></div>
-          <div class="tri-card side"><img src="assets/images/album-6.jpg" alt="Ảnh cưới 2" loading="lazy" /></div>
+          <div class="tri-card side"><img src="assets/images/3U7A6236.jpg" alt="Ảnh cưới 1" loading="lazy" /></div>
+          <div class="tri-card center"><img src="assets/images/3U7A6315.jpg" alt="Ảnh cưới chính" loading="lazy" /></div>
+          <div class="tri-card side"><img src="assets/images/3U7A6385.jpg" alt="Ảnh cưới 2" loading="lazy" /></div>
         </div>
 
         <p class="party-intro-bold">ĐẾN DỰ BUỔI TIỆC VÀ<br />CHUNG VUI CÙNG GIA ĐÌNH CHÚNG TÔI!</p>
@@ -757,8 +737,8 @@
           <div class="sweet-crimson-band" aria-hidden="true"></div>
           <span class="sweet-hy-mini" aria-hidden="true">囍</span>
           <div class="sweet-phrase-left"><span>MARRY</span><span>ME?</span></div>
-          <div class="sweet-photo-top"><img src="assets/images/album-4.jpg" alt="Marry Me" loading="lazy" /></div>
-          <div class="sweet-photo-bottom"><img src="assets/images/album-5.jpg" alt="Yes I Do" loading="lazy" /></div>
+          <div class="sweet-photo-top"><img src="assets/images/21.jpg" alt="Marry Me" loading="lazy" /></div>
+          <div class="sweet-photo-bottom"><img src="assets/images/24.jpg" alt="Yes I Do" loading="lazy" /></div>
           <svg class="sweet-hearts-cluster" viewBox="0 0 180 150" aria-hidden="true">
             <defs><linearGradient id="heart-grad-main" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E67A7A"/><stop offset="100%" stop-color="#A83A32"/></linearGradient></defs>
             <path d="M108 66 C108 42, 74 36, 66 56 C58 36, 24 42, 24 66 C24 98, 66 118, 66 132 C66 118, 108 98, 108 66 Z" fill="url(#heart-grad-main)" opacity="0.92"/>
@@ -778,7 +758,7 @@
           <h2 class="section-script-heading">About us</h2>
         </div>
         <div class="about-pair-row">
-          <div class="about-photo-frame"><img src="assets/images/groom.jpg" alt="Chú rể Nguyễn Văn Thắng" loading="lazy" /></div>
+          <div class="about-photo-frame"><img src="assets/images/anhcuoi (17).jpg" alt="Chú rể Nguyễn Văn Thắng" loading="lazy" /></div>
           <div class="about-quote-card">
             <span class="about-role">Chú Rể</span>
             <h3 class="about-script-name">Văn Thắng</h3>
@@ -790,7 +770,7 @@
           </svg>
         </div>
         <div class="about-pair-row reverse">
-          <div class="about-photo-frame"><img src="assets/images/bride.jpg" alt="Cô dâu Phan Ngọc Hà" loading="lazy" /></div>
+          <div class="about-photo-frame"><img src="assets/images/anhcuoi (14).jpg" alt="Cô dâu Phan Ngọc Hà" loading="lazy" /></div>
           <div class="about-quote-card">
             <span class="about-role">Cô Dâu</span>
             <h3 class="about-script-name">Ngọc Hà</h3>
@@ -809,38 +789,45 @@
 
         <div class="album-slider-frame">
           <div class="album-main-viewport" id="album-main-viewport">
-            <img id="album-active-img" src="assets/images/3U7A6149.jpg" alt="Album ảnh cưới Thắng &amp; Hà" />
+            <img id="album-active-img" src="assets/images/3U7A6186.jpg" alt="Album ảnh cưới Thắng &amp; Hà" />
             <button type="button" class="slider-arrow prev" id="album-prev" aria-label="Ảnh trước">&#8249;</button>
             <button type="button" class="slider-arrow next" id="album-next" aria-label="Ảnh tiếp theo">&#8250;</button>
           </div>
           <div class="album-thumbs-strip" id="album-thumbs-strip">
-            <button type="button" class="thumb-item active" data-idx="0"><img src="assets/images/3U7A6149.jpg" alt="Thumb 1" /></button>
-            <button type="button" class="thumb-item" data-idx="1"><img src="assets/images/album-1.jpg" alt="Thumb 2" /></button>
-            <button type="button" class="thumb-item" data-idx="2"><img src="assets/images/album-2.jpg" alt="Thumb 3" /></button>
-            <button type="button" class="thumb-item" data-idx="3"><img src="assets/images/album-3.jpg" alt="Thumb 4" /></button>
-            <button type="button" class="thumb-item" data-idx="4"><img src="assets/images/album-6.jpg" alt="Thumb 5" /></button>
+            <button type="button" class="thumb-item active" data-idx="0"><img src="assets/images/3U7A6186.jpg" alt="Thumb 1" /></button>
+            <button type="button" class="thumb-item" data-idx="1"><img src="assets/images/3U7A6236.jpg" alt="Thumb 2" /></button>
+            <button type="button" class="thumb-item" data-idx="2"><img src="assets/images/3U7A6315.jpg" alt="Thumb 3" /></button>
+            <button type="button" class="thumb-item" data-idx="3"><img src="assets/images/3U7A6385.jpg" alt="Thumb 4" /></button>
+            <button type="button" class="thumb-item" data-idx="4"><img src="assets/images/3U7A6398.jpg" alt="Thumb 5" /></button>
+            <button type="button" class="thumb-item" data-idx="5"><img src="assets/images/3U7A6444.jpg" alt="Thumb 6" /></button>
+            <button type="button" class="thumb-item" data-idx="6"><img src="assets/images/3U7A6451.jpg" alt="Thumb 7" /></button>
+            <button type="button" class="thumb-item" data-idx="7"><img src="assets/images/11.jpg" alt="Thumb 8" /></button>
+            <button type="button" class="thumb-item" data-idx="8"><img src="assets/images/12.jpg" alt="Thumb 9" /></button>
+            <button type="button" class="thumb-item" data-idx="9"><img src="assets/images/21.jpg" alt="Thumb 10" /></button>
+            <button type="button" class="thumb-item" data-idx="10"><img src="assets/images/24.jpg" alt="Thumb 11" /></button>
+            <button type="button" class="thumb-item" data-idx="11"><img src="assets/images/3U7A6149.jpg" alt="Thumb 12" /></button>
           </div>
         </div>
 
         <div class="album-editorial-stack">
           <div class="album-split-row">
             <div class="album-split-tall" data-open-lb="1">
-              <img src="assets/images/album-1.jpg" alt="Ảnh cưới dọc" loading="lazy" />
+              <img src="assets/images/3U7A6236.jpg" alt="Ảnh cưới dọc" loading="lazy" />
             </div>
             <div class="album-split-side">
               <div class="album-love-script">Love Melody</div>
-              <div class="album-split-small" data-open-lb="2">
-                <img src="assets/images/album-2.jpg" alt="Ảnh cưới ngang" loading="lazy" />
+              <div class="album-split-small" data-open-lb="4">
+                <img src="assets/images/3U7A6398.jpg" alt="Ảnh cưới ngang" loading="lazy" />
               </div>
             </div>
           </div>
 
-          <div class="album-wide-photo" data-open-lb="3">
-            <img src="assets/images/album-3.jpg" alt="Ảnh cưới studio" loading="lazy" />
+          <div class="album-wide-photo" data-open-lb="5">
+            <img src="assets/images/3U7A6444.jpg" alt="Ảnh cưới studio" loading="lazy" />
           </div>
 
-          <div class="album-wide-photo" data-open-lb="4">
-            <img src="assets/images/album-6.jpg" alt="Ảnh cưới truyền thống" loading="lazy" />
+          <div class="album-wide-photo" data-open-lb="7">
+            <img src="assets/images/11.jpg" alt="Ảnh cưới ngoại cảnh" loading="lazy" />
           </div>
         </div>
       </section>
@@ -850,9 +837,9 @@
         <div class="rsvp-visual-strip">
           <span class="vertical-script-left">I love you forever</span>
           <div class="rsvp-stacked-photos">
-            <div class="rsvp-photo-slice rsvp-slice-1"><img src="assets/images/album-2.jpg" alt="RSVP 1" loading="lazy" /></div>
-            <div class="rsvp-photo-slice rsvp-slice-2"><img src="assets/images/album-4.jpg" alt="RSVP 2" loading="lazy" /></div>
-            <div class="rsvp-photo-slice rsvp-slice-3"><img src="assets/images/album-5.jpg" alt="RSVP 3" loading="lazy" /></div>
+            <div class="rsvp-photo-slice rsvp-slice-1"><img src="assets/images/3U7A6451.jpg" alt="RSVP 1" loading="lazy" /></div>
+            <div class="rsvp-photo-slice rsvp-slice-2"><img src="assets/images/12.jpg" alt="RSVP 2" loading="lazy" /></div>
+            <div class="rsvp-photo-slice rsvp-slice-3"><img src="assets/images/21.jpg" alt="RSVP 3" loading="lazy" /></div>
           </div>
           <span class="vertical-script-right">To have and to hold</span>
         </div>
@@ -902,7 +889,7 @@
         </div>
         <div class="gift-cards-stack">
           <div class="gift-person-card">
-            <div class="gift-avatar"><img src="assets/images/groom.jpg" alt="Chú rể Nguyễn Văn Thắng" loading="lazy" /></div>
+            <div class="gift-avatar"><img src="assets/images/anhcuoi (17).jpg" alt="Chú rể Nguyễn Văn Thắng" loading="lazy" /></div>
             <div class="gift-info">
               <span class="gift-role">Chú Rể</span>
               <h3 class="gift-name">Nguyễn Văn Thắng</h3>
@@ -917,7 +904,7 @@
             </div>
           </div>
           <div class="gift-person-card">
-            <div class="gift-avatar"><img src="assets/images/bride.jpg" alt="Cô dâu Phan Ngọc Hà" loading="lazy" /></div>
+            <div class="gift-avatar"><img src="assets/images/anhcuoi (14).jpg" alt="Cô dâu Phan Ngọc Hà" loading="lazy" /></div>
             <div class="gift-info">
               <span class="gift-role">Cô Dâu</span>
               <h3 class="gift-name">Phan Ngọc Hà</h3>
@@ -945,9 +932,9 @@
             <div class="closing-sign">Thắng &amp; Hà</div>
           </div>
           <div class="closing-duet-photos">
-            <div class="closing-photo-card"><img src="assets/images/groom.jpg" alt="Chú rể" loading="lazy" /></div>
+            <div class="closing-photo-card"><img src="assets/images/anhcuoi (17).jpg" alt="Chú rể" loading="lazy" /></div>
             <div class="closing-center-hy" aria-hidden="true">囍</div>
-            <div class="closing-photo-card"><img src="assets/images/bride.jpg" alt="Cô dâu" loading="lazy" /></div>
+            <div class="closing-photo-card"><img src="assets/images/anhcuoi (14).jpg" alt="Cô dâu" loading="lazy" /></div>
           </div>
         </div>
         <div class="closing-thankyou-photo">
@@ -973,7 +960,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       const curtain = document.getElementById('curtain-intro');
-      setTimeout(() => { if (curtain) curtain.classList.add('opened'); }, 450);
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const params = new URLSearchParams(window.location.search);
       const guestParam = params.get('guest');
@@ -1080,34 +1067,36 @@
         else playMusic();
       });
 
-      // --- AUTO SCROLL MƯỢT (TỰ TRƯỢT XUỐNG TỪ TỪ) ---
-      const autoScrollBtn = document.getElementById('auto-scroll-toggle');
-      const autoScrollIcon = document.getElementById('auto-scroll-icon');
-      const autoScrollLabel = document.getElementById('auto-scroll-label');
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // --- TỰ ĐỘNG TRƯỢT KHI MỞ THIỆP (MOBILE + DESKTOP, KHÔNG NÚT ĐIỀU KHIỂN) ---
       let isAutoScrolling = false;
       let autoScrollRaf = null;
       let lastScrollTs = 0;
       let scrollCarry = 0;
-      const AUTO_SCROLL_PX_PER_SEC = 28; // Điều chỉnh tốc độ trượt (px/giây)
+      let resumeAutoScrollTimer = null;
+      let hasOpenedInvitation = false;
 
-      function syncAutoScrollUi() {
-        if (!autoScrollBtn) return;
-        autoScrollBtn.classList.toggle('is-scrolling', isAutoScrolling);
-        autoScrollBtn.setAttribute('aria-pressed', String(isAutoScrolling));
-        if (autoScrollIcon) autoScrollIcon.textContent = isAutoScrolling ? '❚❚' : '▶';
-        if (autoScrollLabel) autoScrollLabel.textContent = isAutoScrolling ? 'Dừng trượt' : 'Tự trượt';
+      function getScroller() {
+        return document.scrollingElement || document.documentElement;
       }
 
-      function stopAutoScroll(notify = false) {
+      function getScrollTop() {
+        return window.scrollY || window.pageYOffset || getScroller().scrollTop || 0;
+      }
+
+      function setScrollTop(y) {
+        const scroller = getScroller();
+        window.scrollTo(0, y);
+        if (scroller) scroller.scrollTop = y;
+      }
+
+      function stopAutoScroll() {
         isAutoScrolling = false;
         scrollCarry = 0;
+        document.documentElement.classList.remove('is-auto-scrolling');
         if (autoScrollRaf) {
           cancelAnimationFrame(autoScrollRaf);
           autoScrollRaf = null;
         }
-        syncAutoScrollUi();
-        if (notify) showToast('Đã dừng tự trượt');
       }
 
       function stepAutoScroll(ts) {
@@ -1116,73 +1105,75 @@
         const dt = Math.min(0.05, (ts - lastScrollTs) / 1000);
         lastScrollTs = ts;
 
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        if (window.scrollY >= maxScroll - 2) {
-          stopAutoScroll(false);
+        const scroller = getScroller();
+        const maxScroll = Math.max(0, scroller.scrollHeight - window.innerHeight);
+        const currentY = getScrollTop();
+        if (currentY >= maxScroll - 2) {
+          stopAutoScroll();
           return;
         }
 
-        scrollCarry += AUTO_SCROLL_PX_PER_SEC * dt;
+        const pxPerSec = window.innerWidth < 768 ? 22 : 28;
+        scrollCarry += pxPerSec * dt;
         if (scrollCarry >= 1) {
           const move = Math.floor(scrollCarry);
           scrollCarry -= move;
-          window.scrollBy(0, move);
+          setScrollTop(Math.min(maxScroll, currentY + move));
         }
         autoScrollRaf = requestAnimationFrame(stepAutoScroll);
       }
 
-      function startAutoScroll(notify = false) {
-        if (prefersReduced) {
-          showToast('Trình duyệt đang bật giảm chuyển động');
-          return;
-        }
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        if (window.scrollY >= maxScroll - 4) {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+      function startAutoScroll() {
+        if (prefersReduced || isAutoScrolling) return;
+        const scroller = getScroller();
+        const maxScroll = Math.max(0, scroller.scrollHeight - window.innerHeight);
+        if (getScrollTop() >= maxScroll - 4) return;
+        document.documentElement.classList.add('is-auto-scrolling');
         isAutoScrolling = true;
         lastScrollTs = 0;
         scrollCarry = 0;
-        syncAutoScrollUi();
-        if (notify) showToast('Đang tự trượt xuống từ từ');
         autoScrollRaf = requestAnimationFrame(stepAutoScroll);
       }
 
-      autoScrollBtn?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (isAutoScrolling) stopAutoScroll(true);
-        else startAutoScroll(true);
+      function pauseAutoScrollTemporarily(delayMs = 3500) {
+        if (!hasOpenedInvitation) return;
+        stopAutoScroll();
+        clearTimeout(resumeAutoScrollTimer);
+        resumeAutoScrollTimer = setTimeout(() => {
+          const lbOpen = !document.getElementById('lightbox-modal')?.classList.contains('hidden');
+          const activeTag = document.activeElement?.tagName;
+          const isEditing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag);
+          if (!lbOpen && !isEditing) startAutoScroll();
+        }, delayMs);
+      }
+
+      ['touchstart', 'wheel'].forEach(evt => {
+        window.addEventListener(evt, () => pauseAutoScrollTemporarily(3500), { passive: true });
+      });
+      document.querySelectorAll('#rsvp-form input, #rsvp-form textarea, #rsvp-form select').forEach(el => {
+        el.addEventListener('focus', () => {
+          clearTimeout(resumeAutoScrollTimer);
+          stopAutoScroll();
+        });
       });
 
-      // Tạm dừng tự trượt khi người dùng chủ động vuốt/kéo/lăn chuột hoặc gõ phím điều hướng
-      let userPauseTimer = null;
-      const pauseForManualScroll = () => {
-        if (!isAutoScrolling) return;
-        stopAutoScroll(false);
-        clearTimeout(userPauseTimer);
-      };
-      window.addEventListener('wheel', pauseForManualScroll, { passive: true });
-      window.addEventListener('touchstart', pauseForManualScroll, { passive: true });
-      window.addEventListener('keydown', (e) => {
-        if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'Home', 'End'].includes(e.code)) {
-          pauseForManualScroll();
-        }
-      });
+      setTimeout(() => {
+        if (curtain) curtain.classList.add('opened');
+      }, 450);
 
       const envBox = document.getElementById('envelope-box');
       const envHint = document.getElementById('env-hint-text');
       if (envBox) {
-        const toggleEnvelope = () => {
-          const opening = !envBox.classList.contains('is-open');
-          envBox.classList.toggle('is-open');
-          if (envHint) envHint.textContent = envBox.classList.contains('is-open') ? 'CHÀO MỪNG BẠN ĐẾN VỚI LỄ CƯỚI CỦA CHÚNG MÌNH' : '- NHẤP VÀO THIỆP ĐỂ MỞ -';
+        const openEnvelope = () => {
+          envBox.classList.add('is-open');
+          if (envHint) envHint.textContent = 'CHÀO MỪNG BẠN ĐẾN VỚI LỄ CƯỚI CỦA CHÚNG MÌNH';
           playMusic();
-          if (opening && !isAutoScrolling) {
-            setTimeout(() => startAutoScroll(false), 1200);
-          }
+          hasOpenedInvitation = true;
+          clearTimeout(resumeAutoScrollTimer);
+          setTimeout(() => startAutoScroll(), 950);
         };
-        envBox.addEventListener('click', toggleEnvelope);
-        envBox.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleEnvelope(); } });
+        envBox.addEventListener('click', openEnvelope);
+        envBox.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); } });
       }
       ['click', 'touchstart'].forEach(evt => document.addEventListener(evt, () => playMusic(), { once: true }));
 
@@ -1197,35 +1188,81 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
+      // --- ALBUM: 5 GIÂY CHUYỂN ẢNH + ĐỒNG BỘ THUMBNAIL ---
       const albumPhotos = [
-        'assets/images/3U7A6149.jpg',
-        'assets/images/album-1.jpg',
-        'assets/images/album-2.jpg',
-        'assets/images/album-3.jpg',
-        'assets/images/album-6.jpg',
-        'assets/images/album-4.jpg',
-        'assets/images/album-5.jpg'
+        'assets/images/3U7A6186.jpg',
+        'assets/images/3U7A6236.jpg',
+        'assets/images/3U7A6315.jpg',
+        'assets/images/3U7A6385.jpg',
+        'assets/images/3U7A6398.jpg',
+        'assets/images/3U7A6444.jpg',
+        'assets/images/3U7A6451.jpg',
+        'assets/images/11.jpg',
+        'assets/images/12.jpg',
+        'assets/images/21.jpg',
+        'assets/images/24.jpg',
+        'assets/images/3U7A6149.jpg'
       ];
       let currentSlide = 0;
+      let albumTimer = null;
+      let albumInView = false;
       const activeImg = document.getElementById('album-active-img');
+      const thumbsStrip = document.getElementById('album-thumbs-strip');
       const thumbs = document.querySelectorAll('#album-thumbs-strip .thumb-item');
-      function setSlide(idx) {
+
+      function setSlide(idx, resetTimer = true) {
         currentSlide = (idx + albumPhotos.length) % albumPhotos.length;
         if (activeImg) activeImg.src = albumPhotos[currentSlide];
-        thumbs.forEach((t, i) => t.classList.toggle('active', i === currentSlide));
+        thumbs.forEach((t, i) => {
+          const isActive = i === currentSlide;
+          t.classList.toggle('active', isActive);
+          if (isActive && thumbsStrip) {
+            const targetLeft = t.offsetLeft - (thumbsStrip.clientWidth - t.clientWidth) / 2;
+            thumbsStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+          }
+        });
+        if (resetTimer && albumInView) startAlbumAutoPlay();
       }
-      document.getElementById('album-prev')?.addEventListener('click', (e) => { e.stopPropagation(); setSlide(currentSlide - 1); });
-      document.getElementById('album-next')?.addEventListener('click', (e) => { e.stopPropagation(); setSlide(currentSlide + 1); });
-      thumbs.forEach(t => t.addEventListener('click', () => setSlide(Number(t.dataset.idx))));
+
+      function startAlbumAutoPlay() {
+        clearInterval(albumTimer);
+        albumTimer = setInterval(() => setSlide(currentSlide + 1, false), 5000);
+      }
+
+      const albumSection = document.getElementById('sec-album');
+      if (albumSection) {
+        const albumObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            albumInView = entry.isIntersecting;
+            if (entry.isIntersecting) startAlbumAutoPlay();
+            else clearInterval(albumTimer);
+          });
+        }, { threshold: 0.25 });
+        albumObserver.observe(albumSection);
+      }
+
+      document.getElementById('album-prev')?.addEventListener('click', (e) => { e.stopPropagation(); setSlide(currentSlide - 1, true); });
+      document.getElementById('album-next')?.addEventListener('click', (e) => { e.stopPropagation(); setSlide(currentSlide + 1, true); });
+      thumbs.forEach(t => t.addEventListener('click', () => setSlide(Number(t.dataset.idx), true)));
 
       const lbModal = document.getElementById('lightbox-modal');
       const lbImg = document.getElementById('lb-img');
-      function openLightbox(src) { if (!lbModal || !lbImg) return; stopAutoScroll(false); lbImg.src = src; lbModal.classList.remove('hidden'); }
+      function openLightbox(src) {
+        if (!lbModal || !lbImg) return;
+        clearTimeout(resumeAutoScrollTimer);
+        stopAutoScroll();
+        lbImg.src = src;
+        lbModal.classList.remove('hidden');
+      }
+      function closeLightbox() {
+        lbModal?.classList.add('hidden');
+        if (hasOpenedInvitation) startAutoScroll();
+      }
       document.getElementById('album-main-viewport')?.addEventListener('click', () => openLightbox(albumPhotos[currentSlide]));
       document.querySelectorAll('[data-open-lb]').forEach(el => el.addEventListener('click', () => openLightbox(albumPhotos[Number(el.dataset.openLb)])));
       document.querySelectorAll('.zoomable-qr').forEach(qr => qr.addEventListener('click', () => openLightbox(qr.src)));
-      document.getElementById('lb-close')?.addEventListener('click', () => lbModal.classList.add('hidden'));
-      lbModal?.addEventListener('click', (e) => { if (e.target === lbModal) lbModal.classList.add('hidden'); });
+      document.getElementById('lb-close')?.addEventListener('click', closeLightbox);
+      lbModal?.addEventListener('click', (e) => { if (e.target === lbModal) closeLightbox(); });
 
       const rsvpForm = document.getElementById('rsvp-form');
       const rsvpSubmitBtn = document.getElementById('rsvp-submit-btn');
@@ -1347,16 +1384,20 @@
       const progressBar = document.getElementById('scroll-progress-bar');
       const damaskEl = document.querySelector('.crimson-damask-layer');
       window.addEventListener('scroll', () => {
-        if (backTopBtn) backTopBtn.classList.toggle('hidden', window.scrollY < 420);
-        const scrollTop = window.scrollY;
-        const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        if (progressBar) progressBar.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+        const y = getScrollTop();
+        if (backTopBtn) backTopBtn.classList.toggle('hidden', y < 420);
+        const docHeight = Math.max(1, getScroller().scrollHeight - window.innerHeight);
+        if (progressBar) progressBar.style.width = `${Math.min(100, (y / docHeight) * 100)}%`;
         if (!prefersReduced) {
-          const shift = ((scrollTop % 600) / 600 - 0.5) * 14;
+          const shift = ((y % 600) / 600 - 0.5) * 14;
           damaskEl?.style.setProperty('--damask-shift', `${shift.toFixed(1)}px`);
         }
       }, { passive: true });
-      backTopBtn?.addEventListener('click', () => { stopAutoScroll(false); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      backTopBtn?.addEventListener('click', () => {
+        clearTimeout(resumeAutoScrollTimer);
+        stopAutoScroll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
 
       const directionalRules = [
         { selector: '.fam-side-left, .about-pair-row:not(.reverse) .about-photo-frame, .about-pair-row.reverse .about-quote-card, .sweet-phrase-left, .sweet-photo-bottom, .closing-photo-card:first-child', cls: 'motion-from-left' },
@@ -1373,7 +1414,7 @@
       document.querySelectorAll('.reveal-up, .motion-from-left, .motion-from-right, .motion-zoom').forEach(el => revealObserver.observe(el));
       document.getElementById('sec-envelope')?.classList.add('in-view');
 
-      // --- CHỮ HỈ (囍) & TRÁI TIM RƠI NHIỀU HƠN, ĐA DẠNG KÍCH THƯỚC & ĐỘ ĐẬM ---
+      // --- CHỮ HỈ (囍) & TRÁI TIM RƠI: ÍT HƠN & MỜ HƠN ---
       const canvas = document.getElementById('hy-falling-canvas');
       if (canvas) {
         const ctx = canvas.getContext('2d');
@@ -1386,44 +1427,42 @@
         resize();
         window.addEventListener('resize', resize);
 
-        const isMobile = window.innerWidth < 520;
-        const totalParticles = isMobile ? 34 : 48;
+        const totalParticles = window.innerWidth < 768 ? 10 : 16;
 
         function createParticle(randomY = true) {
-          const type = Math.random() < 0.52 ? 'hy' : 'heart';
+          const type = Math.random() < 0.55 ? 'hy' : 'heart';
           const tierRoll = Math.random();
-          // 3 tầng: nền nhỏ mờ, vừa sắc nét, to đậm nổi bật
           let size, alpha, color, speedY;
-          if (tierRoll < 0.45) {
-            size = type === 'hy' ? (12 + Math.random() * 8) : (10 + Math.random() * 7);
-            alpha = 0.14 + Math.random() * 0.12;
+          if (tierRoll < 0.55) {
+            size = type === 'hy' ? (12 + Math.random() * 6) : (10 + Math.random() * 5);
+            alpha = 0.05 + Math.random() * 0.05;
             color = type === 'hy' ? '#9E1F28' : '#C84B52';
-            speedY = 0.55 + Math.random() * 0.55;
-          } else if (tierRoll < 0.8) {
-            size = type === 'hy' ? (21 + Math.random() * 10) : (17 + Math.random() * 9);
-            alpha = 0.28 + Math.random() * 0.16;
+            speedY = 0.42 + Math.random() * 0.42;
+          } else if (tierRoll < 0.85) {
+            size = type === 'hy' ? (19 + Math.random() * 8) : (16 + Math.random() * 6);
+            alpha = 0.09 + Math.random() * 0.06;
             color = type === 'hy' ? '#7B1E1E' : '#B52C35';
-            speedY = 0.75 + Math.random() * 0.65;
+            speedY = 0.58 + Math.random() * 0.48;
           } else {
-            size = type === 'hy' ? (32 + Math.random() * 14) : (26 + Math.random() * 12);
-            alpha = 0.45 + Math.random() * 0.22;
-            color = type === 'hy' ? '#5E1117' : '#8F1922';
-            speedY = 0.95 + Math.random() * 0.7;
+            size = type === 'hy' ? (28 + Math.random() * 10) : (23 + Math.random() * 8);
+            alpha = 0.14 + Math.random() * 0.07;
+            color = type === 'hy' ? '#6A161D' : '#96222B';
+            speedY = 0.72 + Math.random() * 0.5;
           }
 
           return {
             type,
             x: Math.random() * window.innerWidth,
-            y: randomY ? Math.random() * window.innerHeight : -50 - Math.random() * 120,
+            y: randomY ? Math.random() * window.innerHeight : -40 - Math.random() * 90,
             size,
             alpha,
             color,
             speedY,
             swayPhase: Math.random() * Math.PI * 2,
-            swaySpeed: 0.012 + Math.random() * 0.018,
-            swayAmp: 0.35 + Math.random() * 0.85,
-            rot: (Math.random() - 0.5) * 0.45,
-            rotSpeed: (Math.random() - 0.5) * 0.008
+            swaySpeed: 0.01 + Math.random() * 0.014,
+            swayAmp: 0.3 + Math.random() * 0.55,
+            rot: (Math.random() - 0.5) * 0.35,
+            rotSpeed: (Math.random() - 0.5) * 0.006
           };
         }
 
@@ -1459,7 +1498,7 @@
             p.x += Math.sin(p.swayPhase) * p.swayAmp;
             p.rot += p.rotSpeed;
 
-            if (p.y > window.innerHeight + 60) {
+            if (p.y > window.innerHeight + 50) {
               particles[i] = createParticle(false);
               continue;
             }
